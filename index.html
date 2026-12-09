@@ -149,7 +149,7 @@
   <footer>Atajos: teclas <b>1-9</b> para elegir · <b>Enter</b> para comprobar / siguiente</footer>
 </main>
 
-<script src="preguntas.js?v=4"></script>
+<script src="preguntas.js?v=5"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -286,7 +286,7 @@
     // Las figuras son SVG propios del banco (FIGURAS en preguntas.js), no contenido externo
     $("figura").innerHTML = q.img ? FIGURAS[q.img] || "" : "";
     $("figura").classList.toggle("hidden", !q.img);
-    $("hint").textContent = q.t === "multi" ? `Selecciona todas las correctas (${q.correctas.length}) y pulsa Comprobar.` : q.t === "vf" ? "Verdadero o falso" : "Elige una opción";
+    $("hint").textContent = q.t === "multi" ? "Puede haber una o varias correctas. Marca todas las que apliquen y pulsa Comprobar." : q.t === "vf" ? "Verdadero o falso" : "Elige una opción";
     $("feedback").className = "feedback hidden";
     $("btnSiguiente").classList.add("hidden");
     $("btnComprobar").classList.toggle("hidden", q.t !== "multi");
