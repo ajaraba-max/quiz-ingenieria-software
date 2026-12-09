@@ -2110,7 +2110,7 @@ const BANCO = {
   // ── Construir lista plana de preguntas con id estable ──
   const TODAS = [];
   for (const tema of TEMAS) {
-    (BANCO[tema.id] || []).forEach((q, n) => TODAS.push({ ...q, id: `${tema.id}-${n}`, tema: tema.id }));
+    (BANCO[tema.id] || []).forEach((q, n) => TODAS.push({ ...q, d: q.d || 2, id: `${tema.id}-${n}`, tema: tema.id }));
   }
   const nombreTema = Object.fromEntries(TEMAS.map((t) => [t.id, t.nombre]));
 
