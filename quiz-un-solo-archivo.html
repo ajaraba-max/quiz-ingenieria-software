@@ -152,6 +152,57 @@
   .repaso .stats { margin-top: 6px; }
   .stats { color: var(--muted); font-size: .88rem; }
 
+  /* Pestañas */
+  .tabs { display: flex; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
+  .tabs button { background: rgba(255,255,255,.12); color: #fff; font-weight: 700; border: 1px solid rgba(255,255,255,.2); padding: 9px 18px; border-radius: 99px; }
+  .tabs button:hover { background: rgba(255,255,255,.22); }
+  .tabs button.on { background: #fff; color: var(--primary-d); border-color: #fff; }
+
+  /* Flashcards */
+  .fc-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .fc-filtros select { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font: inherit; font-weight: 600; background: #fff; max-width: 100%; }
+  .fc-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin: -8px 0 14px; }
+  .fc-meta #fcSabidas { color: var(--ok); font-weight: 700; }
+  .fc-escena { perspective: 1400px; cursor: pointer; outline: none; }
+  .fc-escena:focus-visible .fc-cara { box-shadow: 0 0 0 3px var(--primary-l), var(--shadow); }
+  .fc-tarjeta { display: grid; transition: transform .5s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+  .fc-tarjeta.volteada { transform: rotateY(180deg); }
+  .fc-cara { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-height: 280px; border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; box-shadow: var(--shadow); }
+  .fc-frente { background: linear-gradient(160deg, #ffffff 0%, #f3f2ff 100%); border: 1.5px solid #dcdaf8; }
+  .fc-reverso { background: linear-gradient(160deg, #4f46e5 0%, #7c3aed 100%); color: #fff; transform: rotateY(180deg); }
+  .fc-texto { font-size: 1.3rem; font-weight: 700; line-height: 1.45; max-width: 620px; }
+  .fc-reverso .fc-texto { font-size: 1.08rem; font-weight: 500; }
+  .fc-etq { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); background: var(--primary-l); padding: 3px 10px; border-radius: 99px; }
+  .fc-reverso .fc-etq { color: #fff; background: rgba(255,255,255,.18); }
+  .fc-pista { color: var(--muted); font-size: .8rem; }
+  .fc-fuente { font-size: .8rem; opacity: .8; }
+  .fc-frente .figura { margin: 0; max-width: 100%; }
+  .fc-vacia { text-align: center; padding: 50px 20px; background: var(--ok-bg); border-radius: 20px; color: var(--ok); font-weight: 600; }
+  .fc-acciones { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 10px; margin-top: 18px; }
+  .btn-no { background: var(--bad-bg); color: var(--bad); font-weight: 700; border: 1.5px solid var(--bad-bd); }
+  .btn-si { background: var(--ok-bg); color: var(--ok); font-weight: 700; border: 1.5px solid var(--ok-bd); }
+  .btn-no:hover { background: #fde4e4; } .btn-si:hover { background: #dcfce7; }
+  @media (max-width: 560px) { .fc-acciones { grid-template-columns: 1fr 1fr; } .fc-texto { font-size: 1.12rem; } .fc-cara { padding: 22px 18px; } }
+
+  /* Notación */
+  .nt-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 2; }
+  .nt-filtros button { background: #f1f3f9; color: var(--muted); font-weight: 700; padding: 8px 14px; border-radius: 99px; font-size: .88rem; }
+  .nt-filtros button.on { background: var(--primary); color: #fff; }
+  .nt-sec h3 { margin: 22px 0 4px; font-size: 1.15rem; }
+  .nt-sec .src { color: var(--muted); font-size: .82rem; margin-bottom: 12px; }
+  .nt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .nt-item { border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #fff; transition: transform .15s, box-shadow .15s; }
+  .nt-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .nt-item.ancho { grid-column: span 2; }
+  @media (max-width: 600px) { .nt-item.ancho { grid-column: auto; } }
+  .nt-fig { background: #fafbfe; border-bottom: 1.5px solid var(--border); padding: 14px; display: grid; place-items: center; min-height: 120px; overflow-x: auto; }
+  .nt-fig svg { max-width: 100%; height: auto; }
+  .nt-body { padding: 12px 14px 14px; }
+  .nt-body b { display: block; margin-bottom: 4px; }
+  .nt-body p { margin: 0; font-size: .9rem; }
+  .nt-ojo { margin-top: 8px; font-size: .84rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 6px 10px; }
+  .nt-ojo::before { content: "Ojo: "; font-weight: 700; }
+
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 26px 0; }
   kbd { background: #fff; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; font-family: inherit; font-size: .75rem; }
   @media (max-width: 560px) { .card { padding: 20px 16px; } .hero { padding-bottom: 76px; } .pregunta { font-size: 1.08rem; } }
@@ -168,11 +219,18 @@
       <div><b id="hsTemas">–</b>temas</div>
       <div><b id="hsFiguras">–</b>con figura</div>
       <div><b id="hsAvanzadas">–</b>avanzadas</div>
+      <div><b id="hsFlash">–</b>flashcards</div>
     </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-vista="vistaQuiz" class="on">Quiz</button>
+      <button type="button" data-vista="vistaFlash">Flashcards</button>
+      <button type="button" data-vista="vistaNotacion">Notación de diagramas</button>
+    </nav>
   </div>
 </header>
 
 <main>
+ <div id="vistaQuiz">
   <!-- INICIO -->
   <section id="inicio" class="card">
     <h2>Configura tu quiz</h2>
@@ -257,8 +315,59 @@
     </div>
     <div id="repaso"></div>
   </section>
-
   <footer>Atajos: <kbd>1</kbd>–<kbd>9</kbd> o <kbd>A</kbd>–<kbd>I</kbd> para elegir · <kbd>V</kbd>/<kbd>F</kbd> en verdadero o falso · <kbd>Enter</kbd> para comprobar y seguir</footer>
+ </div>
+
+ <!-- FLASHCARDS -->
+ <div id="vistaFlash" class="hidden">
+  <section class="card">
+    <h2>Flashcards</h2>
+    <p class="sub">Lee el frente, intenta responder y voltea la tarjeta. Marca si te la sabías para repasar luego solo las que te faltan.</p>
+    <div class="fc-filtros">
+      <select id="fcTema" aria-label="Tema"></select>
+      <label class="todas"><input type="checkbox" id="fcPendientes"> Solo las que no me sé</label>
+      <button class="btn-mini" id="fcBarajar" type="button">Barajar</button>
+      <button class="btn-mini" id="fcReiniciar" type="button">Reiniciar progreso del tema</button>
+    </div>
+    <div class="fc-barra"><div class="progress"><div id="fcBarra"></div></div>
+      <div class="fc-meta"><span id="fcContador"></span><span id="fcSabidas"></span></div></div>
+
+    <div class="fc-escena" id="fcEscena" tabindex="0" role="button" aria-label="Voltear tarjeta">
+      <div class="fc-tarjeta" id="fcTarjeta">
+        <div class="fc-cara fc-frente">
+          <span class="fc-etq" id="fcEtqTema"></span>
+          <div class="fc-texto" id="fcFrente"></div>
+          <div class="figura hidden" id="fcFigura"></div>
+          <span class="fc-pista">Toca la tarjeta o pulsa <kbd>Espacio</kbd> para voltear</span>
+        </div>
+        <div class="fc-cara fc-reverso">
+          <span class="fc-etq">Respuesta</span>
+          <div class="fc-texto" id="fcReverso"></div>
+          <div class="fc-fuente" id="fcFuente"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-vacia hidden" id="fcVacia">🎉 No te quedan tarjetas pendientes en este tema. Desmarca "Solo las que no me sé" o reinicia el progreso.</div>
+
+    <div class="fc-acciones" id="fcAcciones">
+      <button class="btn-sec" id="fcAnt" type="button">← Anterior</button>
+      <button class="btn-no" id="fcNo" type="button">✗ No me la sé</button>
+      <button class="btn-si" id="fcSi" type="button">✓ Me la sé</button>
+      <button class="btn-sec" id="fcSig" type="button">Siguiente →</button>
+    </div>
+  </section>
+  <footer>Atajos: <kbd>Espacio</kbd> voltear · <kbd>←</kbd> <kbd>→</kbd> moverse · <kbd>1</kbd> no me la sé · <kbd>2</kbd> me la sé</footer>
+ </div>
+
+ <!-- NOTACIÓN -->
+ <div id="vistaNotacion" class="hidden">
+  <section class="card">
+    <h2>Notación de diagramas</h2>
+    <p class="sub">Cómo se ve cada elemento, qué significa y con qué se suele confundir.</p>
+    <div class="nt-filtros" id="ntFiltros"></div>
+    <div id="ntContenido"></div>
+  </section>
+ </div>
 </main>
 
 <script>
@@ -2963,6 +3072,693 @@ const BANCO = {
 
 </script>
 <script>
+// Flashcards por tema. fr: frente, re: reverso, f: fuente, img: (opcional) clave de FIGURAS.
+// Agrega las nuevas al final de cada tema: el progreso usa la posición.
+const FLASH = {
+  c1: [
+    {"fr":"Objeto de estudio del curso de Ingeniería de Software","re":"Los productos de software o soluciones informáticas, vistos como un producto completo que resuelve un problema. Truco: si la opción nombra una sola herramienta o componente (un lenguaje, una base de datos), no es el objeto de estudio.","f":"Clase 1, diap. 8"},
+    {"fr":"Objetivo general del curso: desarrollar habilidades de ___","re":"Modelado, con miras al desarrollo de soluciones informáticas a problemas prácticos y empleando un enfoque metodológico. Modelar es la habilidad central porque el curso elabora modelos de definición, análisis y diseño.","f":"Clase 1, diap. 9"},
+    {"fr":"¿Cuáles son los objetivos específicos del curso?","re":"1) Conocer el desarrollo de software y sus metodologías. 2) Conocer y aplicar marcos ágiles frente a tradicionales. 3) Elaborar modelos en diferentes métodos de desarrollo. 4) Fomentar las habilidades blandas. No incluyen certificaciones ni dominar un lenguaje.","f":"Clase 1, diap. 10"},
+    {"fr":"Según la cita de EAFIT, ¿qué habilidad es esencial en el desarrollo de software?","re":"La resolución colaborativa de problemas, porque los equipos deben integrar el conocimiento multidisciplinario de sus miembros. Se relaciona con el objetivo de habilidades blandas.","f":"Clase 1, diap. 11"},
+    {"fr":"¿Cuáles son los resultados de aprendizaje del curso?","re":"Participar en procesos de desarrollo, aplicar principios ágiles, identificar problemas al adoptar métodos, y plantear, modelar e implementar una solución informática para un problema de una organización trabajando en equipo.","f":"Clase 1, diap. 12"},
+    {"fr":"¿Qué problema ilustra el ejemplo del pastel \"So long, Alicia\"?","re":"La ambigüedad en la comunicación de requisitos: una instrucción en lenguaje natural admite varias lecturas y el equipo construye lo que entendió, no lo que el cliente quiso decir. Palabras como \"rápido\", \"fácil\" o \"con tiempo\" deben precisarse con el cliente.","f":"Clase 1, diap. 13"},
+    {"fr":"¿Cómo saber si un requisito todavía es ambiguo?","re":"Si no puedes escribir una prueba que diga si se cumple o no. Un requisito bien escrito precisa qué, cuánto, quién y cuándo, de modo que se pueda verificar.","f":"Clase 1, diap. 13"},
+    {"fr":"¿Qué lección deja el cuento de los seis ciegos y el elefante?","re":"Cada interesado percibe solo una parte del problema, así que los requisitos pueden ser resultado de percepciones. Hay que reunir y contrastar las visiones de varios interesados en lugar de tomar los requisitos de una sola persona.","f":"Clase 1, diap. 14-15"},
+    {"fr":"Factor de complejidad 1: visión compartida del producto","re":"Todos creen estar de acuerdo hasta que hacen explícito lo que piensan y descubren que cada uno imaginaba algo distinto. Se logra haciendo explícitas y contrastando las ideas de los interesados hasta coincidir; juntar percepciones sin discutirlas no basta.","f":"Clase 1, diap. 16"},
+    {"fr":"¿Qué enseña la viñeta del columpio?","re":"La necesidad real del cliente (una simple llanta colgada de una rama) se deforma al pasar por varios roles (líder, analista, programador, vendedor). Se evita validando con el cliente, en cada paso, que lo entendido sigue siendo lo que necesita.","f":"Clase 1, diap. 17"},
+    {"fr":"Factor de complejidad 2: interoperabilidad","re":"El software debe convivir e integrarse con otros sistemas existentes, como el ingeniero que construye casas sobre casas. Cuantos más sistemas hay que conectar, más complejo es el producto.","f":"Clase 1, diap. 18-19"},
+    {"fr":"¿Qué diferencia hay entre visión compartida e interoperabilidad?","re":"Visión compartida: el reto está entre personas que entienden distinto el producto. Interoperabilidad: el reto está entre sistemas que deben conectarse e intercambiar datos. Un mismo proyecto puede tener ambos factores.","f":"Clase 1, diap. 16-19"},
+    {"fr":"En el contenido general del curso, ¿qué se aborda con enfoque ágil?","re":"Los cuatro bloques de artefactos: definición, análisis, diseño, y pruebas y prototipo funcional. Es decir, los modelos del curso se elaboran dentro de un marco ágil.","f":"Clase 1, diap. 20"},
+    {"fr":"Definición de IS de Bauer (1972)","re":"Establecimiento de los principios y métodos de la ingeniería para obtener software de modo rentable, que sea fiable y trabaje en máquinas reales. Es la más antigua y la única que pone el acento en lo económico (rentable).","f":"Clase 1, diap. 24"},
+    {"fr":"Definición de IS de Boehm (1976)","re":"Aplicación práctica del conocimiento científico al diseño y construcción de programas y a la documentación asociada requerida para desarrollarlos, operarlos y mantenerlos. Agrega que la IS también se conoce como desarrollo o producción de software.","f":"Clase 1, diap. 24"},
+    {"fr":"Definición de IS de Zelkovitz (1978)","re":"Estudio de los principios y metodologías para el desarrollo y mantenimiento de sistemas software. Truco: es la más breve y la única que empieza con la palabra \"estudio\".","f":"Clase 1, diap. 24"},
+    {"fr":"Según la IEEE (1990), la IS es la aplicación de un enfoque ___ al desarrollo, operación y mantenimiento del software","re":"Sistemático, disciplinado y cuantificable. Cuantificable significa medir el proceso (esfuerzo, tiempos, defectos); un proceso ordenado que no mide nada no cumple la definición.","f":"Clase 1, diap. 25"},
+    {"fr":"Según la definición ampliada (ACM), ¿qué integra la Ingeniería de Software?","re":"Matemáticas, ciencias de la computación y prácticas cuyos orígenes están en la ingeniería. Por eso la IS es una disciplina de ingeniería con base científica y matemática, no solo programación.","f":"Clase 1, diap. 25"},
+    {"fr":"Palabra clave de cada definición de IS (Bauer, Boehm, Zelkovitz, IEEE)","re":"Bauer (1972): rentable. Boehm (1976): documentación. Zelkovitz (1978): estudio. IEEE (1990): cuantificable. Ese es también el orden cronológico.","f":"Clase 1, diap. 24-25"},
+    {"fr":"¿Qué elemento aparece en las definiciones de Boehm, Zelkovitz e IEEE, pero no en la de Bauer?","re":"El mantenimiento del software. Bauer se centra en obtener software rentable, fiable y que trabaje en máquinas reales; las definiciones posteriores reconocen que el trabajo no termina al entregar el software.","f":"Clase 1, diap. 24-25"},
+  ],
+  c2: [
+    {"fr":"¿Qué comprende el software?","re":"Tanto los programas ejecutables como la documentación de la aplicación. Coincide con la definición de Boehm, que menciona la documentación asociada para desarrollar, operar y mantener los programas.","f":"Clase 2, diap. 3"},
+    {"fr":"¿Qué forma parte de la documentación del software?","re":"Diagramas o productos de trabajo, modelos, manual de usuario y comentarios al interior de los programas. Truco: si describe o explica la aplicación, es documentación; si es una máquina u otro programa del entorno, no lo es.","f":"Clase 2, diap. 4"},
+    {"fr":"Definición de Ingeniería (en general)","re":"Conjunto de conocimientos y técnicas científicas aplicadas a la resolución y optimización de problemas que afectan directamente a la humanidad. La IS hereda esa idea de aplicar ciencia a problemas reales.","f":"Clase 2, diap. 5"},
+    {"fr":"Naturaleza del software: los tres rasgos","re":"Por ser intangible: se desarrolla, no se fabrica; se deteriora, no se desgasta; y se construye a la medida. Su costo está en desarrollarlo, no en producir copias.","f":"Clase 2, diap. 9"},
+    {"fr":"¿Qué diferencia hay entre deteriorarse y desgastarse?","re":"El hardware se desgasta con el uso; el software no. El software se deteriora (degenera) por las modificaciones sucesivas, que introducen errores y lo vuelven más difícil de mantener.","f":"Clase 2, diap. 9"},
+    {"fr":"Fuentes de la complejidad del software","re":"Complejidad del dominio del problema, limitaciones de la capacidad humana, alta flexibilidad del software, dificultad para predecir y probar todos los escenarios de uso, y dificultad de gestionar el proceso de desarrollo.","f":"Clase 2, diap. 11"},
+    {"fr":"¿Dónde y cuándo surgió el término \"Ingeniería de Software\"?","re":"En la NATO Software Engineering Conference (OTAN), en Garmisch, Alemania, en 1968, en plena crisis del software. Se asocia a Fritz Bauer (alemán, 1924-2015). Truco: 1968 es el año del término; 1972, 1976, 1978 y 1990 son de definiciones.","f":"Clase 2, diap. 12"},
+    {"fr":"¿Quién acuñó la expresión \"crisis del software\" y en qué obra?","re":"Edsger Dijkstra (holandés, 1930-2002), en \"The Humble Programmer\". Truco: Dijkstra nombra la crisis; Bauer se asocia al nombre de la disciplina que intentó resolverla.","f":"Clase 2, diap. 12"},
+    {"fr":"Características de la crisis del software","re":"Retrasos considerables en la planificación, poca productividad, elevadas cargas de mantenimiento, baja calidad y fiabilidad, dependencia de los miembros de los equipos y demandas cada vez más desfasadas frente a las ofertas.","f":"Clase 2, diap. 13"},
+    {"fr":"¿Qué diferencia hay entre una fuente de complejidad y una característica de la crisis del software?","re":"La fuente es la causa de que el software sea difícil (dominio, capacidad humana, flexibilidad, escenarios de uso, gestión). La característica de la crisis es el síntoma observado (retrasos, poca productividad, mantenimiento, baja calidad, dependencia de las personas).","f":"Clase 2, diap. 11 y 13"},
+    {"fr":"Etapa 1 de la evolución del software (1950-1965)","re":"Esfuerzo centrado en el hardware, ausencia de métodos y software a la medida con baja distribución.","f":"Clase 2, diap. 15"},
+    {"fr":"Etapa 2 de la evolución del software (1965-1976)","re":"Programas de gran extensión, aparición de las casas de software, mantenimiento difícil, imprecisión en planificación y costos, e inicio de la crisis del software. Incluye la conferencia de la OTAN de 1968.","f":"Clase 2, diap. 16"},
+    {"fr":"Según Boehm (1975), el 45% de los errores se origina en ___","re":"Los requisitos y el diseño preliminar. Por eso conviene reforzar el levantamiento y la validación de requisitos con el cliente y revisar el diseño antes de codificar.","f":"Clase 2, diap. 16"},
+    {"fr":"Etapa 3 de la evolución del software (1976-1989)","re":"Hardware a bajo costo, popularización de los PC y grandes inversiones de la industria en productos de software. La crisis no termina: persiste la imprecisión en planificación y estimación de costos.","f":"Clase 2, diap. 17"},
+    {"fr":"Etapa 4 de la evolución del software (1989-2000)","re":"Software con IA (sistemas expertos), entorno cliente-servidor y tecnologías internet. Se reconoce el valor de la información y la crisis se agudiza por el mantenimiento. Truco: internet empieza en la 4; web omnipresente y móviles son de la 5.","f":"Clase 2, diap. 18"},
+    {"fr":"Etapa 5 de la evolución del software (2000 en adelante)","re":"Omnipresencia de la web, dispositivos móviles, reutilización de información y componentes reutilizables. Como la Etapa 4, cierra con la necesidad de una metodología para el desarrollo de software.","f":"Clase 2, diap. 20"},
+    {"fr":"Factores principales del fracaso de proyectos según el Chaos Report (1995)","re":"Falta de comunicación con los usuarios, requisitos incompletos y cambios a los requisitos. Son problemas de personas y requisitos, no de tecnología, igual que el dato de Boehm (1975).","f":"Clase 2, diap. 19"},
+    {"fr":"Tendencias de evolución de la Ingeniería de Software","re":"Metodologías ágiles, experimentación en IS, desarrollo dirigido por modelos (MDD), líneas de productos de software, low code-no code, IA para el desarrollo, serverless, microservicios, DevOps y ciberseguridad.","f":"Clase 2, diap. 21-22"},
+    {"fr":"¿Qué diferencia hay entre líneas de productos de software y aplicaciones serverless?","re":"Líneas de productos: construir una familia de productos parecidos a partir de una base común, variando solo lo necesario. Serverless: ejecutar funciones en la nube sin administrar servidores.","f":"Clase 2, diap. 21-22"},
+    {"fr":"¿Qué diferencia hay entre la falla del Mariner (1962) y la del Ariane 5 (1996)?","re":"Mariner: una fórmula mal codificada lo sacó de órbita (18.5 millones de dólares). Ariane 5: desbordamiento al convertir un flotante de 64 bits a un entero de 16 bits en el cálculo de la velocidad (500 millones). Truco: Mariner = fórmula; Ariane = conversión.","f":"Clase 2, diap. 23-24"},
+  ],
+  c3: [
+    {"fr":"¿Qué son las metodologías de desarrollo de software?","re":"Marcos de trabajo para estructurar, planear y mantener el control del proceso de desarrollo de un producto de software, de modo eficiente y riguroso y con un producto cercano al esperado.","f":"Clase 3, diap. 4"},
+    {"fr":"Tipos de metodologías vistos en clase","re":"Cascada, Prototipos, Espiral, Iterativo y metodologías ágiles. El desarrollo Big Bang no está en la lista de la clase.","f":"Clase 3, diap. 5"},
+    {"fr":"Modelo en Cascada: autores y fases en orden","re":"Lo propuso Royce (1970), lo revisó Boehm (1980) y lo intervino Sommerville (1985). Fases: Análisis → Diseño → Codificación → Pruebas → Implementación → Mantenimiento. Aquí Implementación es poner en funcionamiento, no programar (eso es Codificación).","f":"Clase 3, diap. 6"},
+    {"fr":"¿Cuándo conviene el modelo en Cascada?","re":"Con requisitos estables y una idea clara de lo esperado, cuando el cliente no puede alterar el alcance, cuando no hay dudas sobre qué hacer y cuando el equipo tiene poca experiencia. Un cambio a mitad obliga a volver a Análisis y Diseño, con retrabajo costoso.","f":"Clase 3, diap. 7"},
+    {"fr":"Cuadrantes del modelo en Espiral","re":"Planificación, Análisis de riesgo, Implementación y Evaluación, recorridos en cada vuelta. El Análisis de riesgo explícito en cada ciclo es lo que la distingue de los demás modelos.","f":"Clase 3, diap. 8-9"},
+    {"fr":"¿Cómo minimiza el riesgo la Espiral y cuándo conviene?","re":"Divide el proyecto en segmentos pequeños y controlables. Conviene con lanzamientos frecuentes, cuando la gestión de riesgos y costos es fundamental, con requisitos ambiguos y con muchos cambios en el proyecto.","f":"Clase 3, diap. 9-10"},
+    {"fr":"¿Qué diferencia hay entre Cascada y Espiral al elegir modelo?","re":"Estabilidad (requisitos claros, alcance fijo) apunta a Cascada. Incertidumbre, cambios frecuentes y riesgo alto apuntan a Espiral.","f":"Clase 3, diap. 7-10"},
+    {"fr":"Modelo de Prototipos: tipo y ciclo","re":"Es un modelo evolutivo. Ciclo: Comunicación → Plan rápido → Modelado/Diseño rápido → Construcción del prototipo → Desarrollo, entrega y retroalimentación. Útil cuando el cliente necesita \"ver algo\" para decidir.","f":"Clase 3, diap. 11"},
+    {"fr":"Modelo Iterativo","re":"Modelo evolutivo que combina Cascada y Prototipos. Cada iteración recorre requerimientos, análisis y diseño, implementación, pruebas y evaluación, y entrega un producto ejecutable, no definitivo pero plenamente funcional.","f":"Clase 3, diap. 12-13"},
+    {"fr":"RUP: significado y fases en orden","re":"Rational Unified Process, ejemplo de modelo iterativo. Fases: Inicio (objetivos y alcance) → Elaboración (arquitectura) → Construcción (culmina la funcionalidad) → Transición (depura y entrega).","f":"Clase 3, diap. 14"},
+    {"fr":"Productos de trabajo de cada fase de RUP","re":"Inicio: Documento Visión, casos de uso iniciales, especificación de requisitos. Elaboración: diagrama de clases, modelo E-R, secuencias, modelo de dominio. Construcción: modelos completos, manual de usuario, prototipo beta. Transición: pruebas de aceptación, puesta en producción, estabilización.","f":"Clase 3, diap. 16"},
+    {"fr":"Características de las metodologías ágiles","re":"Iteraciones cortas, interacción permanente del equipo, asesoría constante del cliente y una versión estable del producto al final de cada iteración. Son iterativas e incrementales.","f":"Clase 3, diap. 17"},
+    {"fr":"Valores del Manifiesto Ágil (2001)","re":"Tiene 4 valores y 12 principios. Valores: personas e interacciones sobre procesos y herramientas; software funcional sobre documentación exhaustiva; colaboración con el cliente sobre negociación del contrato; respuesta ante el cambio sobre seguir un plan. Lo de la derecha también se valora, pero menos.","f":"Clase 3, diap. 18-19"},
+    {"fr":"Principios ágiles vistos en clase","re":"Satisfacer al cliente, aceptar requisitos cambiantes, entregar valor con frecuencia, colaboración diaria, equipos motivados, comunicación cara a cara, medir el progreso, ritmo sostenible, excelencia técnica, simplicidad, equipos autoorganizados y mejora continua.","f":"Clase 3, diap. 20"},
+    {"fr":"Scrum: roles, duración del Sprint y frecuencia del Daily","re":"Roles: Product Owner, Scrum Master y Equipo (la Guía Scrum 2020 los llama Developers). El Sprint dura de 1 a 4 semanas (la Guía: un mes o menos). El Daily Scrum se hace cada 24 horas.","f":"Clase 3, diap. 21"},
+    {"fr":"¿Qué diferencia hay entre artefactos y ceremonias de Scrum?","re":"Artefactos (listas o resultados): Product Backlog, Sprint Backlog y trabajo terminado. Ceremonias (reuniones): Sprint Planning Meeting, Daily Scrum, Sprint Review y Sprint Retrospective.","f":"Clase 3, diap. 21"},
+    {"fr":"¿Qué diferencia hay entre Sprint Review, Sprint Retrospective y Daily Scrum?","re":"Review: se inspecciona con los interesados lo construido (mira el producto). Retrospective: el equipo mejora su forma de trabajar (mira el proceso). Daily: reunión corta para revisar el avance y ajustar el plan (mira el día). Lo que se hará en el siguiente Sprint se elige en la Planning.","f":"Clase 3, diap. 21"},
+    {"fr":"¿Qué diferencia hay entre Product Owner y Scrum Master?","re":"El Product Owner, una sola persona y no un comité, maximiza el valor del producto y ordena el Product Backlog. El Scrum Master vela porque Scrum se entienda y se aplique, y ayuda a eliminar impedimentos. Truco: el PO decide qué va primero; el SM cuida cómo se trabaja.","f":"Clase 3, diap. 21 y Guía Scrum 2020"},
+    {"fr":"¿Qué diferencia hay entre Product Backlog y Sprint Backlog?","re":"El Product Backlog es la lista ordenada de todo lo que necesita el producto y lo gestiona el Product Owner. El Sprint Backlog es la parte elegida en la Sprint Planning para un Sprint. Compromisos (Guía 2020): Objetivo del Producto y Objetivo del Sprint.","f":"Clase 3, diap. 21 y Guía Scrum 2020"},
+    {"fr":"Metodologías ágiles listadas en clase","re":"Kanban, XP, Crystal, AUP, Scrumban, FDD, DSDM, ASD y Lean. Cuidado: AUP sí es ágil, mientras que RUP es iterativo y no está en la lista.","f":"Clase 3, diap. 23"},
+  ],
+  c4: [
+    {"fr":"Fases del ciclo de vida del software visto en clase, en orden","re":"Definición de necesidades → Análisis → Diseño → Codificación → Pruebas → Validación → Mantenimiento y evolución.","f":"Clase 4, diap. 3"},
+    {"fr":"¿Qué diferencia hay entre Pruebas y Validación en el ciclo de vida?","re":"En Pruebas se verifica que el software funcione técnicamente (¿funciona?). En Validación, que va después, se confirma con el interesado que el producto responde a lo que necesita (¿es lo que el cliente quería?).","f":"Clase 4, diap. 3"},
+    {"fr":"¿A qué se orientan los modelos de la fase de definición?","re":"A definir una terminología común entre interesados y analistas, reconocer los límites del sistema y su interacción con el entorno, identificar los procesos del negocio donde está el problema y estructurar formalmente el problema. Todo es entender el problema, no construir la solución.","f":"Clase 4, diap. 5"},
+    {"fr":"Partes de la Fase de Definición y qué contiene cada una","re":"1. Planeación Estratégica (la organización y su estrategia). 2. Contexto: descripción de la organización, alcance, actores humanos y unidades organizacionales. 3. Análisis del Problema: modelo verbal, esquema preconceptual, modelo del dominio y diagrama de procesos de la situación actual.","f":"Clase 4, diap. 6"},
+    {"fr":"Objetivo e importancia de la Planeación Estratégica","re":"Usar los recursos de forma eficiente y aumentar la productividad para lograr más ganancias y crecimiento. Permite trazar y cumplir objetivos uniendo las fortalezas de la empresa con las oportunidades del mercado.","f":"Clase 4, diap. 8-9"},
+    {"fr":"Etapas del proceso de Planeación Estratégica","re":"Formulación (analizar entorno e interno y elegir estrategias), implantación (ponerlas en marcha) y evaluación (revisar resultados). Es cíclico: la evaluación puede llevar a reformular. Truco: formular es decidir, implantar es ejecutar y evaluar es revisar.","f":"Clase 4, diap. 11-12"},
+    {"fr":"¿Qué diferencia hay entre implantación y evaluación de la estrategia?","re":"Implantación: objetivos anuales, políticas, motivar empleados, asignar recursos y generar una cultura que soporte las estrategias. Evaluación: revisar los factores internos y externos que las fundamentan, medir el desempeño y tomar acciones correctivas.","f":"Clase 4, diap. 11-12"},
+    {"fr":"Beneficios financieros vs. no financieros de la Planeación Estratégica","re":"Financieros: mayor rentabilidad y disminución de costos. No financieros: entender a los competidores y las amenazas externas, más productividad, menos resistencia al cambio, prevenir problemas e identificar oportunidades. Truco: si se mide directamente en pesos, es financiero.","f":"Clase 4, diap. 13-14"},
+    {"fr":"Componentes de la Planeación Estratégica","re":"Misión, visión, objetivos estratégicos, valores corporativos, mapa de procesos, DOFA y estrategias. El organigrama no es uno de ellos: va en el Contexto (Actores humanos y unidades organizacionales).","f":"Clase 4, diap. 15"},
+    {"fr":"¿Qué diferencia hay entre misión y visión?","re":"Misión: razón de ser del negocio, descripción concisa de su propósito, escrita en presente. Visión: a dónde se quiere llegar, un futuro relativamente remoto en las mejores condiciones posibles. Truco: misión = por qué existimos hoy; visión = dónde nos vemos.","f":"Clase 4, diap. 16-18"},
+    {"fr":"Componentes de la definición de una misión","re":"Mercado de consumidores, producto, tecnología, preocupación por sobrevivir, filosofía de la empresa y preocupación por la imagen pública.","f":"Clase 4, diap. 16"},
+    {"fr":"Objetivos estratégicos: qué son y cómo deben ser","re":"Logros que la entidad espera cumplir para realizar su misión. Deben ser claros, realistas, desafiantes, medibles y coherentes entre sí. Truco: cifra + plazo indica objetivo; una aspiración de futuro sin cifras es visión.","f":"Clase 4, diap. 20-21"},
+    {"fr":"Valores corporativos","re":"Creencias compartidas por todos en la organización que definen la cultura y las prioridades, y son base para la toma de decisiones. No tienen cifras ni plazos: nombran una cualidad (respeto, transparencia) y cómo se vive.","f":"Clase 4, diap. 23-24"},
+    {"fr":"Mapa de procesos: grupos y orden de construcción","re":"Grupos: estratégicos (dirigen), misionales o core (entregan el producto o servicio al cliente) y de apoyo (sostienen a los demás). Orden: listar con lluvia de ideas, clasificar y luego dibujar el mapa.","f":"Clase 4, diap. 25"},
+    {"fr":"¿Cómo distinguir un proceso estratégico, misional o de apoyo?","re":"Si decide qué hacer, es estratégico; si lo hace para el cliente, es misional; si ayuda a hacerlo (nómina, contratación, cobro), es de apoyo. Cuenta la función, no el contacto con el cliente, y un mismo proceso puede ser misional en una empresa y de apoyo en otra.","f":"Clase 4, diap. 25"},
+    {"fr":"DOFA: análisis interno vs. del entorno","re":"Fortalezas y Debilidades son del medio interno (la empresa puede actuar sobre ellas). Oportunidades y Amenazas son del entorno (no dependen de ella). Se separan por el origen del factor, no por su gravedad: una amenaza grave no se vuelve debilidad.","f":"Clase 4, diap. 29-31"},
+    {"fr":"Estrategias FO, DO, FA y DA","re":"FO: maximizar F y O. DO: minimizar D y maximizar O. FA: maximizar F y minimizar A. DA: minimizar D y A (la más defensiva). Regla: lo positivo (F, O) se maximiza y lo negativo (D, A) se minimiza.","f":"Clase 4, diap. 31"},
+    {"fr":"¿Qué son las estrategias en la Planeación Estratégica?","re":"El plan de acción para implementar los objetivos estratégicos y determinar el presupuesto. Se formulan cruzando los factores de la DOFA. Orden: misión y visión orientan, los objetivos concretan y las estrategias dicen cómo lograrlos.","f":"Clase 4, diap. 31"},
+    {"fr":"¿La DOFA solo se usa al formular la estrategia?","re":"No. En la evaluación se revisan de nuevo los factores internos (F, D) y externos (O, A) que fundamentan las estrategias; si cambian, la estrategia puede dejar de tener sentido y hay que corregirla.","f":"Clase 4, diap. 12 y 29-31"},
+  ],
+  c5: [
+    {"fr":"Objetivo de la subfase de Contexto","re":"Delimitar el contexto del software que se piensa construir para acercar a analistas e interesados. Se delimitan las áreas involucradas y sus objetivos, los actores y sus funciones, sus roles e intereses, y el vocabulario propio. No incluye decisiones técnicas.","f":"Clase 5, diap. 6"},
+    {"fr":"Secciones del Contexto, en orden","re":"2.1 Descripción general de la organización, 2.2 Alcance y 2.3 Actores humanos y unidades organizacionales involucradas. Van de lo general a lo particular: qué organización es, qué se interviene y quiénes participan.","f":"Clase 5, diap. 8-12"},
+    {"fr":"¿Qué preguntas responde la Descripción general de la organización (2.1)?","re":"¿Cuánto tiempo lleva en el mercado? ¿Cuántos empleados tiene hoy? ¿Cuál es su actividad principal? Si un texto con esos datos aparece en Actores y roles, está mal ubicado.","f":"Clase 5, diap. 8"},
+    {"fr":"¿Qué se plantea en la sección de Alcance (2.2)?","re":"Los procesos de la organización para los que se construirá el software y los que NO se intervendrán, en una tabla SI / NO. Declarar lo que queda por fuera evita expectativas equivocadas de los interesados.","f":"Clase 5, diap. 9"},
+    {"fr":"¿Qué incluye la sección 2.3 Actores humanos y unidades organizacionales?","re":"2.3.1 Organigrama del área o áreas que participan en el proceso, 2.3.2 Responsabilidades propias del área y 2.3.3 Actores y roles. La DOFA, la misión y la visión no van aquí, sino en la Planeación Estratégica.","f":"Clase 5, diap. 10-12"},
+    {"fr":"Modelo verbal del proceso actual","re":"Descripción en lenguaje natural que explica en detalle cómo la organización realiza hoy una tarea, para identificar problemas que una solución informática podría resolver. Describe el proceso actual, no la solución futura (botones, correos automáticos).","f":"Clase 5, diap. 15"},
+    {"fr":"Cuello de botella","re":"Problema del proceso actual que justifica buscar una solución informática: el punto donde el proceso se atasca o se vuelve lento. Busca demoras, reprocesos o errores repetidos en el modelo verbal.","f":"Clase 5, diap. 15"},
+    {"fr":"¿Qué características debe tener un buen modelo verbal?","re":"Claridad, precisión y buen nivel de detalle. No tiene estructura formal ni usa notaciones como UML, lo que permite que el interesado lo lea y lo valide.","f":"Clase 5, diap. 16"},
+    {"fr":"¿Qué se debe poder identificar a partir de un buen modelo verbal?","re":"Los actores que participan, las tareas, actividades o subprocesos, la información requerida (entrada) y la información obtenida (salida) de cada tarea. Luego se convierten en conceptos y relaciones del esquema preconceptual.","f":"Clase 5, diap. 17"},
+    {"fr":"Esquema preconceptual","re":"Representación intermedia entre las especificaciones en lenguaje natural (modelos verbales) y los diagramas de modelado del software. Se construye a partir del modelo verbal: sustantivos → conceptos, verbos → relaciones.","f":"Clase 5, diap. 15 y 19"},
+    {"fr":"¿Para qué sirve el esquema preconceptual?","re":"Para entender el problema que se desea resolver y para que el analista valide ese entendimiento con el interesado. Por eso usa el vocabulario del interesado (CLIENTE, PEDIDO) y no términos técnicos como nombres de tablas.","f":"Clase 5, diap. 20"},
+    {"fr":"Tipos de elementos del esquema preconceptual","re":"Nodos: concepto, nota, condicional, referencia y operador. Relaciones: estructural, dinámica, de logro y eventual. Conectores: conexión e implicación. Recolectores: especificación, restricción, marco y evento.","f":"Clase 5, diap. 21"},
+    {"fr":"Nodo CONCEPTO","re":"Sustantivo o frase nominal del discurso del interesado (VUELO, PASAJERO). Se dibuja como rectángulo y se escribe en singular: HORA_DE_LLEGADA, no HORAS_DE_LLEGADA. Truco: sustantivo = rectángulo; verbo = óvalo.","f":"Clase 5, diap. 22 y 25-26"},
+    {"fr":"CONCEPTO COMPUESTO","re":"Concepto dibujado con su atributo dentro del mismo recuadro; equivale a la relación estructural Concepto tiene Atributo (USUARIO tiene TIPO). Se usa en condicionales como Usuario.Tipo. Dibujar además la triada \"tiene\" repite la información.","f":"Clase 5, diap. 29"},
+    {"fr":"Nodo NOTA","re":"Rectángulo punteado ligado a cualquier elemento con una línea punteada. Sirve para comentarios o para indicar los valores posibles de un concepto (Sexo: Femenino / Masculino).","f":"Clase 5, diap. 22 y 27","img":"pc_rect_punteado"},
+    {"fr":"Nodo CONDICIONAL","re":"Rombo que representa restricciones o reglas del negocio con expresiones de operadores y conceptos en forma de árbol (Usuario.Tipo = \"Profesor\"). Se une con una implicación a la relación dinámica que solo ocurre si se cumple la condición.","f":"Clase 5, diap. 22 y 32-33","img":"pc_rombo"},
+    {"fr":"¿Qué diferencia hay entre una nota y un condicional?","re":"La nota solo informa (comentarios o valores posibles) y no expresa formalmente una regla. El condicional restringe cuándo puede ocurrir una relación dinámica. Truco: si solo informa, es nota; si restringe, es condicional.","f":"Clase 5, diap. 27 y 32"},
+    {"fr":"Nodo REFERENCIA","re":"Círculo de borde continuo con un número. Se pone el mismo número en el origen y en el destino para evitar líneas largas que crucen el esquema; funciona como un \"continúa en\".","f":"Clase 5, diap. 22; Clase 6, diap. 5","img":"pc_circulo_num"},
+    {"fr":"Nodo OPERADOR","re":"Círculo de borde punteado que contiene símbolos como =, < o >=. Se usa dentro de los condicionales para armar la expresión. No lo confundas con la referencia: círculo continuo con número = referencia; círculo punteado con símbolo = operador.","f":"Clase 5, diap. 22","img":"pc_circulo_punteado"},
+    {"fr":"Relación ESTRUCTURAL","re":"Usa solo los verbos \"ser\" y \"tener\" (ALUMNO es PERSONA, ALUMNO tiene NOMBRE). Expresa cómo está compuesto o clasificado el dominio, no acciones. Se dibuja con óvalo de borde continuo delgado.","f":"Clase 5, diap. 23 y 28","img":"pc_rel_continua"},
+    {"fr":"¿Qué se hace con verbos como \"incluye\" o \"pertenece a\" en el esquema preconceptual?","re":"Se llevan a \"ser\" o \"tener\" (relación estructural). Ojo con el sentido: \"EMPLEADO pertenece a SUCURSAL\" se convierte en SUCURSAL tiene EMPLEADO.","f":"Clase 5, diap. 28"},
+    {"fr":"Relación DINÁMICA","re":"Verbo que refleja una actividad que alguien ejecuta (registra, realiza, prepara). Se dibuja con óvalo de borde punteado. Prueba: si puedes decir quién hace la acción y cuándo, es dinámica.","f":"Clase 5, diap. 23 y 30","img":"pc_rel_punteada"},
+    {"fr":"Granularidad de una relación dinámica","re":"El verbo debe tener el nivel de detalle que el interesado puede validar. Verbos muy generales (administra, gestiona, maneja) esconden varias actividades y deben desglosarse (selecciona empleado, paga impuesto); los detalles de interfaz (hacer clic) no son del dominio.","f":"Clase 5, diap. 30"},
+    {"fr":"¿Qué diferencia hay entre una relación dinámica y una estructural disfrazada de verbo?","re":"Verbos como \"proviene de\" o \"se ubica en\" no describen una actividad: esconden un \"tener\" y van como estructurales. Al revés, una acción como \"toma el pedido\" no debe modelarse con \"tiene\". Primero decide si alguien ejecuta una acción.","f":"Clase 5, diap. 28-31"},
+    {"fr":"Relación DE LOGRO","re":"Uno de los cuatro tipos de relación. Se dibuja con óvalo de borde grueso (un solo borde). No la confundas con la estructural (borde continuo delgado) ni con la eventual (doble óvalo).","f":"Clase 5, diap. 23","img":"pc_rel_gruesa"},
+    {"fr":"Relación EVENTUAL","re":"Uno de los cuatro tipos de relación. Se dibuja con doble óvalo, uno dentro de otro; es la única relación con dos bordes. Truco de bordes: continuo delgado = estructural, punteado = dinámica, grueso = logro, doble = eventual.","f":"Clase 5, diap. 23","img":"pc_rel_doble"},
+    {"fr":"Conector CONEXIÓN","re":"Flecha delgada que une un concepto con una relación (quién ejecuta la acción) y una relación con un concepto (a quién se transfiere la acción). Así se forman triadas como PACIENTE → pide → CITA_MÉDICA.","f":"Clase 5, diap. 34"},
+    {"fr":"Conector IMPLICACIÓN","re":"Flecha gruesa que establece precondiciones entre relaciones dinámicas, y entre un condicional y una relación dinámica. Se lee: si ocurre el origen, entonces puede ocurrir el destino; no indica simultaneidad. Nunca sale de un concepto.","f":"Clase 5, diap. 35-36"},
+    {"fr":"¿Qué diferencia hay entre conexión e implicación?","re":"La conexión (flecha delgada) arma cada frase o triada: concepto → relación → concepto. La implicación (flecha gruesa) ordena las frases entre sí. Que dos triadas compartan un concepto no indica precedencia; para eso hace falta una implicación.","f":"Clase 5, diap. 34-36"},
+    {"fr":"Recolector MARCO","re":"Minimiza el número de conexiones agrupando triadas dinámicas con el mismo origen y destino (PROFESOR → [registra, edita, elimina] → ALUMNO) o conceptos que son características de otro (PROFESOR tiene [Nombre, Teléfono]).","f":"Clase 5, diap. 37-38"},
+    {"fr":"¿Qué elemento del esquema preconceptual usar para cada necesidad?","re":"Regla del negocio → condicional. Valores posibles o comentario → nota. Evitar líneas largas → referencia. Agrupar triadas o características repetidas → marco. Precondición entre actividades → implicación. Quién ejecuta la acción → conexión.","f":"Clase 5, diap. 27-38"},
+  ],
+  c6: [
+    {"fr":"¿Qué nodo del esquema preconceptual es esta figura y para qué sirve?","re":"Es la REFERENCIA: un círculo continuo con un número. Se pone el mismo número en el origen y en el destino de una conexión para no trazar una línea larga que cruce el diagrama. No la confundas con el operador, que es un círculo punteado y va dentro de los condicionales.","f":"Clase 6, diap. 9-10","img":"pc_circulo_num"},
+    {"fr":"¿Qué diferencia hay entre la referencia y el operador en el esquema preconceptual?","re":"La referencia es un círculo continuo con un número y une dos puntos lejanos del diagrama (mismo número en ambos extremos). El operador es un círculo punteado (=, <, >=) que solo se usa dentro de los condicionales. La referencia no impone ninguna restricción; el operador sí, porque forma parte de una regla.","f":"Clase 6, diap. 9-10"},
+    {"fr":"Relación de LOGRO","re":"Expresa una meta u objetivo de la organización, no una actividad concreta. Según Antón (1997, 1998), sus verbos se clasifican en tres grupos: mantenimiento, mejoramiento y realización. Truco: responde a '¿qué quiere conseguir la organización?'.","f":"Clase 6, diap. 11"},
+    {"fr":"Verbos de logro de MANTENIMIENTO","re":"Buscan que algo se sostenga: garantizar, mantener, conservar, gestionar, preservar, administrar, guardar, lograr, obtener, ofrecer, otorgar, entre otros. Truco: mantenimiento = 'que siga así'.","f":"Clase 6, diap. 11"},
+    {"fr":"Verbos de logro de MEJORAMIENTO","re":"Buscan cambiar una magnitud hacia arriba o hacia abajo: aumentar, desarrollar, disminuir, fomentar, incrementar, mejorar, reducir. Truco: mejoramiento = 'más o menos que ahora'.","f":"Clase 6, diap. 11"},
+    {"fr":"Verbos de logro de REALIZACIÓN","re":"Expresan el objetivo de llevar algo a cabo: avanzar, causar, componer, disponer, efectuar, ejecutar, formar, formular, preparar, promover, producir. Ojo: aunque suenen a actividad, como logro son metas y se dibujan con óvalo grueso, no punteado.","f":"Clase 6, diap. 11"},
+    {"fr":"¿Qué diferencia hay entre una relación de logro y una relación dinámica?","re":"La de logro es una meta de la organización (garantizar, incrementar, producir) y se dibuja con óvalo de borde grueso. La dinámica es una actividad concreta que un actor ejecuta sobre un concepto (registra, paga) y se dibuja con óvalo punteado.","f":"Clase 6, diap. 11"},
+    {"fr":"Una relación de logro solo se puede conectar a ___","re":"Un concepto, una relación dinámica o una relación estructural, siempre mediante el conector de logro (línea punteada gruesa). No se conecta a condicionales ni a notas. Su lectura depende del elemento al que se une.","f":"Clase 6, diap. 12"},
+    {"fr":"¿Cómo se lee una relación de logro unida a un CONCEPTO?","re":"Como 'Verbo + Concepto'. Ejemplo: 'Garantizar' unido al concepto 'Encuentro' se lee 'Garantizar Encuentro'. El concepto es lo que se quiere lograr, no quien ejecuta el logro.","f":"Clase 6, diap. 13"},
+    {"fr":"¿Cómo se lee una relación de logro unida a una relación DINÁMICA?","re":"El objetivo recae sobre la actividad: 'Verbo de logro + la acción'. Ejemplo: 'Fomentar' unido a 'Competidor participa Competencia' se lee 'Fomentar la participación en la Competencia'.","f":"Clase 6, diap. 13"},
+    {"fr":"¿Cómo se lee una relación de logro unida a una relación ESTRUCTURAL?","re":"Como 'Lograr que X tenga Y'. Ejemplo: 'Lograr' unido a 'Equipo tiene Competidor' se lee 'Lograr que Equipo tenga Competidor'. El objetivo recae sobre la composición, no sobre una actividad.","f":"Clase 6, diap. 13"},
+    {"fr":"¿Qué diferencia hay entre el conector de logro y la implicación?","re":"El conector de logro es una línea punteada gruesa que sale de una relación de logro hacia lo que se quiere lograr; no indica orden. La implicación es una flecha gruesa y significa que el origen debe darse antes que el destino. Truco: punteado grueso = meta; flecha gruesa = orden.","f":"Clase 6, diap. 12 y 17"},
+    {"fr":"Relación EVENTUAL: ¿qué verbos usa y cómo se dibuja?","re":"Describe sucesos que ocurren sin que un actor los ejecute sobre otro concepto: llover, nevar, tronar, sonar, empezar, terminar, surgir, aparecer, llegar, venir, nacer, morir. Se dibuja con doble óvalo.","f":"Clase 6, diap. 14-15"},
+    {"fr":"Recolector de EVENTO DISPARADOR","re":"Combina un concepto con un verbo eventual (por ejemplo, 'LlamadoParaPropuestas aparece'). Solo puede conectarse a una relación dinámica, mediante una implicación que sale de él: el evento ocurre antes y desencadena la actividad.","f":"Clase 6, diap. 16"},
+    {"fr":"Recolector de EVENTO RESULTADO","re":"Combina un concepto con un participio (por ejemplo, 'Propuesta escrita') y expresa lo que queda después de una actividad. Solo se conecta recibiendo una implicación que viene de una relación dinámica ('Investigador escribe Propuesta' ⇒ 'Propuesta escrita').","f":"Clase 6, diap. 16-17"},
+    {"fr":"¿Qué diferencia hay entre un evento disparador y un evento resultado?","re":"El disparador usa un verbo eventual ('Timbre suena'), va ANTES de la actividad y de él sale la implicación. El resultado usa un participio ('Factura pagada'), va DESPUÉS de la actividad y a él llega la implicación. Fíjate en la forma del verbo.","f":"Clase 6, diap. 14-17"},
+    {"fr":"¿Entre qué elementos establece precondiciones la implicación?","re":"a) Entre relaciones dinámicas; b) de un condicional a una relación dinámica; c) de un evento disparador a una dinámica y de una dinámica a un evento resultado. En todos los casos el origen debe darse antes que el destino.","f":"Clase 6, diap. 17"},
+    {"fr":"Si varias implicaciones llegan a la misma relación dinámica, ¿qué significa?","re":"Que todas las precondiciones deben cumplirse para que la actividad ocurra. Por ejemplo, una dinámica puede recibir una implicación desde un evento disparador y otra desde un condicional: el evento debe haber ocurrido y la condición debe cumplirse.","f":"Basado en Clase 6, diap. 16-18"},
+    {"fr":"¿Qué diferencia hay entre un evento disparador y un condicional como precondición?","re":"Ambos llegan con implicación a una relación dinámica. Si la frase habla de algo que ocurre ('cuando empieza el turno'), es un evento disparador. Si compara un atributo con un valor mediante un operador ('solo si Bodega.Estado = Abierta'), es un condicional.","f":"Basado en Clase 6, diap. 14-18"},
+    {"fr":"¿Cómo se clasifica cada frase de un modelo verbal al pasarla al esquema preconceptual?","re":"Las metas ('busca', 'quiere', 'tiene como objetivo') son relaciones de logro; los sucesos ('cuando llega') son eventos; las reglas ('si...') son condicionales; las acciones de los actores son dinámicas; ser y tener son estructurales. Luego se elige el conector: implicación para precondiciones y conector de logro solo para metas.","f":"Basado en Clase 6, diap. 11-18"},
+  ],
+  c7: [
+    {"fr":"¿Qué significa \"dominio\" en Ingeniería de Software?","re":"Dominio es una estructura u organización de temas o conocimientos. En Ingeniería de Software se habla del dominio del problema: la parte del mundo real que el software debe atender.","f":"Clase 7, diap. 4"},
+    {"fr":"Modelo del Dominio","re":"Representa las cosas, entidades, ideas, clases conceptuales u objetos del mundo real (dominio de interés) y sus relaciones. NO representa componentes de software como pantallas, tablas o controladores.","f":"Clase 7, diap. 5"},
+    {"fr":"El modelo del dominio se considera un ___","re":"Diccionario visual de abstracciones de clases conceptuales, vocabulario e información del dominio. Su función es nombrar y relacionar conceptos, no describir el software.","f":"Clase 7, diap. 5"},
+    {"fr":"¿En qué momento del desarrollo se elabora el modelo del dominio?","re":"En la definición, como parte del análisis del problema, junto con el modelo verbal, el esquema preconceptual y el diagrama de procesos.","f":"Clase 7, diap. 5"},
+    {"fr":"¿Cómo saber si algo NO debe ir como clase en el modelo del dominio?","re":"Si solo existe porque hay un software (botón, pantalla, tabla SQL, controlador), pertenece al diseño y no al modelo del dominio. Prueba: si existiría aunque todo se hiciera en papel, es candidato a clase conceptual.","f":"Basado en Clase 7, diap. 5"},
+    {"fr":"¿Cuáles son los elementos del modelo del dominio?","re":"Clase conceptual (elemento del mundo real), atributos (propiedades relevantes) y relación de asociación (vincula dos clases con un verbo). También se usa la generalización 'es'. No hay métodos, porque no se modela comportamiento de software.","f":"Clase 7, diap. 6-7"},
+    {"fr":"Clase conceptual: ¿representa un tipo o un caso particular?","re":"Un tipo de cosa del dominio (MASCOTA, PERRO). Un caso concreto, como una mascota llamada Firulais, no es clase: es el valor de un atributo (nombre) de MASCOTA.","f":"Basado en Clase 7, diap. 5-9"},
+    {"fr":"Atributo (modelo del dominio)","re":"Propiedad relevante de una clase conceptual; se escribe dentro de la clase (por ejemplo, placa, marca y color en VEHÍCULO). Cada atributo va en la clase a la que describe, sin duplicarse en otras clases.","f":"Clase 7, diap. 6-7"},
+    {"fr":"Relación de ASOCIACIÓN (modelo del dominio)","re":"Vincula dos clases conceptuales a través de un verbo (MECÁNICO —repara→ VEHÍCULO). Suele provenir de una relación dinámica del esquema preconceptual.","f":"Clase 7, diap. 6"},
+    {"fr":"Generalización \"es\" en el modelo del dominio","re":"La subclase es un tipo de la superclase y hereda sus atributos; lo común va una sola vez en la superclase y la subclase solo agrega lo propio. El sentido va de lo específico a lo general: AUTOMÓVIL es VEHÍCULO, no al revés.","f":"Clase 7, diap. 8-9"},
+    {"fr":"¿Qué diferencia hay entre una asociación y una generalización (\"es\")?","re":"Usa 'es' solo si la frase 'todo X es un Y' es verdadera (todo gerente es un empleado). Si X y Y son cosas distintas que interactúan, usa una asociación con verbo (LECTOR —solicita→ PRÉSTAMO). Ser parte de algo tampoco es 'es'.","f":"Basado en Clase 7, diap. 6-9"},
+    {"fr":"¿Cuándo un concepto es clase conceptual y cuándo es atributo?","re":"Si interesa registrar datos propios de él (nombre, teléfono, especialidad...), es clase y se asocia a la otra. Si es un simple valor que describe a otra clase (color 'rojo' del vehículo), es atributo. Si un atributo gana datos propios, pasa a ser clase.","f":"Basado en Clase 7, diap. 6-7 y 18"},
+    {"fr":"¿Dónde va un dato que depende de la combinación de dos clases?","re":"En una clase intermedia que une a ambas. Ejemplo: la nota de un estudiante en una asignatura no va en ESTUDIANTE ni en ASIGNATURA, sino en una clase como INSCRIPCIÓN, asociada con las dos.","f":"Basado en Clase 7, diap. 15-16"},
+    {"fr":"Consistencia entre modelos","re":"Relación y coherencia que debe existir entre los elementos de los diferentes productos de trabajo que describen el dominio: lo que aparece en un modelo debe tener su correspondencia en el otro.","f":"Clase 7, diap. 17"},
+    {"fr":"Regla 1 de consistencia (esquema preconceptual → modelo del dominio)","re":"Los actores del modelo verbal son conceptos en el esquema preconceptual y clases conceptuales en el modelo del dominio. Si falta la clase del actor, tampoco puede existir la asociación de su relación dinámica.","f":"Clase 7, diap. 18"},
+    {"fr":"Regla 2 de consistencia (esquema preconceptual → modelo del dominio)","re":"Cada concepto del esquema preconceptual pasa a ser una clase conceptual o un atributo, según su papel. Por eso no es inconsistente que un concepto como Nombre no aparezca como clase: aparece como atributo.","f":"Clase 7, diap. 18"},
+    {"fr":"Regla 3 de consistencia (esquema preconceptual → modelo del dominio)","re":"Cada relación dinámica se convierte en una asociación con el mismo verbo entre las clases correspondientes. Cambiar el verbo por 'tiene' o convertir el verbo en una clase (registra → REGISTRO) rompe la consistencia.","f":"Clase 7, diap. 18"},
+    {"fr":"¿Cómo pasa al modelo del dominio la relación estructural \"es\" del esquema preconceptual?","re":"Como generalización: SUPERVISOR es EMPLEADO, con los atributos comunes en la superclase. Así se conserva el significado de la relación al cambiar de modelo.","f":"Basado en Clase 7, diap. 8-9 y 17"},
+    {"fr":"¿Qué elementos del esquema preconceptual no tienen correspondiente en el modelo del dominio?","re":"Los condicionales y los eventos: expresan reglas y sucesos, y el modelo del dominio no tiene elementos para ellos. Esa información se conserva en el esquema preconceptual.","f":"Basado en Clase 7, diap. 6-7 y 18"},
+  ],
+  c8: [
+    {"fr":"BPMN","re":"Business Process Model and Notation: la notación estándar que se usa en el curso para el diagrama de procesos. Representa actores en carriles, eventos, actividades, condiciones y almacenes.","f":"Clase 8, diap. 5"},
+    {"fr":"Proceso","re":"Secuencia de pasos que permite cumplir un objetivo (por ejemplo, hacer una venta o matricular un estudiante). También muestra el flujo de información: cómo se producen entradas y salidas de una actividad a otra.","f":"Clase 8, diap. 7"},
+    {"fr":"¿Qué muestra un diagrama de procesos?","re":"Las actividades que la organización lleva a cabo de manera secuencial, los pasos que convierten entradas en salidas y los flujos de materiales o información entre áreas o responsables. Describe cómo trabaja la organización, no cómo está construido el software.","f":"Clase 8, diap. 8"},
+    {"fr":"¿Cuál es el orden de los pasos para elaborar un diagrama de procesos?","re":"1) Identificar los actores; 2) identificar las tareas; 3) ordenarlas de forma secuencial; 4) asociar las tareas con los actores (en qué carril va cada una); 5) identificar los eventos; 6) reconocer la información que se recopila o genera, que conforma los almacenes.","f":"Clase 8, diap. 9"},
+    {"fr":"¿Qué representan las franjas Cliente, Vendedor y Repartidor de esta figura?","re":"Son actores (carriles): cada uno es una dependencia, grupo de personas o individuo responsable de las actividades dibujadas dentro de su franja. Los carriles son solo para actores, no para cosas como una base de datos.","f":"Clase 8, diap. 10","img":"dp_carriles"},
+    {"fr":"¿Qué diferencia hay entre el pool y el carril?","re":"El pool es el contenedor que representa el proceso o la organización completa y agrupa los carriles. Cada carril (lane) corresponde a un actor y contiene sus actividades. Truco: pool = el todo; carril = quién hace cada parte.","f":"Clase 8, diap. 10"},
+    {"fr":"Evento (diagrama de procesos)","re":"Suceso o momento significativo en la organización, como la necesidad de un producto que inicia una compra. Se dibuja como círculo: borde delgado para el inicio y borde grueso para el fin. Un proceso puede tener varios eventos de fin.","f":"Clase 8, diap. 10"},
+    {"fr":"¿Cómo se dibuja una actividad en el diagrama de procesos?","re":"Como un rectángulo con esquinas redondeadas, ubicado en el carril de su responsable. Formas clave: rectángulo redondeado = actividad, rombo = condición, círculo = evento, documento = almacén.","f":"Basado en Clase 8, diap. 10-11"},
+    {"fr":"Condición (rombo) en el diagrama de procesos","re":"Verificación de un hecho particular del proceso, formulada como pregunta de sí o no. Según la respuesta, el flujo sigue por un camino u otro, y siempre debe tener las salidas SÍ y NO.","f":"Clase 8, diap. 11"},
+    {"fr":"¿Cómo distinguir un evento, una actividad y una condición?","re":"Si se puede preguntar '¿quién lo hace?', es actividad. Si es una pregunta de sí o no, es condición. Si simplemente ocurre (llega la solicitud, termina el mes), es evento.","f":"Basado en Clase 8, diap. 9-11"},
+    {"fr":"¿Qué representan la figura en forma de documento y la línea punteada?","re":"Un almacén: información requerida o producida dentro del proceso, unido a la actividad con un flujo punteado. Aquí la flecha va de la actividad al almacén, así que es un almacén de salida.","f":"Clase 8, diap. 11-14","img":"dp_almacen"},
+    {"fr":"¿Qué diferencia hay entre un almacén de entrada y uno de salida?","re":"Es de entrada si la actividad lo consulta (la flecha punteada va del almacén a la actividad) y de salida si la actividad lo genera (va de la actividad al almacén). Un mismo almacén puede ser de salida para una actividad y de entrada para otra.","f":"Clase 8, diap. 11-14"},
+    {"fr":"Etiqueta de continuidad","re":"Elemento que vincula elementos lejanos del diagrama: se pone una etiqueta en el punto de salida y otra igual en el de llegada, en lugar de una línea larga. Cumple el mismo papel que la referencia en el esquema preconceptual.","f":"Clase 8, diap. 11 y 13"},
+    {"fr":"¿Cuáles son las reglas de sintaxis del diagrama de procesos?","re":"El condicional siempre debe tener las opciones SÍ y NO; siempre debe haber evento inicial y evento final; se usan etiquetas de continuidad para mejorar la legibilidad; y se diferencian los almacenes de entrada y de salida.","f":"Clase 8, diap. 12-13"},
+    {"fr":"¿Qué diferencia hay entre la línea continua y la punteada en el diagrama de procesos?","re":"La línea continua une actividades (y eventos y condiciones) y muestra el orden del trabajo, aunque cruce de un carril a otro. La punteada une almacenes con actividades. Truco: continua = secuencia; punteada = información que entra o sale.","f":"Clase 8, diap. 14"},
+    {"fr":"Punto muerto: ¿qué es y cómo se evita?","re":"Una actividad donde el flujo queda desconectado. Se evita así: toda actividad debe estar precedida por otra actividad, un evento o un condicional, y después de ella debe haber otra actividad, un evento, un condicional o el fin de proceso.","f":"Clase 8, diap. 14"},
+    {"fr":"¿Puede un almacén iniciar una actividad o ir dentro de la secuencia de actividades?","re":"No. Un almacén aporta información pero no activa actividades: si solo lo precede un almacén, la actividad queda como punto muerto. Los almacenes se unen con línea punteada y nunca van entre dos actividades unidas con líneas continuas.","f":"Basado en Clase 8, diap. 9-14"},
+    {"fr":"¿Toda actividad debe estar conectada a un almacén?","re":"No, esa regla no existe: muchas actividades no consultan ni generan información almacenada. Lo que se exige es diferenciar almacenes de entrada y salida cuando aparecen, evitar puntos muertos y usar el tipo de línea correcto.","f":"Basado en Clase 8, diap. 12-14"},
+  ],
+  c9: [
+    {"fr":"¿Qué herramienta se presentó en clase para modelar procesos BPMN?","re":"BizAgi (Bizagi Modeler), una herramienta gratuita para modelar procesos con BPMN. Trae la paleta de tareas, eventos, compuertas, pools y carriles.","f":"Clase 9, diap. 6"},
+    {"fr":"¿Qué representa esta actividad con el \"+\" abajo?","re":"Un subproceso: actividad compuesta que se descompone en otras actividades, con su propio inicio y fin. Sin el '+' es una tarea (actividad atómica). Truco: '+' en rectángulo = subproceso; '+' en rombo = compuerta paralela.","f":"Clase 9, diap. 8","img":"bpmn_subproceso"},
+    {"fr":"¿Qué diferencia hay entre un subproceso colapsado y uno expandido?","re":"Es el mismo concepto; cambia la visualización. El colapsado es una caja con '+' cuyo detalle está en otro diagrama, y ayuda a mantener legible el proceso principal. El expandido muestra dentro de la caja las actividades que lo componen.","f":"Clase 9, diap. 12-13"},
+    {"fr":"¿Cuáles son los tipos de tarea BPMN vistos en clase?","re":"User, Service, Receive, Send, Script, Manual y Business Rule Task. Cada uno se distingue por el ícono de la esquina superior izquierda. Las compuertas y los pools o carriles no son tipos de tarea.","f":"Clase 9, diap. 9"},
+    {"fr":"¿Qué tipo de tarea es esta (fíjate en el ícono de la esquina)?","re":"User Task (ícono de persona): la realiza una persona con ayuda de un software, por ejemplo, el usuario digita los datos y el sistema los registra.","f":"Clase 9, diap. 10","img":"bpmn_usuario"},
+    {"fr":"¿Qué tipo de tarea indica el engranaje de esta figura?","re":"Service Task (tarea automática): la ejecuta el sistema por sí solo, sin intervención humana, por ejemplo, cuando genera automáticamente una orden de pago.","f":"Clase 9, diap. 10","img":"bpmn_servicio"},
+    {"fr":"¿Qué tipo de tarea indica el sobre relleno de esta figura?","re":"Send Task: el propósito de la tarea es enviar un mensaje a otro participante (por ejemplo, una notificación al proveedor). Truco: sobre relleno = envía; sobre vacío = recibe.","f":"Clase 9, diap. 10","img":"bpmn_envio"},
+    {"fr":"¿Qué tipo de tarea indica el sobre vacío de esta figura?","re":"Receive Task: la tarea espera recibir un mensaje de otro participante para continuar. Sobre vacío = recibir; sobre relleno = enviar.","f":"Clase 9, diap. 10","img":"bpmn_recepcion"},
+    {"fr":"Manual Task","re":"Tarea que realiza una persona sin apoyo de software (por ejemplo, empacar un producto a mano). Se identifica con un ícono de mano, no de persona.","f":"Basado en Clase 9, diap. 9-10"},
+    {"fr":"Script Task","re":"Tarea que ejecuta un script o código dentro del motor de procesos. Se dibuja con un ícono de hoja con texto, no con un engranaje.","f":"Clase 9, diap. 9"},
+    {"fr":"Business Rule Task","re":"Tarea cuyo trabajo consiste en evaluar reglas del negocio, como una tabla de tarifas o de descuentos. Se identifica con un ícono de tabla. Es más específica que la Service Task: además de decir que es automática, dice qué hace.","f":"Basado en Clase 9, diap. 9-10 y 26"},
+    {"fr":"¿Qué diferencia hay entre User Task, Service Task y Manual Task?","re":"User: una persona la hace usando un software (ícono de persona). Service: el sistema la hace solo (engranaje). Manual: una persona la hace sin software (mano). Truco: persona + sistema = User; solo sistema = Service; solo persona = Manual.","f":"Clase 9, diap. 10"},
+    {"fr":"¿Cuáles son los tipos de evento de inicio en BPMN?","re":"Sin especificar, de mensaje, de temporización, de señal, de condición y múltiple; en clase se resaltaron los tres primeros. Todos son un círculo de borde delgado con el ícono del disparador. El inicio sin especificar (círculo vacío) es válido pero no dice qué dispara el proceso.","f":"Clase 9, diap. 14"},
+    {"fr":"¿Qué tipo de evento es este?","re":"Evento de inicio de temporización (reloj en un círculo de borde delgado): el proceso inicia en una fecha o cada cierto periodo, por ejemplo, 'cada 20 días'.","f":"Clase 9, diap. 15","img":"bpmn_inicio_tiempo"},
+    {"fr":"¿Qué tipo de evento es este círculo de borde delgado con un sobre?","re":"Evento de inicio de mensaje: el proceso arranca al recibir un mensaje, como el correo de un cliente con una solicitud.","f":"Clase 9, diap. 15","img":"bpmn_inicio_mensaje"},
+    {"fr":"Evento de inicio de señal","re":"Inicio que se dispara por una señal emitida por otro proceso. Lleva un triángulo dentro del círculo de borde delgado; no lo confundas con el de temporización, que lleva un reloj.","f":"Clase 9, diap. 14"},
+    {"fr":"¿Qué tipos de eventos intermedios se vieron y cómo se dibujan?","re":"Simple (sin indicar tipo), temporizador (asociado a tiempos) y mensaje (asociado a mensajes). Ocurren entre el inicio y el fin y se dibujan con doble borde. Truco: borde delgado = inicio, doble = intermedio, grueso = fin.","f":"Clase 9, diap. 16"},
+    {"fr":"¿Qué diferencia hay entre un evento intermedio de temporizador y un inicio de temporización?","re":"El intermedio (reloj en círculo de doble borde) detiene el flujo a mitad del proceso hasta que se cumple un plazo, por ejemplo, esperar tres días. El de inicio (borde delgado) es el tiempo el que dispara el proceso desde el comienzo.","f":"Basado en Clase 9, diap. 15-16"},
+    {"fr":"Evento intermedio de mensaje","re":"Sobre en un círculo de doble borde: el flujo se detiene a mitad del proceso hasta que llega un mensaje (por ejemplo, la respuesta de un interesado) y luego continúa. Truco: si se espera tiempo, temporizador; si se espera una comunicación, mensaje.","f":"Basado en Clase 9, diap. 16"},
+    {"fr":"¿Qué representa este círculo de borde grueso?","re":"Un evento de fin: marca dónde termina un camino del proceso. Un proceso puede tener varios eventos de fin, por ejemplo, uno después de aprobar y otro después de rechazar, sin volver a unir los caminos.","f":"Clase 9","img":"bpmn_fin"},
+    {"fr":"¿Qué compuerta BPMN es esta y qué hace?","re":"Compuerta exclusiva (rombo con X): evalúa la condición y el flujo sigue por un solo camino. Sus condiciones deben ser mutuamente excluyentes y cubrir todos los casos; revisa los valores límite (por ejemplo, 'mayor a 5' y 'menor a 5' dejan sin camino al 5).","f":"Clase 9, diap. 16-19","img":"bpmn_gw_x"},
+    {"fr":"¿Qué compuerta es esta y qué hace al dividir y al unir el flujo?","re":"Compuerta paralela (rombo con '+'). Como divergencia activa todos los caminos a la vez, sin evaluar condiciones. Como convergencia espera a que lleguen todos los caminos antes de dejar un solo flujo.","f":"Clase 9, diap. 17","img":"bpmn_gw_mas"},
+    {"fr":"¿Qué compuerta es esta y cuántos caminos activa?","re":"Compuerta inclusiva (rombo con un círculo): evalúa cada salida por separado y activa todas las que cumplan su condición, que pueden ser una, varias o todas (por ejemplo, pedir tiquetes, plan de viaje y/o seguros). Su convergencia espera solo los caminos que se activaron.","f":"Clase 9, diap. 19","img":"bpmn_gw_o"},
+    {"fr":"¿Cómo elegir entre compuerta exclusiva, paralela e inclusiva?","re":"¿Se toma solo uno de los caminos? Exclusiva (X). ¿Siempre se toman todos? Paralela (+). ¿Depende del caso cuáles se toman? Inclusiva (círculo). Señal de alerta: si las salidas tienen condiciones opuestas, no es paralela.","f":"Basado en Clase 9, diap. 16-19"},
+    {"fr":"¿Qué diferencia hay entre una compuerta de divergencia y una de convergencia?","re":"La divergencia abre caminos (entra un flujo y salen varios); la convergencia los une (entran varios y sale uno). Cada tipo de compuerta tiene ambas versiones. Regla práctica: cierra con el mismo tipo de compuerta con que abriste.","f":"Clase 9, diap. 16-19"},
+    {"fr":"¿Qué pasa si se cierra con compuerta exclusiva lo que abrió una paralela, como en esta figura?","re":"La convergencia exclusiva no sincroniza: deja pasar cada camino por separado, así que la tarea siguiente podría ejecutarse antes de que terminen ambos caminos, e incluso dos veces. A la inversa, cerrar con paralela lo que abrió una exclusiva o inclusiva deja el proceso esperando caminos no activados.","f":"Basado en Clase 9, diap. 17-18","img":"bpmn_paralelo"},
+    {"fr":"¿Cuáles son los elementos complementarios del diagrama de procesos?","re":"La tabla explicativa de actividades, las reglas de negocio y el diccionario de datos. Describen lo que el dibujo no alcanza a mostrar: qué pasa en cada actividad, qué reglas se aplican y qué datos se manejan.","f":"Clase 9, diap. 21"},
+    {"fr":"¿Qué columnas tiene la tabla explicativa de actividades?","re":"Nombre, Duración / Frecuencia, Cómo / Dónde, Problemas y Reglas de negocio asociadas. Truco: esta tabla describe lo que se HACE; el diccionario de datos describe lo que se GUARDA o quién participa.","f":"Clase 9, diap. 23"},
+    {"fr":"Columna \"Problemas\" de la tabla explicativa de actividades","re":"Describe las dificultades actuales para lograr los resultados esperados en calidad, costo y plazo. Cada problema lleva un código (P1, P2...) para referenciarlo después, por ejemplo, desde la propuesta de solución.","f":"Clase 9, diap. 23-24"},
+    {"fr":"¿Qué diferencia hay entre un problema y una regla del negocio?","re":"Un problema describe algo que falla hoy y va en la columna 'Problemas'. Una regla del negocio es algo que se debe cumplir (por ejemplo, exigir un requisito para entregar algo) y va en la tabla RN, referenciada desde 'Reglas de negocio asociadas'.","f":"Basado en Clase 9, diap. 23-27"},
+    {"fr":"Reglas del negocio","re":"Restringen o direccionan los procesos y se enfocan en control de acceso, cálculos del negocio y políticas de la organización. Se codifican con RN y un consecutivo (RN001, RN002...). Existirían aunque no hubiera software.","f":"Clase 9, diap. 26"},
+    {"fr":"¿Qué columnas tiene la tabla de reglas del negocio?","re":"Código, Nombre, Descripción, Fórmula, Fuente y Reglas relacionadas. No la confundas con la tabla de actividades, que tiene columnas como Duración / Frecuencia.","f":"Clase 9, diap. 27"},
+    {"fr":"Columna \"Fuente\" de la tabla de reglas del negocio","re":"Medio por el cual se tuvo conocimiento de la regla: una especificación verbal de un usuario, un reglamento o unos estatutos. Sirve para validar la regla y rastrear su origen si cambia.","f":"Clase 9, diap. 28-29"},
+    {"fr":"Diccionario de datos","re":"Descripción detallada de los almacenes y actores (entidades externas) del diagrama de procesos con sus características almacenables. Columnas: Nombre, Alias (otros nombres o sinónimos de la entidad), Cómo / Dónde y Características a almacenar (componentes). Las actividades no van aquí.","f":"Clase 9, diap. 30-32"},
+    {"fr":"¿Qué diferencia hay entre la columna \"Cómo / Dónde\" del diccionario de datos y la de la tabla de actividades?","re":"En el diccionario indica si el elemento es entidad externa o almacén, si es de entrada o de salida de datos y en qué tareas se usa. En la tabla de actividades explica de qué manera y en qué lugar o medio se realiza la actividad (por teléfono, en una libreta...).","f":"Clase 9, diap. 23 y 31-32"},
+  ],
+  c10: [
+    {"fr":"Propuesta de Solución","re":"Descripción del sistema de información que se propone para resolver, parcial o totalmente, los problemas del proceso actual. Parte de los problemas identificados en el análisis del proceso actual.","f":"Clase 10, diap. 6"},
+    {"fr":"¿Qué incluye la descripción de la propuesta de solución?","re":"Las nuevas tareas que conforman los procesos del área, la manera como participa el sistema informático en esas tareas y las condiciones que debe cumplir el nuevo sistema para apoyar el proceso.","f":"Clase 10, diap. 6"},
+    {"fr":"¿La propuesta de solución debe resolver todos los problemas del proceso actual?","re":"No. Según la definición, los resuelve 'parcial o totalmente'. Por eso la Opción 2 del modelo verbal pide indicar las causas del problema que se pretenden aliviar: se explicita cuáles se atacan.","f":"Clase 10, diap. 6 y 11"},
+    {"fr":"¿Qué diferencia hay entre el proceso actual y la propuesta de solución?","re":"El proceso actual describe el 'HOY / cómo es' con el modelo verbal y el diagrama de la situación actual. La propuesta describe el 'MAÑANA / cómo debe ser' con el modelo verbal y el diagrama de la solución. Cada artefacto del 'hoy' tiene su par en el 'mañana'.","f":"Clase 10, diap. 7"},
+    {"fr":"Opción 1 del modelo verbal de la solución","re":"Describir nuevamente el proceso asumiendo que el sistema ya existe. Se usa cuando hay grandes cambios frente al proceso actual: tareas y actores nuevos, funciones reasignadas o un flujo distinto.","f":"Clase 10, diap. 10"},
+    {"fr":"¿Qué diferencia hay entre la Opción 1 y la Opción 2 del modelo verbal de la solución?","re":"La Opción 1 cuenta todo el proceso de nuevo, asumiendo que el sistema ya existe, y conviene si hay grandes cambios. La Opción 2 describe solo lo que cambia y conviene si no hay grandes cambios. Truco: mucho cambio = contar todo; poco cambio = contar las diferencias.","f":"Clase 10, diap. 10-11"},
+    {"fr":"¿Qué elementos incluye la Opción 2 del modelo verbal de la solución?","re":"Características generales de la solución; causas del problema que se pretenden aliviar; aparición de nuevos actores o reasignación de funciones (si aplica); y breve descripción de las nuevas tareas apoyadas por el sistema.","f":"Clase 10, diap. 11"},
+    {"fr":"\"Características generales de la solución\" (Opción 2)","re":"Describen la solución a grandes rasgos y responden '¿qué es el sistema?': tipo de aplicación, medios de acceso, usuarios por rol. Por ejemplo: 'aplicación web accesible desde computador y celular, con usuarios por rol'.","f":"Basado en Clase 10, diap. 11"},
+    {"fr":"\"Causas del problema que se pretenden aliviar\" (Opción 2)","re":"Describen lo que hoy falla y que la solución pretende atenuar; son el puente con el análisis del proceso actual. Conviene citar el código del problema de la tabla explicativa de actividades (por ejemplo, 'la solución ataca P2'). Sin ellas, la propuesta no justifica por qué es necesaria.","f":"Basado en Clase 9, diap. 23-24; Clase 10, diap. 11"},
+    {"fr":"¿Qué diferencia hay entre reasignación de funciones y nueva tarea apoyada por el sistema?","re":"Si una tarea existente pasa a otro actor, o aparece un actor nuevo, es reasignación de funciones. Si el mismo actor hace la tarea pero ahora con el sistema, o aparece algo que antes no se hacía, va en las nuevas tareas apoyadas. Pregunta: ¿cambió el quién o cambió el cómo?","f":"Basado en Clase 10, diap. 11"},
+    {"fr":"¿Qué debe atacar una buena propuesta de solución: el síntoma o la causa?","re":"La causa escrita en el problema. Por ejemplo, si se asignan dos clientes al mismo horario porque cada recepcionista lleva su propia agenda en papel, la solución es una agenda única compartida que impida asignar un horario ocupado.","f":"Basado en Clase 10, diap. 6 y 11"},
+    {"fr":"¿Cuáles son las opciones para presentar el diagrama de procesos de la solución?","re":"Partir del diagrama actual o crear un nuevo diagrama. En ambos casos se resaltan las tareas, condicionales y almacenes automatizables. Partir del actual es práctico si el proceso cambia poco; un diagrama nuevo encaja mejor si cambia mucho, como con la Opción 1.","f":"Clase 10, diap. 15"},
+    {"fr":"¿Qué se resalta en el diagrama de procesos de la solución?","re":"Las tareas, condicionales y almacenes automatizables, es decir, los que el sistema apoyará. Lo que sigue siendo manual se conserva sin resaltar para que el proceso se entienda completo. Una copia del diagrama actual sin marcas sigue describiendo el 'HOY'.","f":"Clase 10, diap. 15"},
+    {"fr":"En el diagrama de la solución, ¿qué tipo de tarea BPMN lleva una actividad que el sistema hará sin intervención humana?","re":"Service Task resaltada. El tipo de tarea debe reflejar quién la ejecuta en el 'MAÑANA': si la hace el sistema solo, es Service Task; si una persona la hace con ayuda del sistema, es User Task.","f":"Basado en Clase 9, diap. 10; Clase 10, diap. 15"},
+    {"fr":"¿Qué relación debe haber entre el modelo verbal y el diagrama de procesos de la solución?","re":"Deben ser coherentes: una nueva tarea descrita en el modelo verbal debe verse en el diagrama, y viceversa. Si no, la propuesta queda inconsistente; revisa uno contra el otro antes de entregar.","f":"Basado en Clase 10, diap. 7 y 15"},
+    {"fr":"Estructura de una historia de usuario (HU)","re":"'Yo como <Rol> quiero/deseo <Característica del producto> para <Beneficio>'. El rol dice quién la necesita, la característica qué debe hacer el producto y el beneficio para qué sirve.","f":"Clase 10, diap. 17; Clase 11, diap. 12"},
+    {"fr":"¿Cómo revisar si una historia de usuario está bien escrita?","re":"Verifica sus tres partes por separado: un rol real (recepcionista, paciente), una característica concreta del producto (consultar si la membresía está vigente) y un beneficio claro (autorizar el ingreso sin revisar planillas).","f":"Basado en Clase 10, diap. 17; Clase 11, diap. 12"},
+    {"fr":"¿De dónde se derivan las historias de usuario en la propuesta de solución?","re":"De las nuevas tareas apoyadas por el sistema. Por ejemplo, si el sistema enviará un recordatorio de cita un día antes, una HU sería: 'Como paciente, quiero recibir un recordatorio de mi cita un día antes, para no olvidarla'.","f":"Basado en Clase 10, diap. 17; Clase 11, diap. 12"},
+  ],
+  c11: [
+    {"fr":"Historia de usuario (HU)","re":"Describe una funcionalidad valiosa para un usuario o comprador de un producto o sistema software. Se redacta en lenguaje del negocio, con un rol, una característica y un beneficio. Truco: si habla de tablas, servidores o código, ya no es una HU sino una decisión técnica.","f":"Clase 11, diap. 8"},
+    {"fr":"¿Cuáles son las 3C de una historia de usuario?","re":"Card (descripción escrita, para planificar y recordar), Conversation (conversaciones para profundizar en los detalles) y Confirmation (criterios de aceptación que determinan cuándo está completa). El código y los diagramas no forman parte de la HU.","f":"Clase 11, diap. 9-10"},
+    {"fr":"En las 3C, ¿qué es la Card?","re":"El texto de la historia: la tarjeta con 'Yo como... quiero... para...'. Es breve a propósito para que los detalles se aclaren hablando. Truco: Card = lo que se escribe.","f":"Clase 11, diap. 10"},
+    {"fr":"En las 3C, ¿qué es la Conversation?","re":"La discusión de los detalles de la historia entre el equipo y el cliente o usuario. Truco: Conversation = lo que se habla. Si están discutiendo detalles y todavía no han escrito nada, es Conversation.","f":"Clase 11, diap. 10-11"},
+    {"fr":"En las 3C, ¿qué es la Confirmation?","re":"El registro de los detalles y los criterios de aceptación de la historia (Dado/Cuando/Entonces). Permite saber cuándo la HU está completa. Truco: Confirmation = lo que se verifica.","f":"Clase 11, diap. 10"},
+    {"fr":"¿Qué diferencia hay entre Conversation y Confirmation?","re":"La Conversation es la discusión hablada de los detalles con el cliente. La Confirmation registra el resultado de esa discusión como criterios de aceptación verificables. Primero se conversa; lo acordado se escribe como Confirmation.","f":"Clase 11, diap. 10"},
+    {"fr":"¿Por qué usar historias de usuario?","re":"Enfatizan la comunicación verbal más que la escrita, las entiende todo el equipo, tienen el tamaño necesario para planificar, funcionan para el desarrollo iterativo y permiten añadir detalle cuando se entiende mejor la necesidad. No eliminan la conversación con el cliente: la promueven.","f":"Clase 11, diap. 11"},
+    {"fr":"Estructura básica de una historia de usuario","re":"Yo como <Rol> quiero/deseo <Característica del producto> para <Beneficio>. El rol dice quién recibe el valor, la característica qué necesita y el beneficio por qué lo necesita.","f":"Clase 11, diap. 12"},
+    {"fr":"En una HU, 'Como' introduce el ___, 'quiero' la ___ y 'para' el ___","re":"Rol, característica del producto y beneficio. Truco: lo que sigue a 'para' responde al '¿para qué?'. Una condición como 'una vez el pedido esté preparado' sigue siendo parte del 'quiero', no del 'para'.","f":"Clase 11, diap. 12-14"},
+    {"fr":"¿Qué diferencia hay entre la estructura de una HU y la de un criterio de aceptación?","re":"La HU se escribe 'Yo como <Rol> quiero <Característica> para <Beneficio>'. El criterio de aceptación se escribe 'Dado que <condición inicial> cuando <acción> entonces <resultado>' y sirve para verificar la HU.","f":"Clase 11, diap. 12"},
+    {"fr":"Recomendaciones generales para escribir historias de usuario","re":"Especificar claramente el rol (no solo 'Usuario'), crear títulos que comiencen con verbos y no usar términos técnicos como Sistema o Base de datos. Además, nunca omitir el <Para>.","f":"Clase 11, diap. 15"},
+    {"fr":"¿Cuál es la parte más importante de una historia de usuario?","re":"El <Para> (beneficio), porque explica el valor que aporta la funcionalidad. Sin él no se puede juzgar si la característica resuelve una necesidad ni priorizarla. Nunca se omite, aunque parezca obvio.","f":"Clase 11, diap. 15"},
+    {"fr":"¿Qué problema tiene una HU cuyo <Para> repite la característica?","re":"Tiene la forma completa pero no expresa ningún beneficio, así que equivale casi a no tener <Para>. Una HU puede tener las tres partes y aun así estar mal escrita: hay que revisar el contenido de cada parte.","f":"Clase 11, diap. 12 y 15"},
+    {"fr":"¿Por qué está mal escribir 'Como usuario...' o 'Como sistema...'?","re":"'Usuario' es un rol genérico que no dice para quién es el valor. 'Sistema' es el software, no alguien que recibe valor, y además es un término técnico. El rol debe ser concreto: paciente, despachador, jefe de ventas.","f":"Clase 11, diap. 8 y 15"},
+    {"fr":"¿Cómo detectar una tarea técnica disfrazada de historia de usuario?","re":"Si el texto menciona tablas, columnas, servidores o backend, describe cómo se implementa y no qué necesita alguien, aunque empiece con 'Como...'. Una HU expresa una necesidad del negocio; el diseño técnico se decide después.","f":"Clase 11, diap. 8 y 15"},
+    {"fr":"¿Cómo debe ser el título de una historia de usuario?","re":"Debe comenzar con un verbo que indique la acción, por ejemplo 'Reprogramar cita'. Títulos como 'Módulo de citas', 'Reprogramación' o 'Pantalla de cambio de cita' no cumplen. La misma lógica de verbo + sustantivo se usa para nombrar casos de uso.","f":"Clase 11, diap. 15"},
+    {"fr":"Técnica de retrospectiva Estrella de mar","re":"Organiza la reflexión del equipo en cinco brazos: Mantener, Hacer más, Hacer menos, Dejar de hacer y Empezar a hacer. Busca mejorar la forma de trabajar del equipo, no buscar culpables.","f":"Clase 11, diap. 17"},
+    {"fr":"Estrella de mar: ¿qué diferencia hay entre Hacer menos y Dejar de hacer?","re":"Hacer menos es para actividades que aportan poco o pesan demasiado. Dejar de hacer es para lo que no aporta valor o perjudica el resultado. Truco: si la práctica aporta algo, se reduce; si no aporta nada o hace daño, se elimina.","f":"Clase 11, diap. 17"},
+    {"fr":"Estrella de mar: ¿qué diferencia hay entre Empezar a hacer, Hacer más y Mantener?","re":"Empezar a hacer recoge ideas nuevas que el equipo aún no practica. Hacer más es para prácticas actuales que aportan valor y se quieren aplicar con más frecuencia. Mantener es para lo que funciona y se quiere conservar igual.","f":"Clase 11, diap. 17"},
+    {"fr":"¿Qué diferencia hay entre la retrospectiva y la revisión del producto?","re":"La retrospectiva (por ejemplo, con Estrella de mar) inspecciona cómo trabajó el equipo para mejorar sus prácticas. Mostrar al cliente lo terminado e inspeccionar el producto corresponde a la Revisión del Sprint.","f":"Clase 11, diap. 17"},
+  ],
+  c12: [
+    {"fr":"¿Para qué son fundamentales los criterios de aceptación?","re":"Para definir cuándo una historia de usuario está finalizada y garantizar que cumple las expectativas del cliente. Son los escenarios de prueba a los que se somete la HU antes de presentarla y liberarla.","f":"Clase 13, diap. 6"},
+    {"fr":"¿Cuántos criterios de aceptación tiene una historia de usuario?","re":"Uno o más, según el número de condiciones que haya que verificar (caso exitoso, datos incompletos, saldo insuficiente...). Cada condición va en su propio criterio para saber cuál falló.","f":"Clase 13, diap. 6"},
+    {"fr":"Estructura básica de un criterio de aceptación","re":"Dado que <condición inicial> cuando <acción a verificar> entonces <resultado esperado>. Separa contexto, acción y resultado observable. No confundir con 'Yo como... quiero... para...', que es la HU.","f":"Clase 13, diap. 7"},
+    {"fr":"En un criterio de aceptación, ¿qué va después de 'Dado que', 'cuando' y 'entonces'?","re":"Dado que: la condición inicial (lo que ya era cierto antes). Cuando: la acción a verificar. Entonces: el resultado esperado. Truco: Dado = antes, Cuando = acción, Entonces = después.","f":"Clase 13, diap. 7"},
+    {"fr":"Error típico: 'Dado que hago clic en Pagar, cuando soy un cliente registrado...'","re":"Están invertidas la condición inicial y la acción. Ser cliente registrado es el contexto (Dado que) y hacer clic en Pagar es la acción (cuando). Truco: la acción ocurre en un instante; el contexto ya era cierto antes.","f":"Clase 13, diap. 7"},
+    {"fr":"¿Cómo debe ser el resultado esperado (parte 'entonces')?","re":"Observable y verificable, que permita decir sí o no: un mensaje que indica qué campos faltan, un correo enviado, un saldo que cambia. 'Funciona bien', 'rápido' o 'de manera adecuada' no sirven porque dependen de la opinión.","f":"Clase 13, diap. 6-7"},
+    {"fr":"¿Se escriben los criterios de aceptación en términos técnicos?","re":"No. Se redactan en lenguaje del negocio, con un resultado que el cliente pueda observar. Bien: 'el pedido aparece en la lista de pedidos pendientes'. Mal: 'se inserta un registro en la tabla PEDIDOS'.","f":"Clase 13, diap. 6-7"},
+    {"fr":"¿Puede un criterio de aceptación describir un caso de error?","re":"Sí. La HU también se prueba en situaciones de error, por ejemplo: 'cuando doy clic en Guardar con campos obligatorios vacíos, entonces el sistema muestra un mensaje que indica qué campos faltan'.","f":"Clase 13, diap. 6-13"},
+    {"fr":"¿Qué relación hay entre los criterios de aceptación y las 3C?","re":"Los criterios de aceptación son la Confirmation. Registran lo acordado en la Conversation con el cliente, pero no la reemplazan.","f":"Clase 13, diap. 6-7; Clase 11, diap. 10"},
+    {"fr":"¿Cuándo se escriben los criterios de aceptación?","re":"Antes de implementar, porque definen qué significa que la historia esté terminada. Sin ellos, declarar una HU 'terminada' es una opinión del equipo y no un resultado verificado.","f":"Clase 13, diap. 6"},
+    {"fr":"Diferencia entre una HU y un criterio que la verifica","re":"La HU dice quién quiere qué y para qué (Como... quiero... para...). El criterio dice qué se prueba y qué se espera (Dado que... cuando... entonces...) y debe probar la funcionalidad de su propia HU, no de otra.","f":"Clase 13, diap. 6-7"},
+    {"fr":"¿En qué se basa la primera versión del product backlog del proyecto con empresa?","re":"En el diagrama de procesos de la solución: sus tareas automatizables se convierten en historias de usuario. No en el diagrama de la situación actual, que describe el problema.","f":"Clase 13, diap. 16"},
+    {"fr":"¿Las tareas manuales del diagrama de la solución generan historias de usuario?","re":"No. Siguen en el proceso, pero el software no las realiza, así que no son funcionalidades que implementar. Solo las tareas automatizables pasan al backlog.","f":"Clase 13, diap. 16"},
+    {"fr":"Columnas del enunciado de la HU en el Excel del product backlog","re":"Nombre (título con verbo), Rol ('Como...'), Característica / Funcionalidad ('quiero...') y Razón / Resultado ('para...'). Se acompañan de la columna Identificador (ID), por ejemplo HU01.","f":"Clase 13, diap. 16"},
+    {"fr":"En el Excel del backlog, lo que empieza por 'para' va en la columna ___","re":"Razón / Resultado, porque es el beneficio. Ejemplo: en HU01 'Crear una sala de juego', 'Para iniciar una partida' va en Razón / Resultado. Error típico: intercambiarla con Característica / Funcionalidad.","f":"Clase 13, diap. 16"},
+    {"fr":"¿Para qué sirve la columna Identificador (ID) del backlog?","re":"Solo para referenciar cada historia (HU01, HU02...). No aporta contenido, no indica prioridad ni sprint ni número de criterios.","f":"Clase 13, diap. 16"},
+    {"fr":"Hoja Product Backlog vs. hoja Sprint Backlog (Sprint 1)","re":"Product Backlog: todas las HU de la propuesta de solución. Sprint Backlog (Sprint 1): solo las HU que se implementarán para la Entrega 2. Truco: Product = todo el producto; Sprint = lo comprometido para ese sprint.","f":"Clase 13, diap. 17"},
+    {"fr":"Según la Guía Scrum, ¿de quién y para quién es el Sprint Backlog?","re":"Es un plan de los Developers y para los Developers, que lo actualizan durante el sprint a medida que aprenden. Truco: Product Backlog = Product Owner; Sprint Backlog = Developers.","f":"Guía Scrum, pág. 10-11"},
+    {"fr":"A mitad de sprint el cliente pide una funcionalidad nueva. ¿Qué hacer según la Guía Scrum?","re":"Llevarla al Product Backlog, única fuente del trabajo del equipo, donde el Product Owner decide su orden. En un próximo Sprint Planning se puede seleccionar. No se mete directo al Sprint Backlog ni se esconde en un criterio de aceptación.","f":"Guía Scrum, pág. 10-11"},
+  ],
+  c13: [
+    {"fr":"Caso de uso","re":"Secuencia de interacciones entre un actor y el sistema con un propósito específico. La clave es la interacción con un objetivo, no un artefacto técnico como un diagrama de base de datos o una prueba unitaria.","f":"Clase 15, diap. 10"},
+    {"fr":"Definición de caso de uso de Booch et al. (2002)","re":"Conjunto de secuencias de acciones, incluyendo variantes, que ejecuta un sistema para producir un resultado observable de valor para un actor. Si algo no deja valor al actor, probablemente es solo un paso de otro caso de uso.","f":"Clase 15, diap. 10"},
+    {"fr":"Preguntas para identificar casos de uso","re":"¿Cuáles son las tareas principales de cada actor? ¿Necesita o modifica información del sistema? ¿Debe informar al sistema sobre cambios externos? ¿Debe estar informado de cambios inesperados dentro del sistema?","f":"Clase 15, diap. 12"},
+    {"fr":"¿Qué diferencia hay entre 'informar al sistema sobre cambios externos' y 'estar informado de cambios inesperados'?","re":"En la primera el actor avisa al sistema de algo que pasó afuera (un proveedor cambia sus precios). En la segunda el sistema avisa al actor de algo que pasó adentro (alerta de stock bajo). Fíjate en quién informa a quién.","f":"Clase 15, diap. 12"},
+    {"fr":"Elementos de un caso de uso","re":"Actores, escenarios (normal y alternativos), precondiciones, poscondiciones y excepciones. El escenario normal también se llama 'camino feliz': la secuencia en que todo sale como se espera.","f":"Clase 15, diap. 13"},
+    {"fr":"¿Qué relación hay entre un caso de uso y sus escenarios?","re":"El caso de uso es general y los escenarios son instancias concretas de él: uno normal (camino feliz) y varios alternativos. Por eso cada variante no se modela como un caso de uso independiente.","f":"Clase 15, diap. 10 y 13"},
+    {"fr":"¿Qué diferencia hay entre un flujo alternativo y una excepción?","re":"El flujo alternativo se aparta del camino feliz pero cumple el objetivo (la fecha estaba llena y elige otra). La excepción es una situación en la que el caso de uso falla (el banco rechaza la tarjeta). Pregunta clave: ¿el actor logró su objetivo?","f":"Clase 15, diap. 13 y 19"},
+    {"fr":"¿Las excepciones se dibujan en el diagrama de casos de uso?","re":"No. Las excepciones no tienen representación gráfica; se documentan en la sección de excepciones de la plantilla explicativa. Lo que sí se dibuja son las relaciones <<include>> y <<extend>>.","f":"Clase 15, diap. 19"},
+    {"fr":"¿Cómo se nombra y se dibuja un caso de uso?","re":"Se nombra con verbo + sustantivo, como 'Enviar correo electrónico'. Se dibuja como una elipse dentro del rectángulo que lleva el nombre del software. Nombres como 'Módulo de pagos' o 'Pantalla de inicio' no cumplen.","f":"Clase 15, diap. 14-15"},
+    {"fr":"En el diagrama de casos de uso, ¿qué representa el rectángulo?","re":"El límite del sistema, con el nombre del software. Adentro van los casos de uso (elipses) y afuera los actores que interactúan con ellos.","f":"Clase 15, diap. 14-15"},
+    {"fr":"¿Por qué es un mal ejemplo modelar 'Escribir correo' → 'Enviar correo'?","re":"Porque el caso de uso representa el proceso completo, no los pasos que lo forman. Lo correcto es un único caso 'Enviar correo electrónico'; los pasos se detallan en el flujo normal de la plantilla.","f":"Clase 15, diap. 16"},
+    {"fr":"Actores principales","re":"Interactúan directamente con el sistema y participan en una o muchas de sus tareas principales. Truco: principal = usa, secundario = cuida, pasivo = pone reglas.","f":"Clase 15, diap. 17"},
+    {"fr":"Actores secundarios","re":"Mantienen o supervisan el sistema, por ejemplo un administrador técnico o un ingeniero de soporte. Aunque parezcan 'parte del sistema', son actores y se dibujan.","f":"Clase 15, diap. 17"},
+    {"fr":"Actores pasivos","re":"Están interesados en el caso de uso e influyen indirectamente estableciendo políticas a seguir, como una entidad reguladora. No interactúan directamente con el sistema.","f":"Clase 15, diap. 17"},
+    {"fr":"¿Puede la base de datos ser un actor?","re":"No. Es una parte interna del software, y los actores están fuera del límite del sistema e interactúan con él. Truco: si es una pieza de la solución técnica, no es actor.","f":"Clase 15, diap. 14-17"},
+    {"fr":"¿Qué diferencia hay entre precondición y poscondición?","re":"La precondición es el estado requerido del sistema antes de ejecutar el caso de uso (usuario logueado). La poscondición es el estado final después de ejecutarlo (correo registrado como enviado). No van ahí los pasos del actor ni las fallas.","f":"Clase 15, diap. 18 y 20"},
+    {"fr":"Relación <<include>>","re":"Se usa cuando el caso de uso destino siempre se ejecuta, por ejemplo Buscar correo al eliminar o reenviar un correo. Permite describir una sola vez un comportamiento común a varios casos. Pista: 'siempre', 'cada vez'.","f":"Clase 15, diap. 23"},
+    {"fr":"Relación <<extend>>","re":"Se usa para flujos alternativos u opcionales que también son casos de uso, por ejemplo Buscar contactos al enviar un correo. Pista: 'a veces', 'solo si', 'si quiere'.","f":"Clase 15, diap. 22"},
+    {"fr":"En esta figura, ¿qué diferencia hay entre las flechas <<include>> y <<extend>>?","re":"<<include>> marca lo que se ejecuta siempre y la flecha va del caso base hacia el incluido. <<extend>> marca lo opcional y la flecha va del caso que extiende hacia el caso base, que se entiende completo sin la extensión.","f":"Clase 15, diap. 22-23 y 29","img":"cu_incluye_extiende"},
+    {"fr":"¿Qué se realiza para cada caso de uso del diagrama general?","re":"La plantilla explicativa, la interfaz gráfica de usuario y el diagrama UML detallado con sus relaciones include y extend.","f":"Clase 15, diap. 24 y 27"},
+    {"fr":"Secciones de la plantilla explicativa del caso de uso","re":"Nombre, Código, Versión, Fecha, Autores, Fuente, Objetivo, Descripción, Actores, Precondición, flujo normal, flujo alternativo, excepciones y Poscondición. Los flujos se escriben en columnas Paso No / Actor / Sistema, separando lo que hace cada uno.","f":"Clase 15, diap. 28"},
+    {"fr":"¿Qué va en el diagrama de casos de uso y qué solo en la plantilla explicativa?","re":"En el diagrama: el sistema (rectángulo), los casos de uso (elipses), los actores y las relaciones include y extend. En la plantilla: precondición, poscondición, flujos paso a paso y excepciones.","f":"Clase 15, diap. 19-23 y 28"},
+  ],
+  c14: [
+    {"fr":"Según la Guía Scrum 2020, ¿qué es Scrum?","re":"Un marco de trabajo ligero para generar valor mediante soluciones adaptables a problemas complejos. Es deliberadamente incompleto: define solo las partes necesarias para implementar su teoría. Truco: marco (piezas mínimas), no metodología (cómo hacer cada paso).","f":"Guía Scrum, pág. 3"},
+    {"fr":"¿En qué se basa la teoría de Scrum?","re":"En el empirismo (el conocimiento viene de la experiencia y de decidir según lo observado) y en el pensamiento Lean (reducir el desperdicio y centrarse en lo esencial). 'Planificar todo antes' es lo contrario del empirismo.","f":"Guía Scrum, pág. 3"},
+    {"fr":"Scrum emplea un enfoque ___ para optimizar la previsibilidad y controlar el riesgo","re":"Iterativo e incremental. Iterativo: se repiten ciclos (Sprints) de inspección y adaptación. Incremental: cada ciclo agrega un Incremento utilizable que se suma a los anteriores.","f":"Guía Scrum, pág. 3"},
+    {"fr":"Pilares empíricos de Scrum","re":"Transparencia, inspección y adaptación. La transparencia permite la inspección y la inspección permite la adaptación. No confundir con los cinco valores. Planificación y documentación no son pilares.","f":"Guía Scrum, pág. 3-4"},
+    {"fr":"La inspección sin transparencia ___; la inspección sin adaptación ___","re":"Sin transparencia la inspección es engañosa y genera desperdicio: si lo que miras no refleja la realidad, decides mal. Sin adaptación la inspección se considera inútil.","f":"Guía Scrum, pág. 4"},
+    {"fr":"Valores de Scrum","re":"Compromiso, enfoque, apertura, respeto y coraje. Al vivirlos, los pilares cobran vida y se construye confianza. Aplican al Equipo Scrum y a quienes trabajan con él. Simplicidad y retroalimentación son de XP, no de Scrum.","f":"Guía Scrum, pág. 4"},
+    {"fr":"¿Qué significa cada valor de Scrum?","re":"Compromiso: lograr los objetivos y apoyarse mutuamente. Enfoque: el trabajo del Sprint. Apertura: ser abiertos sobre el trabajo y sus desafíos. Respeto: respetarse como personas capaces e independientes. Coraje: hacer lo correcto y trabajar en problemas difíciles.","f":"Guía Scrum, pág. 4"},
+    {"fr":"¿Quiénes conforman el Equipo Scrum?","re":"Un Scrum Master, un Product Owner y Developers. No hay sub-equipos ni jerarquías, y se enfoca en un objetivo a la vez: el Objetivo del Producto. La Guía 2020 habla de responsabilidades, no de roles.","f":"Guía Scrum, pág. 5"},
+    {"fr":"Tamaño de un Equipo Scrum","re":"Suele ser de 10 personas o menos. Si crece demasiado, se reorganiza en varios Equipos Scrum que comparten el mismo Objetivo del Producto, el mismo Product Backlog y el mismo Product Owner. Truco: se divide el equipo, no el producto.","f":"Guía Scrum, pág. 5"},
+    {"fr":"¿Qué diferencia hay entre autogestionado y multifuncional?","re":"Autogestionado: el equipo decide internamente quién hace qué, cuándo y cómo. Multifuncional: sus miembros tienen todas las habilidades necesarias para crear valor en cada Sprint. Truco: multifuncional = lo que sabe hacer; autogestionado = quién decide.","f":"Guía Scrum, pág. 5"},
+    {"fr":"Responsabilidades de los Developers","re":"Crear cualquier aspecto de un Incremento utilizable en cada Sprint. Siempre son responsables de crear el Sprint Backlog, inculcar calidad con la Definición de Terminado, adaptar su plan cada día hacia el Objetivo del Sprint y responsabilizarse mutuamente como profesionales.","f":"Guía Scrum, pág. 5-6"},
+    {"fr":"Responsabilidad del Product Owner","re":"Maximizar el valor del producto y gestionar eficazmente el Product Backlog: desarrollar y comunicar el Objetivo del Producto, crear, comunicar y ordenar los elementos y asegurar que sea transparente y entendido. Puede delegar, pero sigue siendo el responsable.","f":"Guía Scrum, pág. 6"},
+    {"fr":"¿Puede el Product Owner ser un comité?","re":"No. Es una persona, aunque puede representar a muchas partes interesadas. Quien quiera cambiar el Product Backlog debe convencer al Product Owner, y la organización debe respetar sus decisiones.","f":"Guía Scrum, pág. 6"},
+    {"fr":"Responsabilidad del Scrum Master","re":"Establecer Scrum como lo define la Guía, ayudando a todos a entender su teoría y práctica, y responder por la efectividad del Equipo Scrum. Es un verdadero líder que sirve al equipo y a la organización. Truco: PO = valor del producto; SM = efectividad del equipo; Developers = Incremento.","f":"Guía Scrum, pág. 6"},
+    {"fr":"¿Cómo sirve el Scrum Master al Equipo Scrum?","re":"Guiándolo en autogestión y multifuncionalidad, ayudándolo a crear Incrementos de alto valor que cumplan la Definición de Terminado, promoviendo la eliminación de impedimentos y asegurando que los eventos ocurran, sean productivos y respeten su time-box. No reparte tareas ni dirige el Daily.","f":"Guía Scrum, pág. 7"},
+    {"fr":"¿Cómo sirve el Scrum Master al Product Owner?","re":"Ayudándole a encontrar técnicas para definir el Objetivo del Producto y gestionar el Product Backlog, a que el equipo entienda la necesidad de elementos claros y concisos, a establecer una planificación empírica y facilitando la colaboración con los interesados. Ayuda al PO, no hace su trabajo.","f":"Guía Scrum, pág. 7"},
+    {"fr":"¿Cómo sirve el Scrum Master a la organización?","re":"Liderando, capacitando y guiando su adopción de Scrum; planificando y asesorando implementaciones; ayudando a empleados e interesados a aplicar un enfoque empírico; y eliminando barreras entre interesados y Equipos Scrum. No ordena el backlog ni evalúa a los Developers.","f":"Guía Scrum, pág. 7"},
+    {"fr":"El Sprint: propósito y duración máxima","re":"Es el contenedor de los demás eventos y el latido de Scrum, donde las ideas se convierten en valor. Dura un mes o menos, con longitud fija, y el siguiente empieza al terminar el anterior. Ojo: en clase se presentó de 1 a 4 semanas; la Guía dice 'un mes o menos' sin mínimo.","f":"Guía Scrum, pág. 3 y 8"},
+    {"fr":"Reglas durante el Sprint","re":"No se hacen cambios que pongan en peligro el Objetivo del Sprint, la calidad no disminuye, el Product Backlog se refina según sea necesario y el alcance se clarifica y renegocia con el Product Owner. Se ajusta el alcance, nunca la calidad ni el Objetivo.","f":"Guía Scrum, pág. 8"},
+    {"fr":"¿Quién puede cancelar un Sprint y cuándo?","re":"Solo el Product Owner, y solo si el Objetivo del Sprint se vuelve obsoleto. Los retrasos, impedimentos o pedidos de un interesado se manejan renegociando el alcance o reordenando el Product Backlog, no cancelando.","f":"Guía Scrum, pág. 8"},
+    {"fr":"Sprint Planning: propósito y duración máxima","re":"Inicia el Sprint planificando el trabajo a realizar, en colaboración con todo el Equipo Scrum (puede invitar asesores). Dura máximo 8 horas para un Sprint de un mes; en Sprints más cortos suele durar menos.","f":"Guía Scrum, pág. 9"},
+    {"fr":"Los tres temas de la Sprint Planning","re":"Por qué es valioso el Sprint (el PO propone y todo el equipo define el Objetivo del Sprint), qué se puede hacer (los Developers seleccionan con el PO) y cómo se hará (solo los Developers). El Objetivo del Sprint debe quedar definido antes de terminar la Planning.","f":"Guía Scrum, pág. 9"},
+    {"fr":"Daily Scrum: propósito y duración máxima","re":"Inspeccionar el progreso hacia el Objetivo del Sprint y adaptar el Sprint Backlog. Dura máximo 15 minutos, a la misma hora y lugar cada día laborable. Es para los Developers, que eligen su estructura; las discusiones de detalle se hacen aparte, durante el día.","f":"Guía Scrum, pág. 9"},
+    {"fr":"Sprint Review: propósito y duración máxima","re":"Inspeccionar el resultado del Sprint con las partes interesadas y decidir qué hacer a continuación; el Product Backlog puede ajustarse. Es el penúltimo evento y dura máximo 4 horas para un Sprint de un mes. Es una sesión de trabajo, no una presentación.","f":"Guía Scrum, pág. 10"},
+    {"fr":"Sprint Retrospective: propósito y duración máxima","re":"Planificar formas de aumentar la calidad y la eficacia. Inspecciona personas, interacciones, procesos, herramientas y la Definición de Terminado; las mejoras pueden ir al siguiente Sprint Backlog. Concluye el Sprint y dura máximo 3 horas para un Sprint de un mes.","f":"Guía Scrum, pág. 10"},
+    {"fr":"¿Qué diferencia hay entre la Sprint Review y la Sprint Retrospective?","re":"La Review inspecciona el producto (el resultado del Sprint) con las partes interesadas. La Retrospective inspecciona cómo trabajó el equipo para mejorar su calidad y eficacia. Truco de time-boxes en Sprint de un mes: Planning 8 h, Review 4 h, Retro 3 h; Daily siempre 15 min.","f":"Guía Scrum, pág. 9-10"},
+    {"fr":"¿El refinamiento del Product Backlog es un evento de Scrum?","re":"No. Es una actividad continua que descompone los elementos en otros más pequeños y precisos y les agrega descripción, orden y tamaño. Los elementos que se pueden terminar en un Sprint se consideran listos para seleccionarse. Los Developers dimensionan.","f":"Guía Scrum, pág. 8 y 11"},
+    {"fr":"Artefactos de Scrum y su compromiso","re":"Product Backlog → Objetivo del Producto. Sprint Backlog → Objetivo del Sprint. Incremento → Definición de Terminado (o Definición de Hecho). Cada compromiso aporta transparencia y foco para medir el progreso.","f":"Guía Scrum, pág. 11"},
+    {"fr":"Product Backlog","re":"Lista emergente y ordenada de lo que se necesita para mejorar el producto. Es la única fuente del trabajo del Equipo Scrum. Su compromiso es el Objetivo del Producto.","f":"Guía Scrum, pág. 11"},
+    {"fr":"Objetivo del Producto (Product Goal)","re":"Describe un estado futuro del producto que sirve como meta a largo plazo para planificar. Está dentro del Product Backlog. El equipo debe cumplirlo o abandonarlo antes de asumir el siguiente. Fue introducido en la Guía 2020.","f":"Guía Scrum, pág. 11"},
+    {"fr":"Sprint Backlog","re":"Se compone del Objetivo del Sprint (por qué), los elementos del Product Backlog seleccionados (qué) y un plan accionable para entregar el Incremento (cómo). Es un plan por y para los Developers, visible y actualizado en tiempo real.","f":"Guía Scrum, pág. 12"},
+    {"fr":"Objetivo del Sprint","re":"Es el único objetivo del Sprint y el compromiso del Sprint Backlog. Se crea en la Sprint Planning. Es un compromiso de los Developers que da flexibilidad sobre el trabajo exacto para lograrlo.","f":"Guía Scrum, pág. 11-12"},
+    {"fr":"Incremento","re":"Paso concreto hacia el Objetivo del Producto que se suma a los anteriores y debe ser utilizable. Puede haber varios en un Sprint y entregarse antes de que termine: la Sprint Review no es una puerta para liberar valor. Su compromiso es la Definición de Terminado.","f":"Guía Scrum, pág. 12"},
+    {"fr":"Definición de Terminado (Definición de Hecho)","re":"Descripción formal del estado del Incremento cuando cumple las medidas de calidad del producto. Si un elemento no la cumple, no puede liberarse ni presentarse en la Review y vuelve al Product Backlog. Varios equipos en un mismo producto comparten la misma.","f":"Guía Scrum, pág. 13"},
+    {"fr":"¿Implementar solo algunas partes de Scrum sigue siendo Scrum?","re":"No. El marco es inmutable: se pueden implementar solo algunas partes, pero el resultado no es Scrum. Scrum existe solo en su totalidad y funciona como contenedor de otras técnicas y prácticas.","f":"Guía Scrum, pág. 14"},
+    {"fr":"Cambios de la Guía Scrum 2020 respecto a la de 2017","re":"Menos prescriptiva; un solo Equipo Scrum sin Equipo de Desarrollo; responsabilidades en vez de roles; autogestión en vez de autoorganización; Objetivo del Producto; un compromiso por artefacto; el tema 'por qué' en la Planning; sin las tres preguntas del Daily.","f":"Guía Scrum, pág. 15-16"},
+  ],
+};
+
+</script>
+<script>
+// Galería de notación: por diagrama, cada elemento con figura (s), descripción (d) y confusión típica (o).
+const GALERIA = [
+ {
+  "id": "pc",
+  "nombre": "Esquema preconceptual",
+  "fuente": "Clases 5 y 6",
+  "items": [
+   {
+    "n": "Concepto",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"50\" y=\"25\" width=\"140\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">CLIENTE</text></svg>",
+    "d": "Sustantivo o frase nominal del discurso del interesado (actores, objetos, datos). Se escribe en singular.",
+    "o": "Nota: también es un rectángulo, pero con borde punteado."
+   },
+   {
+    "n": "Concepto compuesto",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 110\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"50\" y=\"15\" width=\"140\" height=\"80\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"120\" y=\"32\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">USUARIO</text><rect x=\"75\" y=\"48\" width=\"90\" height=\"34\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"120\" y=\"65\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">TIPO</text></svg>",
+    "d": "Concepto con su atributo dentro del mismo recuadro. Equivale a la relación estructural USUARIO tiene TIPO y se usa mucho en condicionales: Usuario.Tipo.",
+    "o": "No dibujes además la triada USUARIO tiene TIPO: repetirías la misma información."
+   },
+   {
+    "n": "Nota",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 100\" width=\"300\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"20\" y=\"30\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"70\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">SEXO</text><path d=\"M120,50 H170\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><rect x=\"170\" y=\"22\" width=\"115\" height=\"56\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"227.5\" y=\"42.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Femenino</text><text x=\"227.5\" y=\"57.199999999999996\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Masculino</text></svg>",
+    "d": "Rectángulo punteado unido con línea punteada a cualquier elemento. Sirve para comentarios o para indicar los valores posibles de un concepto.",
+    "o": "Si la información restringe cuándo ocurre algo, no es nota: es un condicional."
+   },
+   {
+    "n": "Condicional",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 100\" width=\"260\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><polygon points=\"20,50 130,10 240,50 130,90\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"130\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Usuario.Tipo = \"Profesor\"</text></svg>",
+    "d": "Rombo que expresa una restricción o regla del negocio con conceptos y operadores. Se une con una implicación a la relación dinámica que depende de la condición.",
+    "o": "Rombo también es la condición del diagrama de procesos y la compuerta de BPMN, pero son otros diagramas."
+   },
+   {
+    "n": "Referencia",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 90\" width=\"320\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"70\" cy=\"45\" rx=\"55\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"70\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">examina</text><path d=\"M125,45 H158\" stroke-width=\"3\" marker-end=\"url(#fl)\"/><circle cx=\"172\" cy=\"45\" r=\"13\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"172\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">1</text><circle cx=\"212\" cy=\"45\" r=\"13\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">1</text><path d=\"M225,45 H250\" stroke-width=\"3\" marker-end=\"url(#fl)\"/><text x=\"285\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"18\" fill=\"#222\" stroke=\"none\">…</text></svg>",
+    "d": "Círculo de borde continuo con un número. Se pone el mismo número en el origen y en el destino para no trazar una línea larga que cruce el esquema.",
+    "o": "Operador: también es un círculo, pero punteado y con un símbolo (=, <)."
+   },
+   {
+    "n": "Operador",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"80\" cy=\"45\" r=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"80\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"16\" fill=\"#222\" stroke=\"none\">=</text><circle cx=\"160\" cy=\"45\" r=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"160\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"14\" fill=\"#222\" stroke=\"none\">&gt;=</text></svg>",
+    "d": "Círculo punteado con un símbolo como =, <, > o >=. Se usa dentro de los condicionales para armar la expresión de la regla.",
+    "o": "Referencia: círculo continuo con un número."
+   },
+   {
+    "n": "Relación estructural",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 80\" width=\"420\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"60\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">ALUMNO</text><path d=\"M110,40 H150\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><ellipse cx=\"210\" cy=\"40\" rx=\"58\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"210\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">tiene</text><path d=\"M268,40 H310\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"310\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"360\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">NOMBRE</text></svg>",
+    "d": "Solo usa los verbos \"ser\" y \"tener\". Describe cómo está compuesto o clasificado el dominio. Óvalo de borde continuo delgado.",
+    "o": "\"Pertenece a\" o \"se compone de\" se llevan a \"tener\", invirtiendo el sentido."
+   },
+   {
+    "n": "Relación dinámica",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 80\" width=\"420\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"60\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">CAJERO</text><path d=\"M110,40 H150\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><ellipse cx=\"210\" cy=\"40\" rx=\"58\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"210\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">registra</text><path d=\"M268,40 H310\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"310\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"360\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">VENTA</text></svg>",
+    "d": "Verbo de actividad que ejecuta un actor sobre un concepto (registra, paga, prepara). Óvalo de borde punteado. Cuida la granularidad: \"administra\" es demasiado general.",
+    "o": "Truco: el punteado sugiere movimiento, como la actividad."
+   },
+   {
+    "n": "Relación de logro",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"120\" cy=\"45\" rx=\"80\" ry=\"26\" fill=\"#fff\" stroke-width=\"4.5\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">maximizar</text></svg>",
+    "d": "Expresa un objetivo, con verbos como maximizar, preservar o lograr. Óvalo de borde grueso. Se une a un concepto o a una relación con el conector de logro.",
+    "o": "No es doble: el doble óvalo es la relación eventual."
+   },
+   {
+    "n": "Relación eventual",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"120\" cy=\"45\" rx=\"80\" ry=\"28\" fill=\"#fff\" stroke-width=\"1.6\"/><ellipse cx=\"120\" cy=\"45\" rx=\"74\" ry=\"22\" stroke-width=\"1.6\"/><text x=\"120\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">llueve</text></svg>",
+    "d": "Suceso que ocurre sin que un actor lo ejecute sobre otro concepto (llover, llegar, aparecer, nacer). Doble óvalo, uno dentro del otro.",
+    "o": "Logro: un solo borde, pero grueso."
+   },
+   {
+    "n": "Conexión",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 80\" width=\"420\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"60\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">MESERO</text><path d=\"M110,40 H150\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><ellipse cx=\"210\" cy=\"40\" rx=\"58\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"210\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">toma</text><path d=\"M268,40 H310\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"310\" y=\"20\" width=\"100\" height=\"40\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"360\" y=\"40\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">PEDIDO</text></svg>",
+    "d": "Flecha delgada que une un concepto con una relación y la relación con otro concepto. Así se forma cada triada: concepto → relación → concepto.",
+    "o": "No ordena las triadas entre sí; para eso está la implicación."
+   },
+   {
+    "n": "Implicación",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 160\" width=\"260\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"130\" cy=\"35\" rx=\"70\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"130\" y=\"35\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">pide</text><path d=\"M130,57 V103\" stroke-width=\"3.2\" marker-end=\"url(#fl)\"/><ellipse cx=\"130\" cy=\"125\" rx=\"70\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"130\" y=\"125\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">prepara</text><text x=\"205\" y=\"80\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">precondición</text></svg>",
+    "d": "Flecha gruesa entre relaciones dinámicas, o de un condicional a una relación dinámica. La relación de origen debe ocurrir antes que la de destino.",
+    "o": "Si en un extremo hay un concepto (rectángulo), es una conexión, no una implicación."
+   },
+   {
+    "n": "Conector de logro",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 100\" width=\"320\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"70\" cy=\"50\" rx=\"58\" ry=\"24\" fill=\"#fff\" stroke-width=\"4.5\"/><text x=\"70\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">maximizar</text><path d=\"M128,50 H190\" stroke-width=\"3.2\" stroke-dasharray=\"6 4\"/><ellipse cx=\"250\" cy=\"50\" rx=\"58\" ry=\"22\" fill=\"#fff\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><text x=\"250\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">vende</text></svg>",
+    "d": "Línea punteada gruesa que une la relación de logro con un concepto, una relación dinámica o una relación estructural.",
+    "o": "La implicación es una flecha gruesa continua; la nota se une con línea punteada delgada."
+   }
+  ]
+ },
+ {
+  "id": "md",
+  "nombre": "Modelo del dominio",
+  "fuente": "Clase 7",
+  "items": [
+   {
+    "n": "Clase conceptual",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 130\" width=\"220\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"50\" y=\"15\" width=\"120\" height=\"88\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">CLIENTE</text><path d=\"M50,41 H170\" stroke-width=\"1.6\"/><text x=\"60\" y=\"57\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">cédula</text><text x=\"60\" y=\"75\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">nombre</text><text x=\"60\" y=\"93\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">teléfono</text></svg>",
+    "d": "Representa un concepto del dominio con propiedades propias. Arriba el nombre (en singular), abajo sus atributos.",
+    "o": "Si algo solo es un valor de otra clase (un color, una fecha), es atributo, no clase."
+   },
+   {
+    "n": "Atributo",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 130\" width=\"220\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"50\" y=\"15\" width=\"120\" height=\"88\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"110\" y=\"28\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">PRODUCTO</text><path d=\"M50,41 H170\" stroke-width=\"1.6\"/><text x=\"60\" y=\"57\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">código</text><text x=\"60\" y=\"75\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">nombre</text><text x=\"60\" y=\"93\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">precio</text><rect x=\"56\" y=\"65\" width=\"108\" height=\"20\" rx=\"4\" stroke=\"#4f46e5\" stroke-width=\"2\"/></svg>",
+    "d": "Propiedad de una clase conceptual. Se lista dentro de la clase.",
+    "o": "Si el \"atributo\" tiene sus propios datos (nombre, teléfono...), conviértelo en clase y asócialo."
+   },
+   {
+    "n": "Asociación",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 100\" width=\"440\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"25\" width=\"130\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"75\" y=\"38\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">MECÁNICO</text><path d=\"M10,51 H140\" stroke-width=\"1.6\"/><text x=\"20\" y=\"67\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">nombre</text><path d=\"M140,55 H300\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><text x=\"220\" y=\"42\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">repara</text><rect x=\"300\" y=\"25\" width=\"130\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"365\" y=\"38\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">VEHÍCULO</text><path d=\"M300,51 H430\" stroke-width=\"1.6\"/><text x=\"310\" y=\"67\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">placa</text></svg>",
+    "d": "Vincula dos clases conceptuales a través de un verbo. Las relaciones dinámicas del esquema preconceptual pasan a asociaciones con el mismo verbo.",
+    "o": "Usar \"tiene\" en lugar del verbo de la actividad cambia el significado."
+   },
+   {
+    "n": "Generalización (\"es\")",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 210\" width=\"300\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"90\" y=\"10\" width=\"120\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"150\" y=\"23\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">PASAJERO</text><path d=\"M90,36 H210\" stroke-width=\"1.6\"/><text x=\"100\" y=\"52\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">nombre</text><rect x=\"10\" y=\"135\" width=\"130\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"75\" y=\"148\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">FRECUENTE</text><path d=\"M10,161 H140\" stroke-width=\"1.6\"/><text x=\"20\" y=\"177\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">puntos</text><rect x=\"160\" y=\"135\" width=\"130\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"225\" y=\"148\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">OCASIONAL</text><path d=\"M160,161 H290\" stroke-width=\"1.6\"/><text x=\"170\" y=\"177\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">—</text><path d=\"M75,135 V115 H225 V135\" stroke-width=\"1.6\"/><path d=\"M150,115 V76\" stroke-width=\"1.6\"/><polygon points=\"150,62 142,76 158,76\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"166\" y=\"100\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">es</text></svg>",
+    "d": "Una clase es un tipo de otra: hereda sus atributos y agrega los propios. Se lee \"Pasajero frecuente es Pasajero\". En UML se dibuja con flecha de triángulo hueco hacia la clase general.",
+    "o": "\"Es\" solo vale si de verdad es un tipo; un instructor no \"es\" una sesión."
+   },
+   {
+    "n": "Clase intermedia",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 120\" width=\"560\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"25\" width=\"130\" height=\"70\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"75\" y=\"38\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">PEDIDO</text><path d=\"M10,51 H140\" stroke-width=\"1.6\"/><text x=\"20\" y=\"67\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">número</text><text x=\"20\" y=\"85\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">fecha</text><path d=\"M140,55 H210\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><text x=\"175\" y=\"44\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">tiene</text><rect x=\"210\" y=\"30\" width=\"140\" height=\"70\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"280\" y=\"43\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">DETALLE</text><path d=\"M210,56 H350\" stroke-width=\"1.6\"/><text x=\"220\" y=\"72\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">cantidad</text><text x=\"220\" y=\"90\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">observación</text><path d=\"M350,55 H420\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><text x=\"385\" y=\"44\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">tiene</text><rect x=\"420\" y=\"25\" width=\"130\" height=\"52\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"485\" y=\"38\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">PRODUCTO</text><path d=\"M420,51 H550\" stroke-width=\"1.6\"/><text x=\"430\" y=\"67\" text-anchor=\"start\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">precio</text></svg>",
+    "d": "Une dos clases cuando hay datos que dependen de ambas. Un pedido tiene varios productos y cada uno lleva su cantidad: esos datos van en DETALLE.",
+    "o": "Poner cantidad en PEDIDO o en PRODUCTO pierde la información por producto."
+   }
+  ]
+ },
+ {
+  "id": "dp",
+  "nombre": "Diagrama de procesos (BPMN básico)",
+  "fuente": "Clase 8",
+  "items": [
+   {
+    "n": "Pool y carriles",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 170\" width=\"380\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"10\" width=\"360\" height=\"150\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><path d=\"M38,10 V160\" stroke-width=\"1.6\"/><text x=\"24\" y=\"85\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\" font-weight=\"700\" transform=\"rotate(-90 24 85)\">EMPRESA</text><path d=\"M38,85 H370\" stroke-width=\"1.6\"/><path d=\"M64,10 V160\" stroke-width=\"1.6\"/><text x=\"51\" y=\"47\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\" transform=\"rotate(-90 51 47)\">Cliente</text><text x=\"51\" y=\"122\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\" transform=\"rotate(-90 51 122)\">Vendedor</text><rect x=\"110\" y=\"27\" width=\"100\" height=\"38\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"160\" y=\"46\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Actividad</text><rect x=\"240\" y=\"102\" width=\"100\" height=\"38\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"290\" y=\"121\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Actividad</text></svg>",
+    "d": "El pool (contenedor exterior) es la organización o el proceso. Cada carril (lane) es un actor: la dependencia, grupo o persona responsable de las actividades que contiene.",
+    "o": "Un actor externo también puede ser un carril dentro del pool."
+   },
+   {
+    "n": "Evento de inicio y de fin",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 90\" width=\"300\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"50\" cy=\"45\" r=\"20\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"50\" y=\"80\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Inicio</text><path d=\"M70,45 H110\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"110\" y=\"25\" width=\"80\" height=\"40\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"150\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">...</text><path d=\"M190,45 H228\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><circle cx=\"250\" cy=\"45\" r=\"20\" fill=\"#fff\" stroke-width=\"5\"/><text x=\"250\" y=\"80\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Fin</text></svg>",
+    "d": "Un evento es un suceso significativo de la organización. Se dibuja como círculo: borde delgado para el inicio y borde grueso para el fin. Un proceso puede tener varios fines.",
+    "o": "Los eventos se nombran como hechos (\"Pedido entregado\"), las actividades con verbo."
+   },
+   {
+    "n": "Actividad",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 90\" width=\"220\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"45\" y=\"20\" width=\"130\" height=\"50\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"110\" y=\"37.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Registra el</text><text x=\"110\" y=\"52.199999999999996\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">pedido</text></svg>",
+    "d": "Tarea que realiza un actor. Rectángulo de esquinas redondeadas, nombrado con un verbo. Toda actividad debe tener un antecesor y un sucesor para evitar puntos muertos.",
+    "o": "Si se descompone en otras actividades, en BPMN se marca con \"+\" (subproceso)."
+   },
+   {
+    "n": "Condición",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 130\" width=\"320\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><polygon points=\"55,65 90,35 125,65 90,95\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"90\" y=\"22\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">¿Hay stock?</text><path d=\"M125,65 H190 V35 H210\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><text x=\"165\" y=\"55\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Sí</text><path d=\"M90,95 V110 H210\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><text x=\"150\" y=\"120\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">No</text><rect x=\"210\" y=\"17\" width=\"95\" height=\"36\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"257.5\" y=\"35\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Despacha</text><rect x=\"210\" y=\"92\" width=\"95\" height=\"36\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"257.5\" y=\"110\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Notifica</text></svg>",
+    "d": "Rombo que verifica un hecho particular del proceso. Cada salida se etiqueta con la respuesta (Sí / No) y ambas deben llevar a algún lado.",
+    "o": "Olvidar la salida \"No\" es un error de sintaxis frecuente."
+   },
+   {
+    "n": "Almacén",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 110\" width=\"300\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"20\" y=\"35\" width=\"110\" height=\"44\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"75\" y=\"49.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Registra el</text><text x=\"75\" y=\"64.19999999999999\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">pedido</text><path d=\"M190,25 H280 V80 Q257,68 235,80 T190,80 Z\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"235\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" fill=\"#222\" stroke=\"none\">Pedidos</text><path d=\"M130,57 H188\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\" marker-end=\"url(#fl)\"/></svg>",
+    "d": "Información requerida o producida en el proceso. Se dibuja como un documento y se une a la actividad con flujo punteado. Se distinguen almacenes de entrada y de salida.",
+    "o": "No es una bodega física: es información."
+   },
+   {
+    "n": "Flujo continuo y punteado",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 120\" width=\"360\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"10\" y=\"15\" width=\"100\" height=\"38\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"60\" y=\"34\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Actividad A</text><path d=\"M110,34 H200\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"200\" y=\"15\" width=\"100\" height=\"38\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"250\" y=\"34\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Actividad B</text><text x=\"155\" y=\"24\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"#222\" stroke=\"none\">secuencia</text><rect x=\"10\" y=\"72\" width=\"100\" height=\"38\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"60\" y=\"91\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Actividad</text><path d=\"M110,91 H200\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\" marker-end=\"url(#fl)\"/><path d=\"M200,73 H280 V108 Q260,100 240,108 T200,108 Z\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"240\" y=\"89\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Almacén</text><text x=\"155\" y=\"81\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"10\" fill=\"#222\" stroke=\"none\">datos</text></svg>",
+    "d": "Entre actividades el flujo es una línea continua. Entre almacenes y actividades es una línea punteada.",
+    "o": "Las flechas también cruzan carriles cuando el trabajo pasa a otro actor."
+   }
+  ]
+ },
+ {
+  "id": "bpmn",
+  "nombre": "BPMN avanzado: tareas, eventos y compuertas",
+  "fuente": "Clase 9",
+  "items": [
+   {
+    "n": "Tarea de usuario (User Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><circle cx=\"52\" cy=\"30\" r=\"5\" fill=\"#fff\"/><path d=\"M44,44 Q52,32 60,44 Z\" fill=\"#fff\"/></svg>",
+    "d": "La realiza una persona con ayuda de un software (por ejemplo, diligenciar un formulario).",
+    "o": "Manual Task: sin software. Service Task: sin persona."
+   },
+   {
+    "n": "Tarea de servicio (Service Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><circle cx=\"52\" cy=\"32\" r=\"7\" stroke-width=\"4\" stroke-dasharray=\"3 2.5\"/><circle cx=\"52\" cy=\"32\" r=\"2.5\"/></svg>",
+    "d": "La ejecuta el sistema automáticamente, sin intervención humana (generar una orden de pago).",
+    "o": "Script Task: ejecuta un script; Business Rule Task: aplica una regla del negocio."
+   },
+   {
+    "n": "Tarea manual (Manual Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><path d=\"M44,44 V34 Q44,30 47,33 V28 Q49,25 51,28 V34 M51,29 Q53,26 55,29 V34 M55,30 Q57,28 59,31 V40 Q58,44 54,44 Z\" fill=\"#fff\" stroke-width=\"1.3\"/></svg>",
+    "d": "La hace una persona sin ayuda de un sistema (entregar un paquete en mano).",
+    "o": "Si la persona usa software, es User Task."
+   },
+   {
+    "n": "Tarea de envío (Send Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><rect x=\"44\" y=\"26\" width=\"18\" height=\"12\" fill=\"#333\"/><path d=\"M44,26 L53,33 L62,26\" stroke=\"#fff\"/></svg>",
+    "d": "Envía un mensaje a otro participante (notificar al proveedor). Sobre relleno.",
+    "o": "Receive Task: sobre vacío."
+   },
+   {
+    "n": "Tarea de recepción (Receive Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><rect x=\"44\" y=\"26\" width=\"18\" height=\"12\" fill=\"#fff\"/><path d=\"M44,26 L53,33 L62,26\" stroke=\"#333\"/></svg>",
+    "d": "Espera y recibe un mensaje de otro participante. Sobre vacío.",
+    "o": "Send Task: sobre relleno."
+   },
+   {
+    "n": "Tarea de script (Script Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><path d=\"M45,26 H59 V44 H45 Z\" fill=\"#fff\"/><path d=\"M48,31 H56 M48,35 H56 M48,39 H56\" stroke-width=\"1.2\"/></svg>",
+    "d": "El motor de procesos ejecuta un script. Ícono de hoja con texto.",
+    "o": "Service Task (engranaje) invoca un servicio."
+   },
+   {
+    "n": "Tarea de regla de negocio (Business Rule Task)",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"18\" width=\"120\" height=\"64\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"50\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Tarea</text><rect x=\"43\" y=\"27\" width=\"18\" height=\"14\" fill=\"#fff\"/><path d=\"M43,32 H61 M43,36 H61 M49,32 V41\" stroke-width=\"1.2\"/><rect x=\"43\" y=\"27\" width=\"18\" height=\"5\" fill=\"#333\"/></svg>",
+    "d": "Aplica una regla o tabla de decisión del negocio. Ícono de tabla.",
+    "o": "Es más específica que una Service Task."
+   },
+   {
+    "n": "Subproceso",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 100\" width=\"190\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"35\" y=\"14\" width=\"120\" height=\"70\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"49\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Actividad</text><rect x=\"87\" y=\"68\" width=\"16\" height=\"16\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"95\" y=\"76\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"14\" fill=\"#222\" stroke=\"none\">+</text></svg>",
+    "d": "Actividad compuesta que se descompone en otras. Se marca con \"+\" abajo. Ayuda a que el diagrama principal se lea fácil.",
+    "o": "Sin \"+\" es una tarea atómica."
+   },
+   {
+    "n": "Inicio de temporización",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"14\" fill=\"#fff\"/><path d=\"M65,40 V50 H72\"/></svg>",
+    "d": "El proceso inicia en una fecha o cada cierto tiempo (\"cada 20 días\"). Círculo delgado con reloj.",
+    "o": "Con borde doble, el reloj es un evento intermedio (una espera)."
+   },
+   {
+    "n": "Inicio de mensaje",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><rect x=\"56\" y=\"44\" width=\"18\" height=\"12\" fill=\"#fff\"/><path d=\"M56,44 L65,51 L74,44\" stroke=\"#333\"/></svg>",
+    "d": "El proceso inicia al recibir un mensaje (un correo, una solicitud).",
+    "o": "Receive Task es una tarea; esto es un evento."
+   },
+   {
+    "n": "Inicio de señal",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><polygon points=\"56,57 65,41 74,57\" fill=\"#fff\" stroke-width=\"1.6\"/></svg>",
+    "d": "El proceso inicia al recibir una señal difundida (un aviso general). Ícono de triángulo.",
+    "o": "Mensaje (sobre) va dirigido a un participante concreto."
+   },
+   {
+    "n": "Evento intermedio",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"19\" stroke-width=\"1.6\"/></svg>",
+    "d": "Algo que ocurre a mitad del proceso. Borde doble.",
+    "o": "Inicio: borde delgado. Fin: borde grueso."
+   },
+   {
+    "n": "Intermedio de temporización",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"19\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"14\" fill=\"#fff\"/><path d=\"M65,40 V50 H72\"/></svg>",
+    "d": "Una espera dentro del proceso (\"esperar 3 días\").",
+    "o": "Con borde simple sería un evento de inicio."
+   },
+   {
+    "n": "Intermedio de mensaje",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"19\" stroke-width=\"1.6\"/><rect x=\"56\" y=\"44\" width=\"18\" height=\"12\" fill=\"#fff\"/><path d=\"M56,44 L65,51 L74,44\" stroke=\"#333\"/></svg>",
+    "d": "El proceso espera o recibe un mensaje a mitad del flujo (la respuesta del cliente).",
+    "o": "Si el mensaje arranca el proceso, es un inicio de mensaje."
+   },
+   {
+    "n": "Evento de fin",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"65\" cy=\"50\" r=\"24\" fill=\"#fff\" stroke-width=\"5\"/></svg>",
+    "d": "Termina un camino del proceso. Borde grueso. Puede haber varios.",
+    "o": "Borde doble es intermedio, no fin."
+   },
+   {
+    "n": "Compuerta exclusiva",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><polygon points=\"43,50 65,28 87,50 65,72\" fill=\"#fff\" stroke-width=\"1.6\"/><path d=\"M57,42 L73,58 M73,42 L57,58\" stroke-width=\"3.5\"/></svg>",
+    "d": "Solo se toma un camino según una condición. Las condiciones de salida deben ser excluyentes y cubrir todos los casos.",
+    "o": "Si se pueden activar varios caminos, es inclusiva."
+   },
+   {
+    "n": "Compuerta paralela",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><polygon points=\"43,50 65,28 87,50 65,72\" fill=\"#fff\" stroke-width=\"1.6\"/><path d=\"M65,39 V61 M54,50 H76\" stroke-width=\"3.5\"/></svg>",
+    "d": "Divergencia: activa todos los caminos a la vez. Convergencia: espera a que todos terminen antes de seguir.",
+    "o": "No evalúa condiciones; si hay condiciones, no es paralela."
+   },
+   {
+    "n": "Compuerta inclusiva",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 130 100\" width=\"130\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><polygon points=\"43,50 65,28 87,50 65,72\" fill=\"#fff\" stroke-width=\"1.6\"/><circle cx=\"65\" cy=\"50\" r=\"10\" stroke-width=\"3\"/></svg>",
+    "d": "Activa uno o varios caminos según lo que se necesite. Al converger espera solo los caminos que se activaron.",
+    "o": "Exclusiva: exactamente uno. Paralela: siempre todos."
+   },
+   {
+    "n": "Divergencia y convergencia",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 150\" width=\"600\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"5\" y=\"52\" width=\"95\" height=\"46\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"52.5\" y=\"68.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Registrar</text><text x=\"52.5\" y=\"81.60000000000001\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">pedido</text><path d=\"M100,75 H123\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><polygon points=\"123,75 145,53 167,75 145,97\" fill=\"#fff\" stroke-width=\"1.6\"/><path d=\"M145,64 V86 M134,75 H156\" stroke-width=\"3.5\"/><path d=\"M145,53 V30 H200\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><path d=\"M145,97 V120 H200\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"200\" y=\"10\" width=\"120\" height=\"40\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"260\" y=\"30\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Facturar</text><rect x=\"200\" y=\"100\" width=\"120\" height=\"40\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"260\" y=\"113.4\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Retirar del</text><text x=\"260\" y=\"126.60000000000001\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">inventario</text><path d=\"M320,30 H370 V53\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><path d=\"M320,120 H370 V97\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><polygon points=\"348,75 370,53 392,75 370,97\" fill=\"#fff\" stroke-width=\"1.6\"/><path d=\"M370,64 V86 M359,75 H381\" stroke-width=\"3.5\"/><path d=\"M392,75 H420\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><rect x=\"420\" y=\"52\" width=\"110\" height=\"46\" rx=\"10\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"475\" y=\"75\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">Entregar</text><path d=\"M530,75 H560\" stroke-width=\"1.6\" marker-end=\"url(#fl)\"/><circle cx=\"575\" cy=\"75\" r=\"13\" fill=\"#fff\" stroke-width=\"4\"/></svg>",
+    "d": "La primera compuerta divide el flujo (divergencia) y la segunda lo une (convergencia). Regla práctica: cierra con el mismo tipo de compuerta con que abriste.",
+    "o": "Cerrar una paralela con una exclusiva hace que la tarea siguiente se ejecute por cada camino."
+   }
+  ]
+ },
+ {
+  "id": "cu",
+  "nombre": "Casos de uso",
+  "fuente": "Clase 15",
+  "items": [
+   {
+    "n": "Actor",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 120\" width=\"160\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"80\" cy=\"25\" r=\"10\" fill=\"#fff\"/><path d=\"M80,35 V65 M64,47 H96 M80,65 L67,87 M80,65 L93,87\"/><text x=\"80\" y=\"101\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Cliente</text></svg>",
+    "d": "Rol de una persona o sistema externo que interactúa con el software. Va fuera del límite del sistema. Puede ser principal, secundario o pasivo (interesado).",
+    "o": "El actor es un rol, no una persona concreta (\"Cliente\", no \"Ana\")."
+   },
+   {
+    "n": "Caso de uso",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 90\" width=\"240\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"120\" cy=\"45\" rx=\"95\" ry=\"28\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"120\" y=\"37.8\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Enviar correo</text><text x=\"120\" y=\"52.199999999999996\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">electrónico</text></svg>",
+    "d": "Elipse con verbo + sustantivo. Es un proceso completo que produce un resultado observable de valor para un actor.",
+    "o": "Un paso del proceso (\"Escribir correo\") no es un caso de uso."
+   },
+   {
+    "n": "Límite del sistema",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 150\" width=\"320\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><rect x=\"20\" y=\"10\" width=\"280\" height=\"130\" rx=\"0\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"160\" y=\"28\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\" font-weight=\"700\">Sistema de correo</text><ellipse cx=\"160\" cy=\"85\" rx=\"90\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"160\" y=\"85\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Enviar correo</text></svg>",
+    "d": "Rectángulo con el nombre del software. Los casos de uso van adentro y los actores afuera.",
+    "o": "No representa la base de datos ni un actor."
+   },
+   {
+    "n": "Asociación actor–caso",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 120\" width=\"380\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><circle cx=\"55\" cy=\"25\" r=\"10\" fill=\"#fff\"/><path d=\"M55,35 V65 M39,47 H71 M55,65 L42,87 M55,65 L68,87\"/><text x=\"55\" y=\"101\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Usuario</text><path d=\"M80,55 L200,58\" stroke-width=\"1.6\"/><ellipse cx=\"280\" cy=\"60\" rx=\"90\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"280\" y=\"60\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Enviar correo</text></svg>",
+    "d": "Línea continua que une al actor con el caso de uso en el que participa.",
+    "o": "No lleva estereotipo; «include» y «extend» unen casos de uso entre sí."
+   },
+   {
+    "n": "«include»",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 90\" width=\"460\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"90\" cy=\"45\" rx=\"80\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"90\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Eliminar correo</text><path d=\"M170,45 H290\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\" marker-end=\"url(#fa)\"/><text x=\"230\" y=\"33\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">«include»</text><ellipse cx=\"370\" cy=\"45\" rx=\"80\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"370\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Buscar correo</text></svg>",
+    "d": "El caso de uso incluido se ejecuta SIEMPRE. La flecha punteada va del caso base al incluido. Sirve para reutilizar comportamiento común.",
+    "o": "Si se ejecuta solo a veces, es «extend»."
+   },
+   {
+    "n": "«extend»",
+    "s": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 90\" width=\"460\" style=\"max-width:100%;height:auto\" font-family=\"Segoe UI,Arial,sans-serif\" font-size=\"13\" fill=\"none\" stroke=\"#333\"><defs>\n<marker id=\"fl\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#333\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"9\" markerHeight=\"9\" orient=\"auto-start-reverse\"><path d=\"M0,0 L10,5 L0,10\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/></marker>\n</defs><ellipse cx=\"90\" cy=\"45\" rx=\"80\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"90\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Buscar contactos</text><path d=\"M170,45 H290\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\" marker-end=\"url(#fa)\"/><text x=\"230\" y=\"33\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"11\" fill=\"#222\" stroke=\"none\">«extend»</text><ellipse cx=\"370\" cy=\"45\" rx=\"80\" ry=\"26\" fill=\"#fff\" stroke-width=\"1.6\"/><text x=\"370\" y=\"45\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"12\" fill=\"#222\" stroke=\"none\">Enviar correo</text></svg>",
+    "d": "Flujo alternativo u opcional: se ejecuta solo en algunas ocasiones. La flecha punteada va del caso que extiende hacia el caso base.",
+    "o": "Las excepciones (cuando el caso falla) no se dibujan: van en la plantilla."
+   }
+  ]
+ }
+];
+
+</script>
+<script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const LETRAS = "ABCDEFGHI";
@@ -3284,7 +4080,7 @@ const BANCO = {
 
   // ── Atajos de teclado ──
   document.addEventListener("keydown", (ev) => {
-    if ($("quiz").classList.contains("hidden") || !S) return;
+    if ($("vistaQuiz").classList.contains("hidden") || $("quiz").classList.contains("hidden") || !S) return;
     const q = S.preguntas[S.i];
     if (ev.key === "Enter") {
       ev.preventDefault();
@@ -3319,6 +4115,157 @@ const BANCO = {
   $("hsAvanzadas").textContent = TODAS.filter((q) => q.d === 3).length;
 
   pintarInicio();
+})();
+</script>
+<script>
+// ───────── Pestañas, flashcards y galería de notación ─────────
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const VISTAS = { vistaQuiz: "", vistaFlash: "#flashcards", vistaNotacion: "#notacion" };
+
+  const abrirVista = (v) => {
+    Object.keys(VISTAS).forEach((k) => $(k).classList.toggle("hidden", k !== v));
+    document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.vista === v));
+    history.replaceState(null, "", VISTAS[v] || location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (v === "vistaFlash") pintarTarjeta();
+  };
+  document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => abrirVista(b.dataset.vista)));
+
+  // ── Flashcards ──
+  const STORE = "quizIS_flash_v1";
+  let prog = {};
+  try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { prog = {}; }
+  const guardar = () => localStorage.setItem(STORE, JSON.stringify(prog));
+  const nombreTema = Object.fromEntries(TEMAS.map((t) => [t.id, t.nombre]));
+  const TODAS = [];
+  TEMAS.forEach((t) => (FLASH[t.id] || []).forEach((c, i) => TODAS.push({ ...c, id: `${t.id}-${i}`, tema: t.id })));
+  $("hsFlash").textContent = TODAS.length;
+
+  const barajar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const F = { lista: [], pos: 0, volteada: false };
+
+  const pintarSelect = () => {
+    const sel = $("fcTema");
+    const actual = sel.value || "todos";
+    sel.innerHTML = "";
+    const opt = (v, txt) => { const o = document.createElement("option"); o.value = v; o.textContent = txt; sel.appendChild(o); };
+    const sab = (arr) => arr.filter((c) => prog[c.id] === true).length;
+    opt("todos", `Todos los temas (${sab(TODAS)}/${TODAS.length} sabidas)`);
+    TEMAS.forEach((t) => { const arr = TODAS.filter((c) => c.tema === t.id); if (arr.length) opt(t.id, `${t.nombre} (${sab(arr)}/${arr.length})`); });
+    sel.value = actual;
+  };
+  const delTema = () => TODAS.filter((c) => $("fcTema").value === "todos" || c.tema === $("fcTema").value);
+  const armarLista = (mezclar) => {
+    let l = delTema();
+    if ($("fcPendientes").checked) l = l.filter((c) => prog[c.id] !== true);
+    F.lista = mezclar ? barajar(l) : l;
+    F.pos = 0;
+    pintarTarjeta();
+  };
+
+  const voltear = (v) => { F.volteada = v === undefined ? !F.volteada : v; $("fcTarjeta").classList.toggle("volteada", F.volteada); };
+  const pintarTarjeta = () => {
+    const base = delTema();
+    const sabidas = base.filter((c) => prog[c.id] === true).length;
+    $("fcSabidas").textContent = `✓ ${sabidas} de ${base.length} sabidas`;
+    $("fcBarra").style.width = `${base.length ? (sabidas / base.length) * 100 : 0}%`;
+    const vacia = F.lista.length === 0;
+    $("fcVacia").classList.toggle("hidden", !vacia);
+    $("fcEscena").classList.toggle("hidden", vacia);
+    $("fcAcciones").classList.toggle("hidden", vacia);
+    $("fcContador").textContent = vacia ? "" : `Tarjeta ${F.pos + 1} de ${F.lista.length}`;
+    if (vacia) return;
+    const c = F.lista[F.pos];
+    // Cambia el contenido sin animar el giro de vuelta, para no mostrar la respuesta siguiente
+    const t = $("fcTarjeta");
+    t.style.transition = "none";
+    voltear(false);
+    $("fcEtqTema").textContent = nombreTema[c.tema];
+    $("fcFrente").textContent = c.fr;
+    $("fcFigura").innerHTML = c.img && FIGURAS[c.img] ? FIGURAS[c.img] : "";
+    $("fcFigura").classList.toggle("hidden", !(c.img && FIGURAS[c.img]));
+    $("fcReverso").textContent = c.re;
+    $("fcFuente").textContent = c.f ? `Fuente: ${c.f}` : "";
+    void t.offsetWidth;
+    t.style.transition = "";
+  };
+  const mover = (d) => { if (!F.lista.length) return; F.pos = (F.pos + d + F.lista.length) % F.lista.length; pintarTarjeta(); };
+  const marcar = (sabe) => {
+    if (!F.lista.length) return;
+    const c = F.lista[F.pos];
+    prog[c.id] = sabe;
+    guardar();
+    if (sabe && $("fcPendientes").checked) {
+      F.lista.splice(F.pos, 1);
+      if (F.pos >= F.lista.length) F.pos = 0;
+    } else {
+      F.pos = (F.pos + 1) % F.lista.length;
+    }
+    pintarSelect();
+    pintarTarjeta();
+  };
+
+  $("fcEscena").onclick = () => voltear();
+  $("fcAnt").onclick = () => mover(-1);
+  $("fcSig").onclick = () => mover(1);
+  $("fcSi").onclick = () => marcar(true);
+  $("fcNo").onclick = () => marcar(false);
+  $("fcBarajar").onclick = () => armarLista(true);
+  $("fcTema").onchange = () => armarLista(false);
+  $("fcPendientes").onchange = () => armarLista(false);
+  $("fcReiniciar").onclick = () => {
+    if (!confirm("¿Reiniciar el progreso de las flashcards de este tema?")) return;
+    delTema().forEach((c) => delete prog[c.id]);
+    guardar(); pintarSelect(); armarLista(false);
+  };
+  document.addEventListener("keydown", (ev) => {
+    if ($("vistaFlash").classList.contains("hidden") || ev.target.tagName === "SELECT" || ev.target.tagName === "INPUT") return;
+    if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); voltear(); }
+    else if (ev.key === "ArrowRight") mover(1);
+    else if (ev.key === "ArrowLeft") mover(-1);
+    else if (ev.key === "1") marcar(false);
+    else if (ev.key === "2") marcar(true);
+  });
+  pintarSelect();
+  armarLista(false);
+
+  // ── Galería de notación ──
+  const filtros = $("ntFiltros"), cont = $("ntContenido");
+  const ancho = (s) => { const m = /viewBox="0 0 (\d+)/.exec(s); return m && +m[1] > 400; };
+  GALERIA.forEach((g) => {
+    const sec = document.createElement("div");
+    sec.className = "nt-sec"; sec.dataset.id = g.id;
+    const h = document.createElement("h3"); h.textContent = g.nombre;
+    const src = document.createElement("div"); src.className = "src"; src.textContent = `${g.items.length} elementos · ${g.fuente}`;
+    const grid = document.createElement("div"); grid.className = "nt-grid";
+    g.items.forEach((it) => {
+      const d = document.createElement("div");
+      d.className = "nt-item" + (ancho(it.s) ? " ancho" : "");
+      d.innerHTML = `<div class="nt-fig">${it.s}</div><div class="nt-body"><b></b><p></p>${it.o ? '<div class="nt-ojo"></div>' : ""}</div>`;
+      d.querySelector("b").textContent = it.n;
+      d.querySelector("p").textContent = it.d;
+      if (it.o) d.querySelector(".nt-ojo").textContent = it.o;
+      grid.appendChild(d);
+    });
+    sec.append(h, src, grid);
+    cont.appendChild(sec);
+  });
+  const filtrar = (id) => {
+    filtros.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+    cont.querySelectorAll(".nt-sec").forEach((s) => s.classList.toggle("hidden", id !== "todos" && s.dataset.id !== id));
+  };
+  [{ id: "todos", nombre: "Todos" }, ...GALERIA].forEach((g) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.id = g.id; b.textContent = g.nombre.split(" (")[0].split(":")[0];
+    b.onclick = () => filtrar(g.id);
+    filtros.appendChild(b);
+  });
+  filtrar("todos");
+
+  // Abrir la pestaña indicada en la dirección (#flashcards o #notacion)
+  const inicial = Object.keys(VISTAS).find((k) => VISTAS[k] && VISTAS[k] === location.hash);
+  if (inicial) abrirVista(inicial);
 })();
 </script>
 </body>

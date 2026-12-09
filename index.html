@@ -152,6 +152,57 @@
   .repaso .stats { margin-top: 6px; }
   .stats { color: var(--muted); font-size: .88rem; }
 
+  /* Pestañas */
+  .tabs { display: flex; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
+  .tabs button { background: rgba(255,255,255,.12); color: #fff; font-weight: 700; border: 1px solid rgba(255,255,255,.2); padding: 9px 18px; border-radius: 99px; }
+  .tabs button:hover { background: rgba(255,255,255,.22); }
+  .tabs button.on { background: #fff; color: var(--primary-d); border-color: #fff; }
+
+  /* Flashcards */
+  .fc-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .fc-filtros select { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font: inherit; font-weight: 600; background: #fff; max-width: 100%; }
+  .fc-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin: -8px 0 14px; }
+  .fc-meta #fcSabidas { color: var(--ok); font-weight: 700; }
+  .fc-escena { perspective: 1400px; cursor: pointer; outline: none; }
+  .fc-escena:focus-visible .fc-cara { box-shadow: 0 0 0 3px var(--primary-l), var(--shadow); }
+  .fc-tarjeta { display: grid; transition: transform .5s cubic-bezier(.3,.7,.3,1); transform-style: preserve-3d; }
+  .fc-tarjeta.volteada { transform: rotateY(180deg); }
+  .fc-cara { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; min-height: 280px; border-radius: 20px; padding: 26px 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; box-shadow: var(--shadow); }
+  .fc-frente { background: linear-gradient(160deg, #ffffff 0%, #f3f2ff 100%); border: 1.5px solid #dcdaf8; }
+  .fc-reverso { background: linear-gradient(160deg, #4f46e5 0%, #7c3aed 100%); color: #fff; transform: rotateY(180deg); }
+  .fc-texto { font-size: 1.3rem; font-weight: 700; line-height: 1.45; max-width: 620px; }
+  .fc-reverso .fc-texto { font-size: 1.08rem; font-weight: 500; }
+  .fc-etq { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); background: var(--primary-l); padding: 3px 10px; border-radius: 99px; }
+  .fc-reverso .fc-etq { color: #fff; background: rgba(255,255,255,.18); }
+  .fc-pista { color: var(--muted); font-size: .8rem; }
+  .fc-fuente { font-size: .8rem; opacity: .8; }
+  .fc-frente .figura { margin: 0; max-width: 100%; }
+  .fc-vacia { text-align: center; padding: 50px 20px; background: var(--ok-bg); border-radius: 20px; color: var(--ok); font-weight: 600; }
+  .fc-acciones { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 10px; margin-top: 18px; }
+  .btn-no { background: var(--bad-bg); color: var(--bad); font-weight: 700; border: 1.5px solid var(--bad-bd); }
+  .btn-si { background: var(--ok-bg); color: var(--ok); font-weight: 700; border: 1.5px solid var(--ok-bd); }
+  .btn-no:hover { background: #fde4e4; } .btn-si:hover { background: #dcfce7; }
+  @media (max-width: 560px) { .fc-acciones { grid-template-columns: 1fr 1fr; } .fc-texto { font-size: 1.12rem; } .fc-cara { padding: 22px 18px; } }
+
+  /* Notación */
+  .nt-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; position: sticky; top: 0; background: #fff; padding: 10px 0; z-index: 2; }
+  .nt-filtros button { background: #f1f3f9; color: var(--muted); font-weight: 700; padding: 8px 14px; border-radius: 99px; font-size: .88rem; }
+  .nt-filtros button.on { background: var(--primary); color: #fff; }
+  .nt-sec h3 { margin: 22px 0 4px; font-size: 1.15rem; }
+  .nt-sec .src { color: var(--muted); font-size: .82rem; margin-bottom: 12px; }
+  .nt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .nt-item { border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #fff; transition: transform .15s, box-shadow .15s; }
+  .nt-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .nt-item.ancho { grid-column: span 2; }
+  @media (max-width: 600px) { .nt-item.ancho { grid-column: auto; } }
+  .nt-fig { background: #fafbfe; border-bottom: 1.5px solid var(--border); padding: 14px; display: grid; place-items: center; min-height: 120px; overflow-x: auto; }
+  .nt-fig svg { max-width: 100%; height: auto; }
+  .nt-body { padding: 12px 14px 14px; }
+  .nt-body b { display: block; margin-bottom: 4px; }
+  .nt-body p { margin: 0; font-size: .9rem; }
+  .nt-ojo { margin-top: 8px; font-size: .84rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 6px 10px; }
+  .nt-ojo::before { content: "Ojo: "; font-weight: 700; }
+
   footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 26px 0; }
   kbd { background: #fff; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; font-family: inherit; font-size: .75rem; }
   @media (max-width: 560px) { .card { padding: 20px 16px; } .hero { padding-bottom: 76px; } .pregunta { font-size: 1.08rem; } }
@@ -168,11 +219,18 @@
       <div><b id="hsTemas">–</b>temas</div>
       <div><b id="hsFiguras">–</b>con figura</div>
       <div><b id="hsAvanzadas">–</b>avanzadas</div>
+      <div><b id="hsFlash">–</b>flashcards</div>
     </div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-vista="vistaQuiz" class="on">Quiz</button>
+      <button type="button" data-vista="vistaFlash">Flashcards</button>
+      <button type="button" data-vista="vistaNotacion">Notación de diagramas</button>
+    </nav>
   </div>
 </header>
 
 <main>
+ <div id="vistaQuiz">
   <!-- INICIO -->
   <section id="inicio" class="card">
     <h2>Configura tu quiz</h2>
@@ -257,11 +315,64 @@
     </div>
     <div id="repaso"></div>
   </section>
-
   <footer>Atajos: <kbd>1</kbd>–<kbd>9</kbd> o <kbd>A</kbd>–<kbd>I</kbd> para elegir · <kbd>V</kbd>/<kbd>F</kbd> en verdadero o falso · <kbd>Enter</kbd> para comprobar y seguir</footer>
+ </div>
+
+ <!-- FLASHCARDS -->
+ <div id="vistaFlash" class="hidden">
+  <section class="card">
+    <h2>Flashcards</h2>
+    <p class="sub">Lee el frente, intenta responder y voltea la tarjeta. Marca si te la sabías para repasar luego solo las que te faltan.</p>
+    <div class="fc-filtros">
+      <select id="fcTema" aria-label="Tema"></select>
+      <label class="todas"><input type="checkbox" id="fcPendientes"> Solo las que no me sé</label>
+      <button class="btn-mini" id="fcBarajar" type="button">Barajar</button>
+      <button class="btn-mini" id="fcReiniciar" type="button">Reiniciar progreso del tema</button>
+    </div>
+    <div class="fc-barra"><div class="progress"><div id="fcBarra"></div></div>
+      <div class="fc-meta"><span id="fcContador"></span><span id="fcSabidas"></span></div></div>
+
+    <div class="fc-escena" id="fcEscena" tabindex="0" role="button" aria-label="Voltear tarjeta">
+      <div class="fc-tarjeta" id="fcTarjeta">
+        <div class="fc-cara fc-frente">
+          <span class="fc-etq" id="fcEtqTema"></span>
+          <div class="fc-texto" id="fcFrente"></div>
+          <div class="figura hidden" id="fcFigura"></div>
+          <span class="fc-pista">Toca la tarjeta o pulsa <kbd>Espacio</kbd> para voltear</span>
+        </div>
+        <div class="fc-cara fc-reverso">
+          <span class="fc-etq">Respuesta</span>
+          <div class="fc-texto" id="fcReverso"></div>
+          <div class="fc-fuente" id="fcFuente"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-vacia hidden" id="fcVacia">🎉 No te quedan tarjetas pendientes en este tema. Desmarca "Solo las que no me sé" o reinicia el progreso.</div>
+
+    <div class="fc-acciones" id="fcAcciones">
+      <button class="btn-sec" id="fcAnt" type="button">← Anterior</button>
+      <button class="btn-no" id="fcNo" type="button">✗ No me la sé</button>
+      <button class="btn-si" id="fcSi" type="button">✓ Me la sé</button>
+      <button class="btn-sec" id="fcSig" type="button">Siguiente →</button>
+    </div>
+  </section>
+  <footer>Atajos: <kbd>Espacio</kbd> voltear · <kbd>←</kbd> <kbd>→</kbd> moverse · <kbd>1</kbd> no me la sé · <kbd>2</kbd> me la sé</footer>
+ </div>
+
+ <!-- NOTACIÓN -->
+ <div id="vistaNotacion" class="hidden">
+  <section class="card">
+    <h2>Notación de diagramas</h2>
+    <p class="sub">Cómo se ve cada elemento, qué significa y con qué se suele confundir.</p>
+    <div class="nt-filtros" id="ntFiltros"></div>
+    <div id="ntContenido"></div>
+  </section>
+ </div>
 </main>
 
-<script src="preguntas.js?v=7"></script>
+<script src="preguntas.js?v=8"></script>
+<script src="flashcards.js?v=1"></script>
+<script src="notacion.js?v=1"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -584,7 +695,7 @@
 
   // ── Atajos de teclado ──
   document.addEventListener("keydown", (ev) => {
-    if ($("quiz").classList.contains("hidden") || !S) return;
+    if ($("vistaQuiz").classList.contains("hidden") || $("quiz").classList.contains("hidden") || !S) return;
     const q = S.preguntas[S.i];
     if (ev.key === "Enter") {
       ev.preventDefault();
@@ -619,6 +730,157 @@
   $("hsAvanzadas").textContent = TODAS.filter((q) => q.d === 3).length;
 
   pintarInicio();
+})();
+</script>
+<script>
+// ───────── Pestañas, flashcards y galería de notación ─────────
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const VISTAS = { vistaQuiz: "", vistaFlash: "#flashcards", vistaNotacion: "#notacion" };
+
+  const abrirVista = (v) => {
+    Object.keys(VISTAS).forEach((k) => $(k).classList.toggle("hidden", k !== v));
+    document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.vista === v));
+    history.replaceState(null, "", VISTAS[v] || location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (v === "vistaFlash") pintarTarjeta();
+  };
+  document.querySelectorAll("#tabs button").forEach((b) => (b.onclick = () => abrirVista(b.dataset.vista)));
+
+  // ── Flashcards ──
+  const STORE = "quizIS_flash_v1";
+  let prog = {};
+  try { prog = JSON.parse(localStorage.getItem(STORE)) || {}; } catch { prog = {}; }
+  const guardar = () => localStorage.setItem(STORE, JSON.stringify(prog));
+  const nombreTema = Object.fromEntries(TEMAS.map((t) => [t.id, t.nombre]));
+  const TODAS = [];
+  TEMAS.forEach((t) => (FLASH[t.id] || []).forEach((c, i) => TODAS.push({ ...c, id: `${t.id}-${i}`, tema: t.id })));
+  $("hsFlash").textContent = TODAS.length;
+
+  const barajar = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const F = { lista: [], pos: 0, volteada: false };
+
+  const pintarSelect = () => {
+    const sel = $("fcTema");
+    const actual = sel.value || "todos";
+    sel.innerHTML = "";
+    const opt = (v, txt) => { const o = document.createElement("option"); o.value = v; o.textContent = txt; sel.appendChild(o); };
+    const sab = (arr) => arr.filter((c) => prog[c.id] === true).length;
+    opt("todos", `Todos los temas (${sab(TODAS)}/${TODAS.length} sabidas)`);
+    TEMAS.forEach((t) => { const arr = TODAS.filter((c) => c.tema === t.id); if (arr.length) opt(t.id, `${t.nombre} (${sab(arr)}/${arr.length})`); });
+    sel.value = actual;
+  };
+  const delTema = () => TODAS.filter((c) => $("fcTema").value === "todos" || c.tema === $("fcTema").value);
+  const armarLista = (mezclar) => {
+    let l = delTema();
+    if ($("fcPendientes").checked) l = l.filter((c) => prog[c.id] !== true);
+    F.lista = mezclar ? barajar(l) : l;
+    F.pos = 0;
+    pintarTarjeta();
+  };
+
+  const voltear = (v) => { F.volteada = v === undefined ? !F.volteada : v; $("fcTarjeta").classList.toggle("volteada", F.volteada); };
+  const pintarTarjeta = () => {
+    const base = delTema();
+    const sabidas = base.filter((c) => prog[c.id] === true).length;
+    $("fcSabidas").textContent = `✓ ${sabidas} de ${base.length} sabidas`;
+    $("fcBarra").style.width = `${base.length ? (sabidas / base.length) * 100 : 0}%`;
+    const vacia = F.lista.length === 0;
+    $("fcVacia").classList.toggle("hidden", !vacia);
+    $("fcEscena").classList.toggle("hidden", vacia);
+    $("fcAcciones").classList.toggle("hidden", vacia);
+    $("fcContador").textContent = vacia ? "" : `Tarjeta ${F.pos + 1} de ${F.lista.length}`;
+    if (vacia) return;
+    const c = F.lista[F.pos];
+    // Cambia el contenido sin animar el giro de vuelta, para no mostrar la respuesta siguiente
+    const t = $("fcTarjeta");
+    t.style.transition = "none";
+    voltear(false);
+    $("fcEtqTema").textContent = nombreTema[c.tema];
+    $("fcFrente").textContent = c.fr;
+    $("fcFigura").innerHTML = c.img && FIGURAS[c.img] ? FIGURAS[c.img] : "";
+    $("fcFigura").classList.toggle("hidden", !(c.img && FIGURAS[c.img]));
+    $("fcReverso").textContent = c.re;
+    $("fcFuente").textContent = c.f ? `Fuente: ${c.f}` : "";
+    void t.offsetWidth;
+    t.style.transition = "";
+  };
+  const mover = (d) => { if (!F.lista.length) return; F.pos = (F.pos + d + F.lista.length) % F.lista.length; pintarTarjeta(); };
+  const marcar = (sabe) => {
+    if (!F.lista.length) return;
+    const c = F.lista[F.pos];
+    prog[c.id] = sabe;
+    guardar();
+    if (sabe && $("fcPendientes").checked) {
+      F.lista.splice(F.pos, 1);
+      if (F.pos >= F.lista.length) F.pos = 0;
+    } else {
+      F.pos = (F.pos + 1) % F.lista.length;
+    }
+    pintarSelect();
+    pintarTarjeta();
+  };
+
+  $("fcEscena").onclick = () => voltear();
+  $("fcAnt").onclick = () => mover(-1);
+  $("fcSig").onclick = () => mover(1);
+  $("fcSi").onclick = () => marcar(true);
+  $("fcNo").onclick = () => marcar(false);
+  $("fcBarajar").onclick = () => armarLista(true);
+  $("fcTema").onchange = () => armarLista(false);
+  $("fcPendientes").onchange = () => armarLista(false);
+  $("fcReiniciar").onclick = () => {
+    if (!confirm("¿Reiniciar el progreso de las flashcards de este tema?")) return;
+    delTema().forEach((c) => delete prog[c.id]);
+    guardar(); pintarSelect(); armarLista(false);
+  };
+  document.addEventListener("keydown", (ev) => {
+    if ($("vistaFlash").classList.contains("hidden") || ev.target.tagName === "SELECT" || ev.target.tagName === "INPUT") return;
+    if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); voltear(); }
+    else if (ev.key === "ArrowRight") mover(1);
+    else if (ev.key === "ArrowLeft") mover(-1);
+    else if (ev.key === "1") marcar(false);
+    else if (ev.key === "2") marcar(true);
+  });
+  pintarSelect();
+  armarLista(false);
+
+  // ── Galería de notación ──
+  const filtros = $("ntFiltros"), cont = $("ntContenido");
+  const ancho = (s) => { const m = /viewBox="0 0 (\d+)/.exec(s); return m && +m[1] > 400; };
+  GALERIA.forEach((g) => {
+    const sec = document.createElement("div");
+    sec.className = "nt-sec"; sec.dataset.id = g.id;
+    const h = document.createElement("h3"); h.textContent = g.nombre;
+    const src = document.createElement("div"); src.className = "src"; src.textContent = `${g.items.length} elementos · ${g.fuente}`;
+    const grid = document.createElement("div"); grid.className = "nt-grid";
+    g.items.forEach((it) => {
+      const d = document.createElement("div");
+      d.className = "nt-item" + (ancho(it.s) ? " ancho" : "");
+      d.innerHTML = `<div class="nt-fig">${it.s}</div><div class="nt-body"><b></b><p></p>${it.o ? '<div class="nt-ojo"></div>' : ""}</div>`;
+      d.querySelector("b").textContent = it.n;
+      d.querySelector("p").textContent = it.d;
+      if (it.o) d.querySelector(".nt-ojo").textContent = it.o;
+      grid.appendChild(d);
+    });
+    sec.append(h, src, grid);
+    cont.appendChild(sec);
+  });
+  const filtrar = (id) => {
+    filtros.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+    cont.querySelectorAll(".nt-sec").forEach((s) => s.classList.toggle("hidden", id !== "todos" && s.dataset.id !== id));
+  };
+  [{ id: "todos", nombre: "Todos" }, ...GALERIA].forEach((g) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.id = g.id; b.textContent = g.nombre.split(" (")[0].split(":")[0];
+    b.onclick = () => filtrar(g.id);
+    filtros.appendChild(b);
+  });
+  filtrar("todos");
+
+  // Abrir la pestaña indicada en la dirección (#flashcards o #notacion)
+  const inicial = Object.keys(VISTAS).find((k) => VISTAS[k] && VISTAS[k] === location.hash);
+  if (inicial) abrirVista(inicial);
 })();
 </script>
 </body>
