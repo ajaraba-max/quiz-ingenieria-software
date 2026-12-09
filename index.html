@@ -39,6 +39,19 @@
   .figura { text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 8px 0 14px; overflow-x: auto; }
   .figura svg { display: inline-block; }
   .repaso .figura { max-width: 420px; margin: 6px 0; }
+  input[type=number] { width: 90px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 99px; cursor: pointer; }
+  .chip .count, .dif { font-size: .8rem; }
+  .dif { padding: 2px 10px; border-radius: 99px; font-weight: 600; }
+  .d1 .count, .dif.d1 { color: #2e7d32; } .dif.d1 { background: #e8f5e9; }
+  .d2 .count, .dif.d2 { color: #ef6c00; } .dif.d2 { background: #fff3e0; }
+  .d3 .count, .dif.d3 { color: #c62828; } .dif.d3 { background: #ffebee; }
+  .feedback .bloque { margin-top: 10px; }
+  .feedback .bloque .tit { font-weight: 700; }
+  .feedback .bloque ul { margin: 4px 0 0; padding-left: 20px; }
+  .feedback .bloque li { margin-bottom: 4px; }
+  .repaso .por { color: var(--text); margin-top: 4px; }
   .opcion { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 2px solid var(--border); margin-bottom: 10px; padding: 12px 14px; color: var(--text); }
   .opcion:hover:not(:disabled) { border-color: var(--primary); background: var(--sel); }
   .opcion .key { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sel); color: var(--primary-d); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
@@ -79,14 +92,17 @@
       <button class="btn-sec" id="btnTodos" type="button">Marcar todos</button>
       <button class="btn-sec" id="btnNinguno" type="button">Desmarcar todos</button>
     </div>
+    <p>Dificultad:</p>
+    <div class="chips" id="listaDif">
+      <label class="chip d1"><input type="checkbox" value="1" checked> Básico <span class="count"></span></label>
+      <label class="chip d2"><input type="checkbox" value="2" checked> Intermedio <span class="count"></span></label>
+      <label class="chip d3"><input type="checkbox" value="3" checked> Avanzado <span class="count"></span></label>
+    </div>
     <div class="row">
       <label for="cantidad">Número de preguntas:</label>
-      <select id="cantidad">
-        <option value="10">10</option>
-        <option value="20" selected>20</option>
-        <option value="30">30</option>
-        <option value="0">Todas</option>
-      </select>
+      <input type="number" id="cantidad" min="1" value="20" inputmode="numeric">
+      <label><input type="checkbox" id="chkTodas"> Todas</label>
+      <span class="stats" id="disponibles"></span>
     </div>
     <div class="row">
       <button class="btn" id="btnEmpezar">Empezar</button>
@@ -102,6 +118,7 @@
     <div class="meta">
       <span id="contador"></span>
       <span class="tag" id="tagTema"></span>
+      <span class="dif" id="tagDif"></span>
       <span id="aciertosVivo"></span>
     </div>
     <div class="pregunta" id="textoPregunta"></div>
@@ -151,6 +168,13 @@
   const cargarStats = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
   let stats = cargarStats();
   const guardarStats = () => localStorage.setItem(STORE, JSON.stringify(stats));
+  // Se quitaron c1-16..c1-19 (logística) y las preguntas siguientes de c1 cambiaron de posición
+  if (!localStorage.getItem("quizIS_mig3")) {
+    Object.keys(stats).forEach((id) => { const m = /^c1-(\d+)$/.exec(id); if (m && +m[1] >= 16) delete stats[id]; });
+    guardarStats();
+    localStorage.setItem("quizIS_mig3", "1");
+  }
+  const NIVEL = { 1: "Básico", 2: "Intermedio", 3: "Avanzado" };
   const falladasIds = () => Object.keys(stats).filter((id) => stats[id].ultima === false && TODAS.some((q) => q.id === id));
 
   const barajar = (arr) => {
@@ -164,21 +188,49 @@
     if (q.t === "vf") return { ...q, opciones: ["Verdadero", "Falso"], correctas: [q.c ? 0 : 1] };
     const correctasOrig = q.t === "mc" ? [0] : q.c;
     const orden = barajar(q.o.map((_, i) => i));
-    return { ...q, opciones: orden.map((i) => q.o[i]), correctas: orden.map((i, pos) => correctasOrig.includes(i) ? pos : -1).filter((p) => p >= 0) };
+    return {
+      ...q,
+      opciones: orden.map((i) => q.o[i]),
+      porque: orden.map((i) => (Array.isArray(q.x) ? q.x[i] : "") || ""),
+      correctas: orden.map((i, pos) => correctasOrig.includes(i) ? pos : -1).filter((p) => p >= 0),
+    };
   };
 
   // ── Pantalla de inicio ──
   const pintarInicio = () => {
     $("listaTemas").innerHTML = "";
     for (const t of TEMAS) {
-      const n = (BANCO[t.id] || []).length;
       const lab = document.createElement("label");
-      lab.innerHTML = `<input type="checkbox" value="${t.id}" checked> <span></span> <span class="count">${n} preguntas</span>`;
+      lab.innerHTML = `<input type="checkbox" value="${t.id}" checked> <span></span> <span class="count"></span>`;
       lab.querySelector("span").textContent = t.nombre;
       $("listaTemas").appendChild(lab);
     }
     actualizarStats();
+    actualizarConteos();
   };
+  const difMarcadas = () => [...document.querySelectorAll("#listaDif input:checked")].map((i) => +i.value);
+  const poolActual = () => {
+    const temas = temasMarcados(), difs = difMarcadas();
+    return TODAS.filter((q) => temas.includes(q.tema) && difs.includes(q.d));
+  };
+  // Recalcula los contadores por tema y por dificultad, y el máximo de preguntas
+  const actualizarConteos = () => {
+    const temas = temasMarcados(), difs = difMarcadas();
+    document.querySelectorAll("#listaTemas label").forEach((lab) => {
+      const id = lab.querySelector("input").value;
+      lab.querySelector(".count").textContent = `${TODAS.filter((q) => q.tema === id && difs.includes(q.d)).length} preguntas`;
+    });
+    document.querySelectorAll("#listaDif label").forEach((lab) => {
+      const d = +lab.querySelector("input").value;
+      lab.querySelector(".count").textContent = `(${TODAS.filter((q) => q.d === d && temas.includes(q.tema)).length})`;
+    });
+    const n = poolActual().length;
+    $("disponibles").textContent = `Disponibles con estos filtros: ${n}`;
+    $("cantidad").max = Math.max(n, 1);
+    $("cantidad").disabled = $("chkTodas").checked;
+    $("btnEmpezar").disabled = n === 0;
+  };
+  document.addEventListener("change", (ev) => { if (ev.target.closest("#inicio")) actualizarConteos(); });
   const actualizarStats = () => {
     const vistas = Object.keys(stats).length;
     const f = falladasIds().length;
@@ -189,8 +241,8 @@
     $("btnFalladas").textContent = f ? `Repasar mis falladas (${f})` : "Repasar mis falladas";
   };
   const temasMarcados = () => [...document.querySelectorAll("#listaTemas input:checked")].map((i) => i.value);
-  $("btnTodos").onclick = () => document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = true));
-  $("btnNinguno").onclick = () => document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = false));
+  $("btnTodos").onclick = () => { document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = true)); actualizarConteos(); };
+  $("btnNinguno").onclick = () => { document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = false)); actualizarConteos(); };
   $("btnReset").onclick = () => {
     if (confirm("¿Borrar todo tu historial de respuestas?")) { stats = {}; guardarStats(); actualizarStats(); }
   };
@@ -206,10 +258,11 @@
   };
 
   $("btnEmpezar").onclick = () => {
-    const temas = temasMarcados();
-    const pool = barajar(TODAS.filter((q) => temas.includes(q.tema)));
+    const pool = barajar(poolActual());
+    if (!pool.length) { alert("No hay preguntas con esos temas y dificultades."); return; }
     const n = parseInt($("cantidad").value, 10);
-    iniciar(n ? pool.slice(0, n) : pool);
+    if (!$("chkTodas").checked && !(n >= 1)) { alert("Escribe un número de preguntas (1 o más)."); return; }
+    iniciar($("chkTodas").checked ? pool : pool.slice(0, n));
   };
   $("btnFalladas").onclick = () => {
     const ids = falladasIds();
@@ -225,6 +278,8 @@
     $("barra").style.width = `${(S.i / S.preguntas.length) * 100}%`;
     $("contador").textContent = `Pregunta ${S.i + 1} de ${S.preguntas.length}`;
     $("tagTema").textContent = nombreTema[q.tema];
+    $("tagDif").textContent = NIVEL[q.d] || "";
+    $("tagDif").className = `dif d${q.d}`;
     $("aciertosVivo").textContent = `✔ ${S.aciertos}`;
     $("textoPregunta").textContent = q.p;
     // Las figuras son SVG propios del banco (FIGURAS en preguntas.js), no contenido externo
@@ -261,6 +316,20 @@
     }
   };
 
+  // Explicación de cada error: opción elegida que no era, u opción correcta que faltó (multi)
+  const explicarErrores = (q, sel) => {
+    if (q.t === "vf") {
+      const correcta = q.correctas[0];
+      return sel.length && sel[0] !== correcta ? [{ titulo: `Respondiste ${q.opciones[sel[0]]}:`, texto: q.x || "" }] : [];
+    }
+    const out = [];
+    sel.filter((i) => !q.correctas.includes(i)).forEach((i) =>
+      out.push({ titulo: `«${q.opciones[i]}»${q.t === "multi" ? " no va:" : ":"}`, texto: q.porque[i] || "" }));
+    if (q.t === "multi") q.correctas.filter((i) => !sel.includes(i)).forEach((i) =>
+      out.push({ titulo: `Faltó «${q.opciones[i]}»:`, texto: q.porque[i] || "" }));
+    return out;
+  };
+
   const comprobar = () => {
     if (S.respondida) return;
     const q = S.preguntas[S.i];
@@ -277,14 +346,35 @@
     });
 
     const correctasTxt = q.correctas.map((i) => q.opciones[i]);
+    const errores = explicarErrores(q, sel);
     const fb = $("feedback");
     fb.className = `feedback ${ok ? "ok" : "bad"}`;
-    fb.innerHTML = `<b></b><div class="exp"></div><div class="fuente"></div>`;
-    fb.querySelector("b").textContent = ok ? "✅ ¡Correcto!" : `❌ Incorrecto. Respuesta correcta: ${correctasTxt.join(" · ")}`;
-    fb.querySelector(".exp").textContent = q.e || "";
-    fb.querySelector(".fuente").textContent = q.f ? `📄 ${q.f}` : "";
+    fb.innerHTML = "";
+    const add = (tag, cls, texto) => { const el = document.createElement(tag); if (cls) el.className = cls; el.textContent = texto; fb.appendChild(el); return el; };
+    add("b", "", ok ? "✅ ¡Correcto!" : `❌ Incorrecto. Respuesta correcta: ${correctasTxt.join(" · ")}`);
+    if (!ok && errores.length) {
+      const bl = add("div", "bloque", "");
+      const tit = document.createElement("div");
+      tit.className = "tit";
+      tit.textContent = q.t === "multi" ? "Qué falló en tu selección:" : "Por qué tu respuesta no es correcta:";
+      bl.appendChild(tit);
+      const ul = document.createElement("ul");
+      errores.forEach((er) => {
+        const li = document.createElement("li");
+        const b = document.createElement("b");
+        b.textContent = er.titulo;
+        li.append(b, " " + er.texto);
+        ul.appendChild(li);
+      });
+      bl.appendChild(ul);
+    }
+    const blE = add("div", "bloque", "");
+    const tE = document.createElement("div"); tE.className = "tit"; tE.textContent = ok ? "Explicación:" : "Por qué la respuesta correcta sí lo es:";
+    const pE = document.createElement("div"); pE.textContent = q.e || "";
+    blE.append(tE, pE);
+    add("div", "fuente", q.f ? `📄 ${q.f}` : "");
 
-    S.respuestas.push({ q, ok, tuya: sel.map((i) => q.opciones[i]), correctas: correctasTxt });
+    S.respuestas.push({ q, ok, tuya: sel.map((i) => q.opciones[i]), correctas: correctasTxt, errores });
     const st = stats[q.id] || { aciertos: 0, fallos: 0 };
     ok ? st.aciertos++ : st.fallos++;
     st.ultima = ok;
@@ -326,6 +416,14 @@
       d.firstChild.textContent = nombreTema[id];
       $("porTema").appendChild(d);
     });
+    const pd = {};
+    S.respuestas.forEach((r) => { const t = (pd[r.q.d] ||= { ok: 0, n: 0 }); t.n++; if (r.ok) t.ok++; });
+    Object.keys(pd).sort().forEach((dk) => {
+      const d = document.createElement("div");
+      d.innerHTML = `<span class="dif d${dk}"></span><b>${pd[dk].ok}/${pd[dk].n}</b>`;
+      d.firstChild.textContent = `Nivel ${NIVEL[dk]}`;
+      $("porTema").appendChild(d);
+    });
 
     const malas = S.respuestas.filter((r) => !r.ok);
     S.falladasRonda = malas.map((r) => TODAS.find((q) => q.id === r.q.id));
@@ -346,6 +444,12 @@
       }
       d.querySelector(".tu").textContent = `Tu respuesta: ${r.tuya.join(" · ")}`;
       d.querySelector(".bien").textContent = `Correcta: ${r.correctas.join(" · ")}`;
+      (r.errores || []).forEach((er) => {
+        const p = document.createElement("div");
+        p.className = "por";
+        p.textContent = `${er.titulo} ${er.texto}`;
+        d.querySelector(".stats").before(p);
+      });
       d.querySelector(".stats").textContent = `${r.q.e || ""} ${r.q.f ? "(" + r.q.f + ")" : ""}`;
       rep.appendChild(d);
     });
