@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Ingeniería de Software</title>
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #fff; --text: #1d2433; --muted: #6b7489;
+    --primary: #3949ab; --primary-d: #283593; --ok: #2e7d32; --ok-bg: #e8f5e9;
+    --bad: #c62828; --bad-bg: #ffebee; --border: #dde2ee; --sel: #e8eaf6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: var(--primary); color: #fff; padding: 14px 20px; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  header small { opacity: .85; }
+  main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(30,40,80,.08); }
+  h2 { margin-top: 0; }
+  .hidden { display: none !important; }
+  .temas label { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+  .temas label:hover { background: var(--sel); }
+  .temas .count { margin-left: auto; color: var(--muted); font-size: .9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; }
+  select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 1rem; }
+  button { font: inherit; cursor: pointer; border: none; border-radius: 10px; padding: 10px 18px; }
+  .btn { background: var(--primary); color: #fff; font-weight: 600; }
+  .btn:hover { background: var(--primary-d); }
+  .btn:disabled { background: #9fa8da; cursor: not-allowed; }
+  .btn-sec { background: var(--sel); color: var(--primary-d); font-weight: 600; }
+  .btn-link { background: none; color: var(--muted); text-decoration: underline; padding: 4px; }
+  .progress { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress > div { height: 100%; background: var(--primary); width: 0; transition: width .3s; }
+  .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .tag { background: var(--sel); color: var(--primary-d); padding: 2px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; }
+  .pregunta { font-size: 1.15rem; font-weight: 600; margin: 10px 0 6px; }
+  .hint { color: var(--muted); font-size: .9rem; margin-bottom: 12px; }
+  .opcion { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #fff; border: 2px solid var(--border); margin-bottom: 10px; padding: 12px 14px; color: var(--text); }
+  .opcion:hover:not(:disabled) { border-color: var(--primary); background: var(--sel); }
+  .opcion .key { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sel); color: var(--primary-d); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+  .opcion.marcada { border-color: var(--primary); background: var(--sel); }
+  .opcion.correcta { border-color: var(--ok); background: var(--ok-bg); }
+  .opcion.incorrecta { border-color: var(--bad); background: var(--bad-bg); }
+  .opcion:disabled { cursor: default; }
+  .feedback { margin-top: 14px; padding: 14px 16px; border-radius: 10px; }
+  .feedback.ok { background: var(--ok-bg); border-left: 5px solid var(--ok); }
+  .feedback.bad { background: var(--bad-bg); border-left: 5px solid var(--bad); }
+  .feedback .fuente { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+  .acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .score { font-size: 3rem; font-weight: 800; text-align: center; margin: 6px 0; }
+  .score-sub { text-align: center; color: var(--muted); margin-bottom: 18px; }
+  .repaso { border-top: 1px solid var(--border); padding: 12px 0; }
+  .repaso .q { font-weight: 600; }
+  .repaso .tu { color: var(--bad); }
+  .repaso .bien { color: var(--ok); }
+  .stats { color: var(--muted); font-size: .9rem; }
+  .por-tema { margin: 10px 0 18px; }
+  .por-tema div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; margin: 24px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quiz · Ingeniería de Software</h1>
+  <small>Preguntas basadas en las presentaciones de clase</small>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section id="inicio" class="card">
+    <h2>Configura tu quiz</h2>
+    <p>Elige los temas que quieres practicar:</p>
+    <div class="temas" id="listaTemas"></div>
+    <div class="row">
+      <button class="btn-sec" id="btnTodos" type="button">Marcar todos</button>
+      <button class="btn-sec" id="btnNinguno" type="button">Desmarcar todos</button>
+    </div>
+    <div class="row">
+      <label for="cantidad">Número de preguntas:</label>
+      <select id="cantidad">
+        <option value="10">10</option>
+        <option value="20" selected>20</option>
+        <option value="30">30</option>
+        <option value="0">Todas</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnEmpezar">Empezar</button>
+      <button class="btn-sec" id="btnFalladas">Repasar mis falladas</button>
+    </div>
+    <p class="stats" id="stats"></p>
+    <button class="btn-link" id="btnReset" type="button">Borrar mi historial</button>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section id="quiz" class="card hidden">
+    <div class="progress"><div id="barra"></div></div>
+    <div class="meta">
+      <span id="contador"></span>
+      <span class="tag" id="tagTema"></span>
+      <span id="aciertosVivo"></span>
+    </div>
+    <div class="pregunta" id="textoPregunta"></div>
+    <div class="hint" id="hint"></div>
+    <div id="opciones"></div>
+    <div id="feedback" class="feedback hidden"></div>
+    <div class="acciones">
+      <button class="btn-link" id="btnSalir" type="button">Terminar ahora</button>
+      <button class="btn" id="btnComprobar">Comprobar</button>
+      <button class="btn hidden" id="btnSiguiente">Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="resultado" class="card hidden">
+    <h2>Resultado</h2>
+    <div class="score" id="score"></div>
+    <div class="score-sub" id="scoreSub"></div>
+    <div class="por-tema" id="porTema"></div>
+    <div class="acciones" style="justify-content:center">
+      <button class="btn" id="btnReintentar">Repetir las que fallé</button>
+      <button class="btn-sec" id="btnNuevo">Nuevo quiz</button>
+    </div>
+    <div id="repaso"></div>
+  </section>
+
+  <footer>Atajos: teclas <b>1-9</b> para elegir · <b>Enter</b> para comprobar / siguiente</footer>
+</main>
+
+<script>
+// Banco de preguntas por tema (una entrada por presentación).
+// Convenciones:
+//   t: "mc"    -> opción múltiple, la PRIMERA opción es la correcta (se barajan al mostrar)
+//   t: "vf"    -> verdadero/falso, c: true | false
+//   t: "multi" -> selección múltiple, c: índices de las opciones correctas
+//   e: explicación, f: fuente (presentación y diapositiva)
+
+const TEMAS = [
+  { id: "c1", nombre: "1. Presentación del curso" },
+  { id: "c2", nombre: "2. Introducción a la Ingeniería de Software" },
+  { id: "c3", nombre: "3. Metodologías de desarrollo y Scrum" },
+  { id: "c4", nombre: "4. Fase de definición y Planeación Estratégica" },
+  { id: "c5", nombre: "5. Contexto y Esquema Preconceptual" },
+  { id: "c6", nombre: "6. Esquema Preconceptual (Parte II)" },
+  { id: "c7", nombre: "7. Modelo del Dominio" },
+  { id: "c8", nombre: "8. Diagrama de Procesos (BPMN básico)" },
+  { id: "c9", nombre: "9. Diagrama de Procesos II (BPMN avanzado)" },
+  { id: "c10", nombre: "10. Fase de Análisis: propuesta de solución" },
+  { id: "c11", nombre: "11. Historias de Usuario y retrospectiva" },
+  { id: "c12", nombre: "12. Criterios de aceptación y Product Backlog" },
+  { id: "c13", nombre: "13. Entrega 2 y Casos de Uso" },
+];
+
+const BANCO = {
+  // ───────────────────────── CLASE 1 ─────────────────────────
+  c1: [
+    { t: "mc", p: "¿Cuál es el objeto de estudio del curso de Ingeniería de Software?",
+      o: ["Productos de software / soluciones informáticas", "Lenguajes de programación", "Hardware y redes de computadores", "Bases de datos relacionales"],
+      e: "La diapositiva 'Objeto de estudio' indica: Productos de software / Soluciones informáticas.", f: "Clase 1, diap. 8" },
+    { t: "mc", p: "Completa el objetivo general: \"Desarrollar habilidades de ______ con miras al desarrollo de Soluciones Informáticas a problemas prácticos, empleando para ello un enfoque metodológico.\"",
+      o: ["modelado", "programación", "gestión de proyectos", "pruebas"],
+      e: "El objetivo general habla de habilidades de modelado, soluciones informáticas, problemas prácticos y enfoque metodológico.", f: "Clase 1, diap. 9" },
+    { t: "multi", p: "¿Cuáles son objetivos específicos del curso? (selecciona todas las correctas)",
+      o: ["Adquirir conocimientos sobre el desarrollo de software y las metodologías asociadas", "Conocer y aplicar marcos de trabajo ágiles vs tradicionales", "Desarrollar habilidades para elaborar modelos en diferentes métodos de desarrollo", "Fomentar el desarrollo de habilidades blandas", "Obtener una certificación oficial de Scrum", "Dominar un lenguaje de programación específico"],
+      c: [0, 1, 2, 3],
+      e: "Son cuatro objetivos específicos: metodologías, ágil vs tradicional, elaboración de modelos y habilidades blandas.", f: "Clase 1, diap. 10" },
+    { t: "mc", p: "Según la cita de EAFIT usada en clase, ¿qué habilidad es esencial en el desarrollo de software porque los equipos deben integrar el conocimiento multidisciplinario de sus miembros?",
+      o: ["La resolución colaborativa de problemas", "La programación competitiva", "La gestión financiera", "La negociación de contratos"],
+      e: "\"La resolución colaborativa de problemas es una habilidad esencial en el desarrollo de software...\"", f: "Clase 1, diap. 11" },
+    { t: "vf", p: "Un resultado de aprendizaje del curso es plantear, modelar e implementar una solución informática que resuelva un problema de una organización, trabajando en equipos de desarrollo.",
+      c: true, e: "Es el cuarto resultado de aprendizaje. Los otros: participar en procesos de desarrollo, aplicar principios ágiles e identificar problemas al adoptar métodos.", f: "Clase 1, diap. 12" },
+    { t: "mc", p: "El ejemplo del pastel en el que el cliente pide escribir \"So long, Alicia\" en morado (y el pastel sale con el texto \"(in purple)\" y la palabra \"stars\") ilustra principalmente:",
+      o: ["La ambigüedad en la comunicación de requisitos", "Un error de hardware", "La falta de presupuesto", "La mala calidad de los materiales"],
+      e: "El decorador interpretó literalmente las instrucciones: es un problema de comunicación y de interpretación de requisitos.", f: "Clase 1, diap. 13" },
+    { t: "mc", p: "¿Qué ilustra el cuento de los seis ciegos y el elefante en el contexto del desarrollo de software?",
+      o: ["Cada interesado percibe solo una parte del problema, por lo que los requisitos pueden ser resultado de percepciones", "Que el software debe probarse con usuarios con discapacidad", "Que los proyectos grandes siempre fracasan", "Que basta con entrevistar a un solo usuario"],
+      e: "Cada ciego describe una parte distinta. Las preguntas de la clase: ¿el software puede ser el resultado de percepciones? ¿Los requisitos pueden abstraerse objetivamente?", f: "Clase 1, diap. 14-15" },
+    { t: "mc", p: "La viñeta en la que cada persona piensa en una figura distinta (cuadrado, círculo, triángulo) y al final todos piensan en la misma figura ilustra el factor de complejidad llamado:",
+      o: ["Visión compartida del producto", "Interoperabilidad", "Alta flexibilidad del software", "Limitaciones de hardware"],
+      e: "Es el factor 1: Visión compartida del producto. Todos creen estar de acuerdo hasta que lo hacen explícito.", f: "Clase 1, diap. 16" },
+    { t: "mc", p: "En la viñeta del columpio, ¿qué era \"lo que el cliente realmente necesitaba\"?",
+      o: ["Una llanta colgada de una rama", "Un columpio de tres tablas", "Un sillón colgado del árbol", "Una montaña rusa"],
+      e: "La viñeta muestra cómo cada rol (líder, analista, programador, vendedor...) entendió algo distinto a la necesidad real: una simple llanta.", f: "Clase 1, diap. 17" },
+    { t: "mc", p: "El segundo factor de complejidad presentado, ilustrado con la caricatura \"The Software Crisis\" y la del ingeniero que construye casas sobre casas, es:",
+      o: ["Interoperabilidad", "Visión compartida del producto", "Documentación", "Rentabilidad"],
+      e: "El factor 2 es la interoperabilidad: el software debe convivir e integrarse con otros sistemas.", f: "Clase 1, diap. 18-19" },
+    { t: "mc", p: "¿Qué autor definió la Ingeniería de Software (1972) como \"el establecimiento de los principios y métodos de la ingeniería a fin de obtener software de modo rentable, que sea fiable y trabaje en máquinas reales\"?",
+      o: ["Bauer", "Boehm", "Zelkovitz", "IEEE"],
+      e: "Definición de Fritz Bauer, 1972.", f: "Clase 1, diap. 24" },
+    { t: "mc", p: "¿Qué autor definió la IS (1976) como \"aplicación práctica del conocimiento científico al diseño y construcción de programas de computadora y a la documentación asociada requerida para desarrollar, operar y mantenerlos\"?",
+      o: ["Boehm", "Bauer", "Zelkovitz", "Dijkstra"],
+      e: "Definición de Boehm (1976). También dice que se conoce como desarrollo o producción de software.", f: "Clase 1, diap. 24" },
+    { t: "mc", p: "\"Estudio de los principios y metodologías para el desarrollo y mantenimiento de sistemas software\" es la definición de:",
+      o: ["Zelkovitz (1978)", "Bauer (1972)", "Boehm (1976)", "IEEE (1990)"],
+      e: "Definición de Zelkovitz, 1978.", f: "Clase 1, diap. 24" },
+    { t: "mc", p: "Según la IEEE (1990), la Ingeniería de Software es la aplicación de un enfoque ______ al desarrollo, operación y mantenimiento del software.",
+      o: ["sistemático, disciplinado y cuantificable", "creativo, flexible y artesanal", "rápido, barato y eficiente", "iterativo, incremental y ágil"],
+      e: "IEEE Std 610.12-1990: enfoque sistemático, disciplinado y cuantificable.", f: "Clase 1, diap. 25" },
+    { t: "multi", p: "Según la definición ampliada (ACM), la Ingeniería de Software integra: (selecciona todas)",
+      o: ["Matemáticas", "Ciencias de la computación", "Prácticas cuyos orígenes están en la ingeniería", "Psicología clínica", "Contabilidad"],
+      c: [0, 1, 2],
+      e: "\"Integra matemáticas, ciencias de la computación y prácticas cuyos orígenes se encuentran en la ingeniería.\"", f: "Clase 1, diap. 25" },
+    { t: "mc", p: "En el contenido general del curso, ¿qué temas se abordan con enfoque ágil?",
+      o: ["Los artefactos de definición, análisis, diseño, y pruebas y prototipo funcional", "Solo la introducción a la Ingeniería de Software", "Solo el proceso software", "Ninguno; todo el curso es tradicional"],
+      e: "La llave de 'Enfoque ágil' agrupa los cuatro bloques de artefactos.", f: "Clase 1, diap. 20" },
+    { t: "mc", p: "¿Cuál actividad evaluativa tiene el mayor porcentaje?",
+      o: ["Entrega 3 del proyecto con empresa (20%)", "Examen parcial 1 (15%)", "Video catástrofes de software (10%)", "Prácticas de Ingeniería de Software (10%)"],
+      e: "Entrega 3: 20%. Parciales y entregas 1 y 2: 15% cada uno. Video y prácticas: 10% cada uno.", f: "Clase 1, diap. 23" },
+    { t: "mc", p: "El video de catástrofes de software vale ___ y debe durar máximo ___.",
+      o: ["10%; dos minutos", "15%; cinco minutos", "20%; un minuto", "10%; diez minutos"],
+      e: "Actividad evaluativa 1 (10%), video de máximo dos minutos.", f: "Clase 1, diap. 26-27" },
+    { t: "multi", p: "¿Qué debe describir el video de la catástrofe de software? (selecciona todas)",
+      o: ["Situación actual, errores e impacto", "Competencias faltantes en los ingenieros a cargo", "¿Se pudo haber evitado? ¿Cómo?", "Una solución alterna", "El código fuente completo del sistema", "El salario de los ingenieros involucrados"],
+      c: [0, 1, 2, 3],
+      e: "Además, debe evidenciarse la participación de todos los miembros del equipo.", f: "Clase 1, diap. 27" },
+    { t: "multi", p: "¿Cuáles son los criterios de evaluación del video?",
+      o: ["Completitud", "Comunicación", "Creatividad", "Calidad técnica", "Duración mínima de 5 minutos", "Número de visualizaciones"],
+      c: [0, 1, 2, 3],
+      e: "Completitud, Comunicación, Creatividad y Calidad técnica.", f: "Clase 1, diap. 29" },
+    { t: "mc", p: "La catástrofe de software elegida para el video debe ser de los últimos:",
+      o: ["20 años", "5 años", "50 años", "100 años"],
+      e: "\"Buscar una catástrofe de software de los últimos 20 años.\"", f: "Clase 1, diap. 26" },
+    { t: "mc", p: "¿Cuál es la plataforma oficial de comunicación del curso?",
+      o: ["MinasLAP", "Microsoft Teams", "Google Classroom", "Moodle"],
+      e: "Regla de juego 6: la plataforma oficial es MinasLAP.", f: "Clase 1, diap. 5" },
+  ],
+
+  // ───────────────────────── CLASE 2 ─────────────────────────
+  c2: [
+    { t: "mc", p: "Según la clase, el software comprende:",
+      o: ["Tanto los programas ejecutables como la documentación de la aplicación", "Solo los programas ejecutables", "Solo el código fuente", "El hardware y los programas"],
+      e: "Es el producto que diseñan y construyen los ingenieros de software. Incluye programas y documentación.", f: "Clase 2, diap. 3" },
+    { t: "multi", p: "¿Qué forma parte de la documentación del software? (selecciona todas)",
+      o: ["Diagramas o productos de trabajo", "Modelos", "Manual de usuario", "Comentarios al interior de los programas", "El procesador del computador", "El sistema operativo del cliente"],
+      c: [0, 1, 2, 3],
+      e: "La documentación incluye diagramas/productos de trabajo, modelos, manual de usuario y comentarios en el código.", f: "Clase 2, diap. 4" },
+    { t: "mc", p: "¿Cómo se define la Ingeniería (en general) en la clase?",
+      o: ["Conjunto de conocimientos y técnicas científicas aplicadas a la resolución y optimización de problemas que afectan directamente a la humanidad", "Disciplina dedicada exclusivamente a construir edificios y puentes", "Arte de programar computadores", "Estudio teórico de las matemáticas puras"],
+      e: "Definición de la diapositiva '¿Qué es Ingeniería?'.", f: "Clase 2, diap. 5" },
+    { t: "mc", p: "Por ser intangible, el software \"se desarrolla, no se ______\".",
+      o: ["fabrica", "diseña", "vende", "prueba"],
+      e: "Naturaleza del software: se desarrolla, no se fabrica; se deteriora, no se desgasta; se construye a la medida.", f: "Clase 2, diap. 9" },
+    { t: "vf", p: "El software se desgasta con el uso, igual que el hardware.",
+      c: false, e: "Falso. El software se deteriora (degenera), no se desgasta.", f: "Clase 2, diap. 9" },
+    { t: "multi", p: "¿Cuáles son fuentes de la complejidad del software vistas en clase? (selecciona todas)",
+      o: ["Complejidad del dominio del problema", "Limitaciones de la capacidad humana", "\"Alta flexibilidad\" del software", "Dificultad para predecir y probar todos los escenarios de uso", "Dificultad de gestionar el proceso de desarrollo", "El alto costo de la electricidad"],
+      c: [0, 1, 2, 3, 4],
+      e: "Son cinco factores: dominio, capacidad humana, flexibilidad, escenarios de uso y gestión del proceso.", f: "Clase 2, diap. 11" },
+    { t: "mc", p: "¿Dónde y cuándo surgió el término \"Ingeniería de Software\"?",
+      o: ["En la NATO Software Engineering Conference (OTAN), Garmisch, Alemania, 1968", "En una conferencia de la IEEE en EE. UU., 1990", "En la publicación del Manifiesto Ágil, 2001", "En el Chaos Report, 1995"],
+      e: "Conferencia de la OTAN en Garmisch, Alemania, 1968. Fritz Bauer está asociado a ese evento.", f: "Clase 2, diap. 12" },
+    { t: "mc", p: "¿Quién es el autor de la expresión \"Crisis del software\", en su obra \"The Humble Programmer\"?",
+      o: ["Edsger Dijkstra", "Fritz Bauer", "Barry Boehm", "Winston Royce"],
+      e: "Edsger Dijkstra, holandés (1930-2002).", f: "Clase 2, diap. 12" },
+    { t: "mc", p: "Fritz Bauer, asociado al origen del término Ingeniería de Software, era de nacionalidad:",
+      o: ["Alemana", "Holandesa", "Estadounidense", "Inglesa"],
+      e: "Fritz Bauer, alemán (1924-2015). Dijkstra era holandés.", f: "Clase 2, diap. 12" },
+    { t: "multi", p: "¿Cuáles eran características del desarrollo de software durante la crisis del software? (selecciona todas)",
+      o: ["Retrasos considerables en la planificación", "Poca productividad", "Elevadas cargas de mantenimiento", "Baja calidad y fiabilidad del producto", "Dependencia de los miembros de los equipos", "Exceso de documentación en todos los proyectos", "Hardware demasiado barato"],
+      c: [0, 1, 2, 3, 4],
+      e: "También: demandas cada vez más desfasadas frente a las ofertas.", f: "Clase 2, diap. 13" },
+    { t: "mc", p: "Etapa 1 de la evolución del software (1950-1965). ¿Qué la caracteriza?",
+      o: ["Esfuerzo centrado en hardware, ausencia de métodos y software a la medida con baja distribución", "Popularización de los PC y hardware a bajo costo", "Sistemas expertos y tecnologías internet", "Omnipresencia de la web y dispositivos móviles"],
+      e: "Etapa 1: hardware, sin métodos, software a la medida.", f: "Clase 2, diap. 15" },
+    { t: "mc", p: "¿En qué etapa de la evolución del software inicia la crisis del software?",
+      o: ["Etapa 2 (1965-1976)", "Etapa 1 (1950-1965)", "Etapa 3 (1976-1989)", "Etapa 5 (2000 en adelante)"],
+      e: "En la Etapa 2 aparecen programas de gran extensión, mantenimiento difícil, casas de software e inicio de la crisis.", f: "Clase 2, diap. 16" },
+    { t: "mc", p: "Según Boehm (1975), el 45% de los errores tienen su origen en:",
+      o: ["Los requisitos y el diseño preliminar", "La codificación", "Las pruebas", "El hardware"],
+      e: "Dato presentado en la Etapa 2.", f: "Clase 2, diap. 16" },
+    { t: "mc", p: "Hardware a bajo costo, popularización de los PC y grandes inversiones de la industria en productos de software corresponden a:",
+      o: ["Etapa 3 (1976-1989)", "Etapa 2 (1965-1976)", "Etapa 4 (1989-2000)", "Etapa 1 (1950-1965)"],
+      e: "Etapa 3: 1976-1989.", f: "Clase 2, diap. 17" },
+    { t: "mc", p: "Software construido con IA (sistemas expertos), entorno cliente-servidor y tecnologías internet corresponden a:",
+      o: ["Etapa 4 (1989-2000)", "Etapa 3 (1976-1989)", "Etapa 5 (2000 en adelante)", "Etapa 2 (1965-1976)"],
+      e: "En la Etapa 4 además se reconoce el valor de la información y se agudiza la crisis por mantenimiento.", f: "Clase 2, diap. 18" },
+    { t: "multi", p: "Según el Chaos Report (1995), ¿cuáles son los factores principales del fracaso de los proyectos de software?",
+      o: ["Falta de comunicación con los usuarios", "Requisitos incompletos", "Cambios a los requisitos", "Uso de lenguajes de programación antiguos", "Computadores lentos"],
+      c: [0, 1, 2],
+      e: "Conclusión: necesidad de una metodología para el desarrollo de software.", f: "Clase 2, diap. 19" },
+    { t: "mc", p: "Omnipresencia de la web, dispositivos móviles, reutilización de información y componentes reutilizables caracterizan a:",
+      o: ["Etapa 5 (2000 en adelante)", "Etapa 4 (1989-2000)", "Etapa 3 (1976-1989)", "Etapa 1 (1950-1965)"],
+      e: "Etapa 5: desde el año 2000.", f: "Clase 2, diap. 20" },
+    { t: "mc", p: "¿Qué conclusión se repite al final de las etapas 4 y 5?",
+      o: ["La necesidad de una metodología para el desarrollo de software", "La desaparición de la crisis del software", "Que el hardware es más importante que el software", "Que ya no se necesitan requisitos"],
+      e: "Ambas diapositivas cierran con: \"NECESIDAD DE UNA METODOLOGÍA PARA EL DESARROLLO DE SOFTWARE\".", f: "Clase 2, diap. 19-20" },
+    { t: "vf", p: "La \"imprecisión en la planificación del proyecto y estimación de los costos\" aparece únicamente en la Etapa 2.",
+      c: false, e: "Falso. Aparece en las etapas 2, 3 y 4.", f: "Clase 2, diap. 16-18" },
+    { t: "multi", p: "¿Cuáles de estas son tendencias de evolución en la Ingeniería de Software vistas en clase? (selecciona todas)",
+      o: ["Desarrollo dirigido por modelos", "Líneas de productos de software", "Desarrollo low code-no code", "Aplicaciones serverless", "DevOps", "Mainframes centralizados", "Programación en tarjetas perforadas"],
+      c: [0, 1, 2, 3, 4],
+      e: "Las 10 tendencias: ágiles, experimentación en IS, MDD, líneas de productos, low code, IA para desarrollo, serverless, microservicios, DevOps y ciberseguridad.", f: "Clase 2, diap. 21-22" },
+    { t: "mc", p: "¿Cuál fue la causa de la catástrofe del cohete Mariner (1962)?",
+      o: ["Una mala codificación de una fórmula que hizo que se saliera de órbita", "Un desbordamiento al convertir un flotante de 64 bits a un entero de 16 bits", "Un ataque informático", "Una falla eléctrica en la plataforma de lanzamiento"],
+      e: "El Mariner (investigación de Venus) se destruyó 293 segundos después del despegue. Costo: 18.5 millones de dólares.", f: "Clase 2, diap. 23" },
+    { t: "mc", p: "¿Cuál fue la causa de la falla del Ariane 5 (1996)?",
+      o: ["Un desbordamiento al convertir un valor de punto flotante de 64 bits a un entero de 16 bits", "Una fórmula mal codificada en el cálculo de la órbita de Venus", "Un error en las unidades métricas e imperiales", "Falta de combustible"],
+      e: "Error en el algoritmo que calculaba la velocidad. Costo: 500 millones de dólares. Cohete europeo no tripulado.", f: "Clase 2, diap. 24" },
+    { t: "mc", p: "¿Cuánto costó la falla del cohete Mariner (1962)?",
+      o: ["18.5 millones de dólares", "500 millones de dólares", "1.000 millones de dólares", "2 millones de dólares"],
+      e: "Mariner: 18.5 millones. Ariane 5: 500 millones.", f: "Clase 2, diap. 23" },
+  ],
+
+  // ───────────────────────── CLASE 3 ─────────────────────────
+  c3: [
+    { t: "mc", p: "¿Qué son las metodologías de desarrollo de software?",
+      o: ["Marcos de trabajo para estructurar, planear y mantener el control del proceso de desarrollo de un producto de software", "Lenguajes de programación especializados", "Herramientas para diseñar bases de datos", "Normas legales para vender software"],
+      e: "Brindan al equipo un marco para construir aplicaciones de manera eficiente y rigurosa, con un producto cercano al esperado.", f: "Clase 3, diap. 4" },
+    { t: "mc", p: "¿Cuál de estas NO aparece entre los tipos de metodologías vistos en clase?",
+      o: ["Desarrollo Big Bang", "Cascada", "Espiral", "Prototipos"],
+      e: "Los tipos vistos: Cascada, Prototipos, Espiral, Iterativo y Metodologías ágiles.", f: "Clase 3, diap. 5" },
+    { t: "mc", p: "¿Quién propuso el modelo en Cascada (Waterfall) y en qué año?",
+      o: ["Winston W. Royce, 1970", "Barry Boehm, 1980", "Ian Sommerville, 1985", "Edsger Dijkstra, 1968"],
+      e: "Propuesto por Royce (1970), revisado por Boehm (1980) e intervenido por Sommerville (1985).", f: "Clase 3, diap. 6" },
+    { t: "mc", p: "En el modelo en Cascada visto en clase, ¿qué fase sigue a Pruebas?",
+      o: ["Implementación", "Codificación", "Mantenimiento", "Diseño"],
+      e: "Orden: Análisis → Diseño → Codificación → Pruebas → Implementación → Mantenimiento.", f: "Clase 3, diap. 6" },
+    { t: "multi", p: "¿Cuándo conviene usar el modelo en Cascada? (selecciona todas)",
+      o: ["Cuando los requisitos son estables y hay una idea muy clara de lo esperado", "Cuando los clientes no pueden alterar el alcance una vez comenzado el proyecto", "Cuando no hay dudas sobre lo que hay que hacer", "Cuando el equipo tiene poca experiencia", "Cuando los requisitos son ambiguos", "Cuando se generan muchos cambios en el proyecto"],
+      c: [0, 1, 2, 3],
+      e: "Requisitos ambiguos y muchos cambios son casos para el modelo en Espiral.", f: "Clase 3, diap. 7" },
+    { t: "mc", p: "¿Cuáles son los cuatro cuadrantes del modelo en Espiral?",
+      o: ["Planificación, Análisis de riesgo, Implementación y Evaluación", "Inicio, Elaboración, Construcción y Transición", "Análisis, Diseño, Codificación y Pruebas", "Comunicación, Plan rápido, Modelado y Construcción"],
+      e: "Inicio-Elaboración-Construcción-Transición son las fases de RUP. Comunicación-Plan rápido... es Prototipos.", f: "Clase 3, diap. 8-9" },
+    { t: "mc", p: "¿Cómo minimiza el riesgo el modelo en Espiral?",
+      o: ["Dividiendo el proyecto en segmentos pequeños y, por tanto, controlables", "Eliminando la fase de pruebas", "Definiendo todos los requisitos al inicio sin cambios", "Asignando más programadores"],
+      e: "Es un enfoque cíclico en el que cada bucle o iteración representa un conjunto de actividades.", f: "Clase 3, diap. 9" },
+    { t: "multi", p: "¿Cuándo conviene usar el modelo en Espiral? (selecciona todas)",
+      o: ["Cuando es deseable tener lanzamientos frecuentes", "Cuando la gestión de riesgos y costos es fundamental", "Cuando los requisitos son ambiguos y difíciles de entender", "Cuando se están generando muchos cambios en el proyecto", "Cuando los requisitos son totalmente estables", "Cuando no hay dudas sobre lo que hay que hacer"],
+      c: [0, 1, 2, 3],
+      e: "También cuando el compromiso del proyecto a largo plazo se ve comprometido. Requisitos estables es un caso de Cascada.", f: "Clase 3, diap. 10" },
+    { t: "mc", p: "El modelo de Prototipos pertenece a los modelos de desarrollo:",
+      o: ["Evolutivo", "Secuencial", "Lineal", "Formal"],
+      e: "Tanto Prototipos como Iterativo pertenecen a los modelos de desarrollo evolutivo.", f: "Clase 3, diap. 11-12" },
+    { t: "mc", p: "En el ciclo del modelo de Prototipos, ¿qué actividad sigue a \"Comunicación\"?",
+      o: ["Plan rápido", "Construcción del prototipo", "Desarrollo, entrega y retroalimentación", "Análisis de riesgo"],
+      e: "Ciclo: Comunicación → Plan rápido → Modelado/Diseño rápido → Construcción del prototipo → Desarrollo, entrega y retroalimentación.", f: "Clase 3, diap. 11" },
+    { t: "mc", p: "El modelo Iterativo es una combinación de:",
+      o: ["Cascada y Prototipos", "Espiral y Scrum", "Kanban y XP", "RUP y Cascada"],
+      e: "En cada repetición se entrega un producto no definitivo pero plenamente funcional para que lo evalúe el cliente.", f: "Clase 3, diap. 12" },
+    { t: "vf", p: "En el modelo Iterativo, cada iteración produce un producto ejecutable.",
+      c: true, e: "Verdadero. Cada iteración pasa por requerimientos, análisis y diseño, implementación, pruebas y evaluación.", f: "Clase 3, diap. 13" },
+    { t: "mc", p: "¿Qué significa RUP?",
+      o: ["Rational Unified Process", "Rapid Unified Programming", "Requirements Unified Planning", "Rational User Prototype"],
+      e: "RUP es un ejemplo de modelo iterativo.", f: "Clase 3, diap. 14" },
+    { t: "mc", p: "¿Cuál es el orden correcto de las fases de RUP?",
+      o: ["Inicio → Elaboración → Construcción → Transición", "Inicio → Construcción → Elaboración → Transición", "Elaboración → Inicio → Construcción → Transición", "Inicio → Transición → Elaboración → Construcción"],
+      e: "Inicio (objetivos y alcance), Elaboración (arquitectura), Construcción (culminar funcionalidad), Transición (depurar y entregar).", f: "Clase 3, diap. 14" },
+    { t: "mc", p: "¿En qué fase de RUP se define la arquitectura del sistema?",
+      o: ["Elaboración", "Inicio", "Construcción", "Transición"],
+      e: "Elaboración: arquitectura del sistema.", f: "Clase 3, diap. 14" },
+    { t: "mc", p: "El Documento Visión, el modelo inicial de casos de uso y la especificación de requisitos son productos de trabajo de la fase de RUP:",
+      o: ["Inicio", "Elaboración", "Construcción", "Transición"],
+      e: "Fase de Inicio: Documento Visión, diagramas de casos de uso iniciales, especificación y diagrama de requisitos.", f: "Clase 3, diap. 16" },
+    { t: "mc", p: "Las pruebas finales de aceptación, la puesta en producción y la estabilización corresponden a la fase de RUP:",
+      o: ["Transición", "Construcción", "Elaboración", "Inicio"],
+      e: "Transición: prototipo operacional, pruebas finales de aceptación, puesta en producción y estabilización.", f: "Clase 3, diap. 16" },
+    { t: "mc", p: "El diagrama de clases, el modelo E-R, el diagrama de secuencias y el modelo de dominio son productos de la fase de RUP:",
+      o: ["Elaboración", "Inicio", "Construcción", "Transición"],
+      e: "En Construcción se completan los modelos, el manual de usuario y el prototipo operacional (beta).", f: "Clase 3, diap. 16" },
+    { t: "mc", p: "El manual de usuario y el prototipo operacional (beta) son productos de la fase de RUP:",
+      o: ["Construcción", "Elaboración", "Inicio", "Transición"],
+      e: "Construcción: modelos completos, manual de usuario y prototipo operacional beta.", f: "Clase 3, diap. 16" },
+    { t: "multi", p: "¿Cuáles son características de las metodologías ágiles? (selecciona todas)",
+      o: ["Iteraciones cortas", "Permanente interacción entre los miembros del equipo", "Asesoría constante por parte del cliente", "Al final de cada iteración se entrega una versión estable del producto", "Documentación exhaustiva antes de programar", "Fases secuenciales sin posibilidad de retorno"],
+      c: [0, 1, 2, 3],
+      e: "Las metodologías ágiles son iterativas e incrementales.", f: "Clase 3, diap. 17" },
+    { t: "mc", p: "El Manifiesto Ágil se publicó en ___ y contiene:",
+      o: ["2001; 4 valores y 12 principios", "1970; 4 fases y 6 principios", "2001; 12 valores y 4 principios", "1995; 5 valores y 10 principios"],
+      e: "Manifiesto ágil (2001): 4 valores y 12 principios.", f: "Clase 3, diap. 18" },
+    { t: "multi", p: "¿Cuáles son valores del Manifiesto Ágil? (selecciona todas)",
+      o: ["Las personas y sus interacciones por encima de procesos y herramientas", "Software funcional por encima de documentación exhaustiva", "Colaboración con el cliente por encima de la negociación del contrato", "Respuesta ante el cambio por encima de seguir un plan", "Seguir un plan por encima de responder al cambio", "Documentación exhaustiva por encima de software funcional"],
+      c: [0, 1, 2, 3],
+      e: "Los dos últimos están invertidos: el manifiesto valora más lo de la izquierda.", f: "Clase 3, diap. 19" },
+    { t: "mc", p: "¿Cuál de estos NO es uno de los principios ágiles vistos en clase?",
+      o: ["Documentación detallada y aprobada de cada fase antes de continuar", "Ritmo de trabajo sostenible", "Equipos autoorganizados", "Simplicidad"],
+      e: "Principios: satisfacer al cliente, requisitos cambiantes, entrega de valor frecuente, colaboración diaria, equipos motivados, comunicación cara a cara, medición del progreso, ritmo sostenible, excelencia técnica, simplicidad, equipos autoorganizados y mejora continua.", f: "Clase 3, diap. 20" },
+    { t: "mc", p: "En Scrum, ¿cuánto dura un Sprint?",
+      o: ["De 1 a 4 semanas", "De 1 a 4 días", "De 2 a 6 meses", "Exactamente 1 año"],
+      e: "Sprint: 1-4 semanas. El Daily Scrum se hace cada 24 horas.", f: "Clase 3, diap. 21" },
+    { t: "multi", p: "¿Cuáles son roles de Scrum? (selecciona todas)",
+      o: ["Product Owner", "Scrum Master", "Equipo (Team)", "Project Manager", "Analista de calidad"],
+      c: [0, 1, 2],
+      e: "En el diagrama, los roles están marcados con estrella: Product Owner, Team y Scrum Master.", f: "Clase 3, diap. 21" },
+    { t: "mc", p: "¿Cuál de los siguientes es un ARTEFACTO de Scrum (y no una ceremonia)?",
+      o: ["Sprint Backlog", "Daily Scrum", "Sprint Review", "Sprint Planning Meeting"],
+      e: "Artefactos: Product Backlog, Sprint Backlog y trabajo terminado (Finished Work).", f: "Clase 3, diap. 21" },
+    { t: "multi", p: "¿Cuáles son ceremonias de Scrum? (selecciona todas)",
+      o: ["Sprint Planning Meeting", "Daily Scrum", "Sprint Review", "Sprint Retrospective", "Product Backlog", "Sprint Backlog"],
+      c: [0, 1, 2, 3],
+      e: "Product Backlog y Sprint Backlog son artefactos, no ceremonias.", f: "Clase 3, diap. 21" },
+    { t: "mc", p: "¿Con qué frecuencia se realiza el Daily Scrum?",
+      o: ["Cada 24 horas (diariamente)", "Cada semana", "Al final de cada sprint", "Una vez al mes"],
+      e: "El diagrama lo muestra como un ciclo de 24 horas dentro del sprint.", f: "Clase 3, diap. 21" },
+    { t: "multi", p: "¿Cuáles de estas son metodologías ágiles listadas en clase? (selecciona todas)",
+      o: ["Kanban", "Extreme Programming (XP)", "Crystal", "Agile Unified Process (AUP)", "Scrumban", "Rational Unified Process (RUP)", "Cascada"],
+      c: [0, 1, 2, 3, 4],
+      e: "Cuidado: AUP sí es ágil; RUP es iterativo, no está en la lista ágil. También se listan FDD, DSDM, ASD y Lean.", f: "Clase 3, diap. 23" },
+  ],
+
+  // ───────────────────────── CLASE 4 ─────────────────────────
+  c4: [
+    { t: "mc", p: "En el ciclo de vida del software visto en clase, ¿qué fase sigue a Pruebas?",
+      o: ["Validación", "Codificación", "Diseño", "Definición de necesidades"],
+      e: "Ciclo: Definición de necesidades → Análisis → Diseño → Codificación → Pruebas → Validación → Mantenimiento y evolución.", f: "Clase 4, diap. 3" },
+    { t: "multi", p: "Los modelos de la fase de definición se orientan a: (selecciona todas)",
+      o: ["Definir una terminología común entre interesados y analistas", "Reconocer los límites del sistema y su interacción con el entorno y otros sistemas", "Identificar los procesos del negocio donde se presenta el problema", "Estructurar formalmente el problema a resolver", "Escribir el código del prototipo", "Diseñar la base de datos física"],
+      c: [0, 1, 2, 3],
+      e: "Terminología común, límites del sistema, procesos del negocio y estructuración del problema.", f: "Clase 4, diap. 5" },
+    { t: "mc", p: "¿Cuáles son las tres partes de la Fase de Definición?",
+      o: ["Planeación Estratégica, Contexto y Análisis del Problema", "Análisis, Diseño y Pruebas", "Inicio, Elaboración y Construcción", "Misión, Visión y Valores"],
+      e: "1. Planeación Estratégica, 2. Contexto, 3. Análisis del Problema.", f: "Clase 4, diap. 6" },
+    { t: "mc", p: "¿A qué parte de la Fase de Definición pertenecen la Descripción de la Organización, el Alcance y los Actores Humanos y Unidades Organizacionales?",
+      o: ["Contexto", "Planeación Estratégica", "Análisis del Problema", "Diseño"],
+      e: "Contexto: 2.1 Descripción de la organización, 2.2 Alcance, 2.3 Actores humanos y unidades organizacionales.", f: "Clase 4, diap. 6" },
+    { t: "multi", p: "¿Qué artefactos pertenecen al Análisis del Problema? (selecciona todas)",
+      o: ["Modelo verbal de la situación actual", "Esquema preconceptual", "Modelo del dominio", "Diagrama de procesos de la situación actual", "Matriz DOFA", "Organigrama"],
+      c: [0, 1, 2, 3],
+      e: "La DOFA es de Planeación Estratégica; el organigrama es del Contexto.", f: "Clase 4, diap. 6" },
+    { t: "mc", p: "¿Cuál es el objetivo de la Planeación Estratégica?",
+      o: ["Usar los recursos de forma eficiente y aumentar la productividad, con el propósito de aumentar ganancias y crecimiento", "Escribir el código del sistema", "Reducir el número de empleados", "Definir la arquitectura del software"],
+      e: "Aplica a una empresa, organización o individuo.", f: "Clase 4, diap. 8" },
+    { t: "mc", p: "La Planeación Estratégica permite trazar y cumplir los objetivos uniendo:",
+      o: ["Las fortalezas de la empresa y las oportunidades existentes en el mercado", "Las debilidades y las amenazas", "El presupuesto y el organigrama", "Los clientes y los proveedores"],
+      e: "Importancia de la PE: fortalezas internas + oportunidades del mercado.", f: "Clase 4, diap. 9" },
+    { t: "multi", p: "La etapa de IMPLANTACIÓN de la estrategia requiere que la empresa: (selecciona todas)",
+      o: ["Establezca objetivos anuales", "Proyecte políticas", "Motive a los empleados", "Asigne recursos", "Genere una cultura que soporte las estrategias", "Mida el desempeño y tome acciones correctivas"],
+      c: [0, 1, 2, 3, 4],
+      e: "Medir el desempeño y tomar acciones correctivas pertenece a la etapa de Evaluación.", f: "Clase 4, diap. 11-12" },
+    { t: "multi", p: "La etapa de EVALUACIÓN de estrategias consiste en: (selecciona todas)",
+      o: ["Revisar los factores internos y externos que fundamentan las estrategias actuales", "Medir el desempeño", "Tomar acciones correctivas", "Motivar a los empleados", "Asignar recursos"],
+      c: [0, 1, 2],
+      e: "Motivar y asignar recursos son de la etapa de Implantación.", f: "Clase 4, diap. 12" },
+    { t: "mc", p: "¿Cuál de estos es un beneficio FINANCIERO de la Planeación Estratégica?",
+      o: ["Disminución de costos", "Menor resistencia al cambio", "Identificación de oportunidades", "Prevención de problemas"],
+      e: "Beneficios financieros: mayor rentabilidad y disminución de costos. Los demás son no financieros.", f: "Clase 4, diap. 13-14" },
+    { t: "vf", p: "Un mejor entendimiento de las estrategias de los competidores es un beneficio no financiero de la Planeación Estratégica.",
+      c: true, e: "Verdadero. Otros: entender amenazas externas, más productividad, menos resistencia al cambio, prevenir problemas, identificar oportunidades y asignarles recursos.", f: "Clase 4, diap. 14" },
+    { t: "mc", p: "¿Cuál de estos NO es un componente de la Planeación Estratégica?",
+      o: ["Organigrama", "Mapa de procesos", "DOFA", "Valores corporativos"],
+      e: "Componentes: Misión, Visión, Objetivos estratégicos, Valores corporativos, Mapa de procesos, DOFA y Estrategias. El organigrama está en el Contexto.", f: "Clase 4, diap. 15" },
+    { t: "mc", p: "¿Qué pregunta responde la MISIÓN?",
+      o: ["¿Cuál es la razón de ser del negocio?", "¿A dónde queremos llegar en el futuro?", "¿Cuáles son nuestras debilidades?", "¿Cuánto vamos a facturar este año?"],
+      e: "Misión: descripción concisa y clara de la razón de ser de la entidad, su propósito fundamental.", f: "Clase 4, diap. 16" },
+    { t: "mc", p: "¿Qué pregunta responde la VISIÓN?",
+      o: ["¿A dónde queremos llegar, en dónde nos vemos en el futuro?", "¿Cuál es la razón de ser del negocio?", "¿Qué procesos son de apoyo?", "¿Qué creencias compartimos?"],
+      e: "Visión: futuro relativamente remoto en el que la empresa se desarrolla en las mejores condiciones posibles.", f: "Clase 4, diap. 18" },
+    { t: "multi", p: "¿Cuáles son componentes de la definición de una misión? (selecciona todas)",
+      o: ["El mercado de consumidores", "El producto", "La tecnología", "La preocupación por sobrevivir", "La filosofía de la empresa", "La preocupación por la imagen pública", "El organigrama", "El presupuesto anual"],
+      c: [0, 1, 2, 3, 4, 5],
+      e: "Son seis componentes; organigrama y presupuesto no hacen parte.", f: "Clase 4, diap. 16" },
+    { t: "multi", p: "Los objetivos estratégicos deben ser: (selecciona todas)",
+      o: ["Claros", "Realistas", "Desafiantes", "Medibles", "Coherentes y congruentes entre sí", "Ambiguos para permitir flexibilidad", "Imposibles de alcanzar"],
+      c: [0, 1, 2, 3, 4],
+      e: "Objetivos estratégicos: logros que la entidad espera cumplir con su misión.", f: "Clase 4, diap. 20" },
+    { t: "mc", p: "\"Alcanzar el 95% de la cuota de mercado de buscadores en España en cinco años\" (Google) es un ejemplo de:",
+      o: ["Objetivo estratégico", "Misión", "Valor corporativo", "Debilidad"],
+      e: "Es un logro medible, realista y con plazo: un objetivo estratégico.", f: "Clase 4, diap. 21" },
+    { t: "mc", p: "¿Qué son los valores corporativos?",
+      o: ["Creencias compartidas por todos en la organización que definen la cultura y las prioridades, y son base para la toma de decisiones", "El valor en bolsa de las acciones de la empresa", "Los precios de los productos", "Los activos físicos de la empresa"],
+      e: "Ejemplo en clase: Luminarias Impala S.A. de C.V.", f: "Clase 4, diap. 23-24" },
+    { t: "mc", p: "En el mapa de procesos, los procesos se clasifican en tres grupos:",
+      o: ["Estratégicos, Misionales (Core) y de Apoyo", "Internos, Externos y Mixtos", "Fortalezas, Debilidades y Amenazas", "Inicio, Desarrollo y Cierre"],
+      e: "Primero se listan los procesos (lluvia de ideas), luego se clasifican y finalmente se hace el mapa.", f: "Clase 4, diap. 25" },
+    { t: "mc", p: "En el ejemplo de la clase, \"Definir el portafolio de productos\" es un proceso:",
+      o: ["Estratégico", "Misional (Core)", "De apoyo", "Externo"],
+      e: "Ejemplo de proceso estratégico de la diapositiva.", f: "Clase 4, diap. 25" },
+    { t: "mc", p: "En el ejemplo de la clase, \"Preparación del postre\", \"Registro del pedido\" y \"Entrega del pedido\" son procesos:",
+      o: ["Misionales (Core)", "Estratégicos", "De apoyo", "De dirección"],
+      e: "También son misionales la compra de materia prima y la calidad de producto.", f: "Clase 4, diap. 25" },
+    { t: "mc", p: "En el ejemplo de la clase, \"Contratación de empleados\" y \"Cobrar pedidos a los clientes\" son procesos:",
+      o: ["De apoyo", "Misionales (Core)", "Estratégicos", "De dirección"],
+      e: "Ejemplos de procesos de apoyo de la diapositiva.", f: "Clase 4, diap. 25" },
+    { t: "mc", p: "En la matriz DOFA, las Fortalezas y Debilidades corresponden al análisis ______, y las Oportunidades y Amenazas al análisis ______.",
+      o: ["interno; del entorno (externo)", "externo; interno", "financiero; comercial", "del cliente; del proveedor"],
+      e: "DOFA: análisis del entorno (O, A) y del medio interno (F, D).", f: "Clase 4, diap. 29-31" },
+    { t: "mc", p: "Una estrategia FO busca:",
+      o: ["Maximizar las Fortalezas y las Oportunidades", "Minimizar las Debilidades y las Amenazas", "Minimizar las Debilidades y maximizar las Oportunidades", "Maximizar las Fortalezas y minimizar las Amenazas"],
+      e: "FO: maximizar F y O. DO: minimizar D, maximizar O. FA: maximizar F, minimizar A. DA: minimizar D y A.", f: "Clase 4, diap. 31" },
+    { t: "mc", p: "Una estrategia DO busca:",
+      o: ["Minimizar las Debilidades y maximizar las Oportunidades", "Maximizar las Fortalezas y las Oportunidades", "Minimizar las Debilidades y las Amenazas", "Maximizar las Fortalezas y minimizar las Amenazas"],
+      e: "DO combina un factor interno negativo (D) con uno externo positivo (O).", f: "Clase 4, diap. 31" },
+    { t: "mc", p: "Una estrategia FA busca:",
+      o: ["Maximizar las Fortalezas y minimizar las Amenazas", "Minimizar las Debilidades y las Amenazas", "Maximizar las Fortalezas y las Oportunidades", "Minimizar las Debilidades y maximizar las Oportunidades"],
+      e: "FA usa las fortalezas internas para enfrentar las amenazas externas.", f: "Clase 4, diap. 31" },
+    { t: "mc", p: "En Planeación Estratégica, las \"Estrategias\" son:",
+      o: ["El plan de acción para implementar los objetivos estratégicos y determinar el presupuesto", "La razón de ser de la empresa", "Las creencias compartidas de la organización", "El listado de procesos de apoyo"],
+      e: "Se formulan cruzando los factores de la DOFA (FO, FA, DO, DA).", f: "Clase 4, diap. 31" },
+    { t: "vf", p: "Las reuniones de seguimiento del proyecto con empresa son virtuales, de 15 minutos semanales, y deben asistir todos los miembros del equipo.",
+      c: true, e: "Comienzan en la semana 5. Para esa semana se pide la planeación estratégica completa.", f: "Clase 4, diap. 36-37" },
+  ],
+
+  // ───────────────────────── CLASE 5 ─────────────────────────
+  c5: [
+    { t: "mc", p: "¿Cuál es el objetivo de la subfase de Contexto?",
+      o: ["Delimitar el contexto del software que se piensa construir para generar acercamiento entre analistas e interesados", "Escribir el código fuente", "Diseñar la interfaz gráfica", "Calcular el presupuesto del proyecto"],
+      e: "Incluye áreas involucradas y sus objetivos, actores y funciones, roles e intereses, y vocabulario propio.", f: "Clase 5, diap. 6" },
+    { t: "multi", p: "¿Qué aspectos se delimitan en la subfase de Contexto? (selecciona todas)",
+      o: ["Áreas involucradas y sus objetivos", "Actores y funciones", "Roles e intereses de los actores", "Vocabulario propio", "Arquitectura física del servidor", "Lenguaje de programación"],
+      c: [0, 1, 2, 3],
+      e: "Los cuatro aspectos aparecen alrededor del objetivo de la subfase.", f: "Clase 5, diap. 6" },
+    { t: "multi", p: "¿Qué preguntas responde la Descripción General de la Organización? (selecciona todas)",
+      o: ["¿Cuánto tiempo lleva la organización en el mercado?", "¿Cuántos empleados tiene en la actualidad?", "¿Cuál es la actividad principal de la organización?", "¿Qué lenguaje de programación se usará?", "¿Cuál es la arquitectura del sistema?"],
+      c: [0, 1, 2],
+      e: "Sección 2.1 del Contexto.", f: "Clase 5, diap. 8" },
+    { t: "mc", p: "En el caso RAPIZZA Ltda., ¿cómo está compuesto el personal?",
+      o: ["1 despachador, 3 chefs y 7 repartidores", "3 despachadores, 1 chef y 7 repartidores", "1 despachador, 7 chefs y 3 repartidores", "2 despachadores, 2 chefs y 5 repartidores"],
+      e: "RAPIZZA lleva cerca de un año de actividad y no ha ganado tanto dinero como esperaba.", f: "Clase 5, diap. 8" },
+    { t: "mc", p: "¿Qué se plantea en la sección de Alcance?",
+      o: ["Los procesos de la organización para los que se construirá el software y los procesos que NO se van a intervenir", "El presupuesto del proyecto", "La misión y visión de la empresa", "El diagrama de clases"],
+      e: "Se usa una tabla SI / NO.", f: "Clase 5, diap. 9" },
+    { t: "mc", p: "En el alcance de RAPIZZA, ¿qué proceso queda FUERA del software?",
+      o: ["Elaboración de las pizzas", "Registro del pedido", "Entrega del producto", "Ninguno; todos se intervienen"],
+      e: "SI: entrega del producto y registro del pedido. NO: elaboración de las pizzas.", f: "Clase 5, diap. 9" },
+    { t: "multi", p: "¿Qué incluye la sección 2.3 Actores Humanos y Unidades Organizacionales Involucradas? (selecciona todas)",
+      o: ["Organigrama del área o áreas que participan en el proceso", "Responsabilidades propias del área", "Actores y roles", "Matriz DOFA", "Modelo del dominio"],
+      c: [0, 1, 2],
+      e: "2.3.1 Organigrama, 2.3.2 Responsabilidades del área, 2.3.3 Actores y roles.", f: "Clase 5, diap. 10-12" },
+    { t: "mc", p: "En RAPIZZA, ¿quién registra y despacha el pedido, asigna el repartidor, registra la hora de entrega y elabora las cuentas de cobro?",
+      o: ["El despachador", "El chef", "El repartidor", "El cliente"],
+      e: "El despachador concentra el registro y control de los pedidos.", f: "Clase 5, diap. 12" },
+    { t: "mc", p: "En RAPIZZA, ¿quién paga las cuentas de cobro cuando no se cumple a tiempo con la entrega?",
+      o: ["Los repartidores", "El despachador", "El cliente", "El chef"],
+      e: "Los repartidores entregan los pedidos y pagan las cuentas de cobro cuando la entrega no es a tiempo.", f: "Clase 5, diap. 12" },
+    { t: "vf", p: "En el caso RAPIZZA, el cliente llama a la pizzería, recibe los productos, paga y firma el pedido.",
+      c: true, e: "Así se describe la función del cliente entre los actores.", f: "Clase 5, diap. 12" },
+    { t: "mc", p: "¿Qué es el Modelo Verbal del proceso actual?",
+      o: ["Una descripción en lenguaje natural del proceso actual en el que se identifican problemas que pueden resolverse con una solución informática", "Un diagrama UML de clases", "Una grabación de audio de las entrevistas", "El código fuente comentado"],
+      e: "Explica detalladamente el proceso actual que sigue la organización para llevar a cabo una tarea.", f: "Clase 5, diap. 15" },
+    { t: "mc", p: "¿Cómo se llaman los problemas del proceso actual que dan lugar a buscar una solución informática?",
+      o: ["Cuellos de botella", "Requisitos no funcionales", "Casos de uso", "Artefactos"],
+      e: "El modelo verbal describe el proceso donde se presentan los cuellos de botella.", f: "Clase 5, diap. 15" },
+    { t: "multi", p: "¿Qué características debe tener un buen modelo verbal? (selecciona todas)",
+      o: ["Claridad", "Precisión", "Buen nivel de detalle", "Estructura formal obligatoria", "Notación UML"],
+      c: [0, 1, 2],
+      e: "El modelo verbal no tiene estructura formal.", f: "Clase 5, diap. 16" },
+    { t: "vf", p: "El modelo verbal debe seguir una estructura formal estricta.",
+      c: false, e: "Falso. No tiene estructura formal, pero debe ser claro, preciso y con buen nivel de detalle.", f: "Clase 5, diap. 16" },
+    { t: "multi", p: "A partir de un buen modelo verbal debe ser posible identificar: (selecciona todas)",
+      o: ["Los actores que participan en el proceso", "Las tareas, actividades o subprocesos", "La información requerida (entrada) en las tareas", "La información obtenida (salida) de las tareas", "Las clases de diseño del software", "El costo total del proyecto"],
+      c: [0, 1, 2, 3],
+      e: "Actores, tareas, entradas y salidas.", f: "Clase 5, diap. 17" },
+    { t: "mc", p: "El esquema preconceptual es:",
+      o: ["Una representación intermedia entre las especificaciones en lenguaje natural (modelos verbales) y los diagramas de modelado del software", "El código final del sistema", "Un diagrama de despliegue", "Un tipo de prueba de software"],
+      e: "Es un artefacto de la fase de definición y un primer intento de modelar el dominio del problema.", f: "Clase 5, diap. 19" },
+    { t: "multi", p: "¿Para qué sirve el esquema preconceptual? (selecciona todas)",
+      o: ["Para tratar de entender el problema que se desea resolver", "Para que el analista valide con el interesado el entendimiento del problema", "Para compilar el programa", "Para medir el rendimiento del servidor"],
+      c: [0, 1],
+      e: "Entender el problema y validarlo con el interesado.", f: "Clase 5, diap. 20" },
+    { t: "multi", p: "¿Cuáles son los cuatro tipos de elementos del esquema preconceptual?",
+      o: ["Nodos", "Relaciones", "Conectores", "Recolectores", "Clases", "Actores"],
+      c: [0, 1, 2, 3],
+      e: "Nodos, Relaciones, Conectores y Recolectores.", f: "Clase 5, diap. 21" },
+    { t: "mc", p: "En el esquema preconceptual, un CONCEPTO es:",
+      o: ["Un sustantivo o frase nominal del discurso del interesado", "Un verbo que refleja actividad", "Una regla del negocio", "Una flecha entre relaciones"],
+      e: "Ejemplos: Vuelo, Aeropuerto, Pasajero, Hora_llegada.", f: "Clase 5, diap. 25" },
+    { t: "mc", p: "¿Cuál concepto está escrito correctamente según las reglas del esquema preconceptual?",
+      o: ["HORA_DE_LLEGADA", "HORAS_DE_LLEGADA", "PERSONAS", "HORAS_FINALES"],
+      e: "Los conceptos se escriben en singular.", f: "Clase 5, diap. 26" },
+    { t: "mc", p: "¿Qué nodo se usa para especificar los valores que puede tomar un concepto (por ejemplo, Sexo: Femenino / Masculino)?",
+      o: ["Nota", "Condicional", "Referencia", "Operador"],
+      e: "La nota se liga a cualquier elemento con una línea punteada y sirve para comentarios o valores posibles.", f: "Clase 5, diap. 27" },
+    { t: "mc", p: "Las relaciones ESTRUCTURALES usan los verbos:",
+      o: ["\"ser\" y \"tener\"", "\"registrar\" y \"pagar\"", "\"incluir\" y \"pertenecer\"", "\"producir\" y \"recolectar\""],
+      e: "Ejemplo: Alumno es Persona; Alumno tiene Nombre.", f: "Clase 5, diap. 28" },
+    { t: "mc", p: "Si en el discurso aparecen verbos como \"incluye\" o \"pertenece a\", en el esquema preconceptual se deben:",
+      o: ["Llevar a \"ser\" o \"tener\" (relación estructural)", "Representar como relación dinámica", "Representar como condicional", "Eliminar del esquema"],
+      e: "Regla de las relaciones estructurales.", f: "Clase 5, diap. 28" },
+    { t: "mc", p: "Las relaciones DINÁMICAS corresponden a:",
+      o: ["Verbos que reflejan actividad (registra, realiza, prepara, siembra)", "Los verbos ser y tener", "Sustantivos del dominio", "Restricciones del negocio"],
+      e: "Hay que tener cuidado con el nivel de detalle o granularidad.", f: "Clase 5, diap. 30" },
+    { t: "mc", p: "¿Cuál es el problema de modelar \"SUPERVISOR administra SUCURSAL\"?",
+      o: ["Es demasiado general (mala granularidad); se debe detallar qué hace: selecciona empleado, paga impuesto, realiza pedido", "Debería ser una relación estructural", "SUCURSAL debería ser una nota", "No hay ningún problema"],
+      e: "¿Cómo administra? ¿Qué hace para administrar? Se desglosa en relaciones dinámicas más específicas.", f: "Clase 5, diap. 30" },
+    { t: "mc", p: "¿Por qué es incorrecto modelar \"MUESTRA proviene de PARCELA\" y \"PARCELA se ubica en PROPIEDAD\" como relaciones dinámicas?",
+      o: ["Porque enmascaran relaciones estructurales; lo correcto es PARCELA tiene MUESTRA y PROPIEDAD tiene PARCELA", "Porque deberían ser condicionales", "Porque los conceptos deberían estar en plural", "Porque faltan notas"],
+      e: "Son relaciones dinámicas mal utilizadas que esconden relaciones de tipo \"tener\".", f: "Clase 5, diap. 31" },
+    { t: "mc", p: "El nodo CONDICIONAL se usa para representar:",
+      o: ["Restricciones o reglas del negocio, con expresiones de operadores y conceptos escritas en forma de árbol", "Los actores del sistema", "Los valores posibles de un concepto", "Agrupaciones de relaciones"],
+      e: "Puede incluir conceptos compuestos, por ejemplo Usuario.Tipo = \"Profesor\".", f: "Clase 5, diap. 32-33" },
+    { t: "mc", p: "¿Qué figura representa al nodo CONDICIONAL?",
+      o: ["Un rombo", "Un rectángulo", "Un círculo", "Un óvalo punteado"],
+      e: "Concepto: rectángulo. Nota: rectángulo punteado. Condicional: rombo. Referencia: círculo. Operador: círculo punteado.", f: "Clase 5, diap. 22" },
+    { t: "mc", p: "¿Cómo se representa una relación DINÁMICA?",
+      o: ["Un óvalo con borde punteado", "Un óvalo con borde continuo delgado", "Un óvalo con borde grueso", "Un doble óvalo"],
+      e: "Estructural: óvalo continuo. Dinámica: óvalo punteado. Logro: óvalo grueso. Eventual: doble óvalo.", f: "Clase 5, diap. 23" },
+    { t: "mc", p: "Un doble óvalo en el esquema preconceptual representa una relación:",
+      o: ["Eventual", "Estructural", "Dinámica", "De logro"],
+      e: "Los cuatro tipos de relaciones: estructural, dinámica, logro y eventual.", f: "Clase 5, diap. 23" },
+    { t: "mc", p: "En el esquema preconceptual, el OPERADOR se representa con:",
+      o: ["Un círculo punteado", "Un círculo continuo", "Un rombo", "Un rectángulo punteado"],
+      e: "El círculo continuo es la Referencia. Los operadores (=, <, >=) se usan dentro de los condicionales.", f: "Clase 5, diap. 22" },
+    { t: "multi", p: "¿Cuáles son RECOLECTORES del esquema preconceptual? (selecciona todas)",
+      o: ["Especificación", "Restricción", "Marco (Frame)", "Evento", "Condicional", "Nota"],
+      c: [0, 1, 2, 3],
+      e: "Condicional y Nota son nodos.", f: "Clase 5, diap. 23" },
+    { t: "mc", p: "El CONCEPTO COMPUESTO (por ejemplo, Usuario con el atributo Tipo dentro) equivale a:",
+      o: ["USUARIO tiene TIPO (un concepto con su atributo)", "USUARIO es TIPO", "Un condicional sobre USUARIO", "Una relación dinámica entre USUARIO y TIPO"],
+      e: "Se muestra la clase con el atributo dentro del mismo recuadro.", f: "Clase 5, diap. 29" },
+    { t: "mc", p: "¿Para qué sirve el conector CONEXIÓN?",
+      o: ["Para unir conceptos con relaciones (quién ejecuta la acción) y relaciones con conceptos (a quién se transfiere la acción)", "Para establecer precondiciones entre relaciones dinámicas", "Para agrupar triadas dinámicas", "Para escribir comentarios"],
+      e: "Ejemplo: Paciente → pide → CitaMédica.", f: "Clase 5, diap. 34" },
+    { t: "mc", p: "¿Para qué sirve el conector IMPLICACIÓN?",
+      o: ["Para establecer precondiciones entre relaciones dinámicas, y entre condicionales y relaciones dinámicas", "Para unir un concepto con sus atributos", "Para agrupar conceptos", "Para indicar herencia entre conceptos"],
+      e: "Ejemplo: Paciente pide CitaMédica ⇒ Secretaria asigna CitaMédica.", f: "Clase 5, diap. 35-36" },
+    { t: "mc", p: "¿Cuál es el propósito del recolector MARCO?",
+      o: ["Minimizar el número de conexiones, agrupando triadas dinámicas o conceptos que son características de otro concepto", "Representar reglas del negocio", "Indicar un evento externo", "Representar valores posibles de un concepto"],
+      e: "Ejemplos: Profesor → [registra, edita, elimina] → Alumno; Profesor tiene [Nombre, Teléfono].", f: "Clase 5, diap. 37-38" },
+    { t: "mc", p: "En el ejemplo de la vaca Clarita, \"VACA tiene IDENTIFICACIÓN y NOMBRE\" es una relación:",
+      o: ["Estructural", "Dinámica", "Eventual", "De logro"],
+      e: "Usa el verbo tener, por lo tanto es estructural.", f: "Clase 5, diap. 41" },
+    { t: "mc", p: "En el ejemplo de la vaca, ¿cómo se relacionan \"VACA produce LECHE\" y \"ORDEÑADOR recolecta LECHE\"?",
+      o: ["Con un conector de implicación: producir es precondición de recolectar", "Con una relación estructural \"es\"", "Con una nota", "No se relacionan"],
+      e: "La flecha de implicación va de 'produce' a 'recolecta'.", f: "Clase 5, diap. 42-43" },
+    { t: "mc", p: "En el ejemplo de la vaca, ¿qué condicional dispara que el MATARIFE sacrifique la VACA?",
+      o: ["Leche.Cantidad < \"30\"", "Vaca.Identificación = \"350\"", "Leche.Cantidad >= \"30\"", "Vaca.Nombre = \"Clarita\""],
+      e: "Se sacrifican las vacas que producen menos de 30 litros; el condicional implica (si) la relación 'sacrifica'.", f: "Clase 5, diap. 43" },
+  ],
+
+  // ───────────────────────── CLASE 6 ─────────────────────────
+  c6: [
+    { t: "mc", p: "¿Para qué se usa el nodo REFERENCIA (círculo con un número) en el esquema preconceptual?",
+      o: ["Para evitar líneas largas que cruzan el diagrama: se coloca el mismo número en el origen y en el destino de la conexión", "Para indicar los valores posibles de un concepto", "Para representar una regla del negocio", "Para agrupar varias relaciones dinámicas"],
+      e: "En lugar de trazar una línea que atraviesa todo el esquema, se pone una referencia (por ejemplo, ①) en ambos extremos.", f: "Clase 6, diap. 9-10" },
+    { t: "multi", p: "Según Antón (1997, 1998), las relaciones de LOGRO usan verbos de: (selecciona todas)",
+      o: ["Mantenimiento", "Mejoramiento", "Realización", "Posesión (ser/tener)", "Fenómenos naturales (llover, tronar)"],
+      c: [0, 1, 2],
+      e: "Ser/tener son de relaciones estructurales; llover o tronar son de relaciones eventuales.", f: "Clase 6, diap. 11" },
+    { t: "mc", p: "\"Garantizar\", \"Mantener\", \"Conservar\" y \"Gestionar\" son verbos de logro de tipo:",
+      o: ["Mantenimiento", "Mejoramiento", "Realización", "Eventual"],
+      e: "Otros verbos de mantenimiento: administrar, alcanzar, avalar, conceder, dar, guardar, lograr, obtener, ofrecer, otorgar, preservar, reconocer.", f: "Clase 6, diap. 11" },
+    { t: "mc", p: "\"Aumentar\", \"Disminuir\", \"Mejorar\" y \"Reducir\" son verbos de logro de tipo:",
+      o: ["Mejoramiento", "Mantenimiento", "Realización", "Estructural"],
+      e: "Verbos de mejoramiento: aumentar, desarrollar, disminuir, fomentar, incrementar, mejorar, reducir.", f: "Clase 6, diap. 11" },
+    { t: "mc", p: "\"Producir\", \"Preparar\", \"Ejecutar\" y \"Efectuar\" son verbos de logro de tipo:",
+      o: ["Realización", "Mejoramiento", "Mantenimiento", "Dinámico"],
+      e: "Verbos de realización: avanzar, causar, componer, disponer, efectuar, ejecutar, formar, formular, preparar, promover, producir.", f: "Clase 6, diap. 11" },
+    { t: "multi", p: "Una relación de logro solo se puede conectar a: (selecciona todas)",
+      o: ["Un concepto", "Una relación dinámica", "Una relación estructural", "Un condicional", "Una nota"],
+      c: [0, 1, 2],
+      e: "Siempre mediante el conector de logro (línea punteada gruesa).", f: "Clase 6, diap. 12" },
+    { t: "mc", p: "¿Qué significa el esquema \"Competidor → participa → Competencia\" conectado con un conector de logro a \"Fomentar\"?",
+      o: ["Fomentar la participación en la Competencia", "Garantizar el Competidor", "Lograr que la Competencia tenga Competidor", "El Competidor fomenta la Competencia"],
+      e: "La semántica del logro depende de lo que conecta: aquí afecta a la relación dinámica 'participa'.", f: "Clase 6, diap. 13" },
+    { t: "mc", p: "¿Qué significa \"Equipo → tiene → Competidor\" conectado con un conector de logro a \"Lograr\"?",
+      o: ["Lograr que Equipo tenga Competidor", "Lograr Equipo", "Fomentar la participación del Equipo", "El Equipo logra al Competidor"],
+      e: "Cuando el logro se conecta a una relación estructural, el significado es 'Lograr que X tenga Y'.", f: "Clase 6, diap. 13" },
+    { t: "mc", p: "\"Encuentro\" conectado mediante el conector de logro a \"Garantizar\" significa:",
+      o: ["Garantizar Encuentro", "El Encuentro garantiza algo", "Lograr que el Encuentro tenga garantía", "Garantizar la participación en el Encuentro"],
+      e: "Cuando el logro se conecta directamente a un concepto, se lee 'Verbo + Concepto'.", f: "Clase 6, diap. 13" },
+    { t: "multi", p: "¿Cuáles verbos son típicos de una relación EVENTUAL? (selecciona todas)",
+      o: ["Llover", "Tronar", "Aparecer", "Llegar", "Registrar", "Tener"],
+      c: [0, 1, 2, 3],
+      e: "Eventuales: llover, nevar, tronar, granizar, sonar, salir, empezar, terminar, surgir, aparecer, llegar, venir, dormir, nacer, morir... 'Registrar' es dinámica y 'tener' es estructural.", f: "Clase 6, diap. 14-15" },
+    { t: "mc", p: "Un recolector de EVENTO DISPARADOR (por ejemplo, \"LlamadoParaPropuestas aparece\") solo puede conectarse:",
+      o: ["A una relación dinámica, mediante una implicación", "A un concepto, mediante una conexión", "A otro evento, mediante una nota", "A una relación de logro"],
+      e: "El evento disparador desencadena una relación dinámica (en el ejemplo: Investigador escribe Propuesta).", f: "Clase 6, diap. 16" },
+    { t: "mc", p: "Un recolector de EVENTO RESULTADO (por ejemplo, \"Propuesta escrita\") solo puede conectarse:",
+      o: ["Mediante una implicación que venga de una relación dinámica", "A un condicional mediante una conexión", "A un concepto compuesto", "Mediante un conector de logro"],
+      e: "Primero ocurre la relación dinámica (escribe) y su resultado es el evento (Propuesta escrita).", f: "Clase 6, diap. 16-17" },
+    { t: "vf", p: "El conector de implicación también establece precondiciones entre recolectores de evento disparador y relaciones dinámicas, y entre relaciones dinámicas y recolectores de evento resultado.",
+      c: true, e: "Es el caso c) de la implicación. Los casos a) y b) eran entre relaciones dinámicas, y entre condicionales y relaciones dinámicas.", f: "Clase 6, diap. 17" },
+    { t: "mc", p: "En el ejemplo del consultorio, ¿qué condicional es precondición para que el Doctor \"Opere\" al Paciente?",
+      o: ["Paciente.Enfermedad = \"Cancer\"", "Paciente.Edad > 18", "Doctor.Especialidad = \"Cirugía\"", "Consultorio.Localización = \"Hospital\""],
+      e: "Además, Operar tiene otra precondición que llega por la referencia ① desde Examinar.", f: "Clase 6, diap. 18" },
+    { t: "multi", p: "En el ejemplo del consultorio, ¿cuáles son relaciones dinámicas? (selecciona todas)",
+      o: ["Atender", "Examinar", "Recetar", "Operar", "Tiene", "Es"],
+      c: [0, 1, 2, 3],
+      e: "'Tiene' y 'Es' son relaciones estructurales.", f: "Clase 6, diap. 18" },
+    { t: "multi", p: "En el ejemplo del consultorio, ¿qué atributos tiene el concepto PACIENTE? (selecciona todas)",
+      o: ["Nombre", "Cédula", "Enfermedad", "Edad", "Especialidad", "Localización"],
+      c: [0, 1, 2, 3],
+      e: "Especialidad es del Doctor; Localización e Instrumentación son del Consultorio.", f: "Clase 6, diap. 18" },
+    { t: "mc", p: "En el ejemplo del consultorio, ¿cuál es el orden de precondiciones (implicaciones) entre las actividades del Doctor?",
+      o: ["Atender ⇒ Examinar ⇒ Recetar", "Recetar ⇒ Examinar ⇒ Atender", "Operar ⇒ Atender ⇒ Recetar", "Examinar ⇒ Atender ⇒ Operar"],
+      e: "Primero atiende, luego examina y luego receta. Examinar también lleva (por la referencia ①) a Operar.", f: "Clase 6, diap. 18" },
+  ],
+
+  // ───────────────────────── CLASE 7 ─────────────────────────
+  c7: [
+    { t: "mc", p: "En Ingeniería de Software, el término \"dominio\" se usa principalmente en la expresión:",
+      o: ["Dominio del problema", "Dominio web", "Dominio de red", "Dominio del hardware"],
+      e: "Dominio hace referencia a una estructura u organización de temas o conocimientos.", f: "Clase 7, diap. 4" },
+    { t: "mc", p: "¿Qué representa el Modelo del Dominio?",
+      o: ["Las cosas, entidades, ideas, clases conceptuales u objetos del mundo real o dominio de interés, NO componentes de software", "Las clases de software con sus métodos", "La base de datos física del sistema", "Las pantallas del sistema"],
+      e: "Durante definición y análisis representa las clases conceptuales del problema y sus relaciones.", f: "Clase 7, diap. 5" },
+    { t: "vf", p: "El modelo del dominio representa componentes de software como controladores, pantallas y bases de datos.",
+      c: false, e: "Falso. Representa elementos del mundo real (clases conceptuales), no componentes de software.", f: "Clase 7, diap. 5" },
+    { t: "mc", p: "El modelo del dominio se considera como:",
+      o: ["Un diccionario visual de abstracciones de clases conceptuales, vocabulario e información del dominio", "Un diagrama de despliegue", "Un manual de usuario", "Un plan de pruebas"],
+      e: "Definición de la diapositiva 'Modelo del Dominio'.", f: "Clase 7, diap. 5" },
+    { t: "multi", p: "¿Cuáles son los elementos del Modelo del Dominio? (selecciona todas)",
+      o: ["Clase conceptual", "Atributos", "Relación de asociación", "Métodos u operaciones", "Condicionales"],
+      c: [0, 1, 2],
+      e: "Clase conceptual (elemento del mundo real), atributos (propiedades relevantes) y asociación (vincula dos clases mediante un verbo).", f: "Clase 7, diap. 6-7" },
+    { t: "mc", p: "En el modelo del dominio, una RELACIÓN DE ASOCIACIÓN:",
+      o: ["Vincula dos clases conceptuales a través de un verbo", "Es una propiedad de una clase", "Representa una regla del negocio", "Es un elemento físico del mundo real"],
+      e: "Ejemplo RAPIZZA: CLIENTE —realiza→ PEDIDO.", f: "Clase 7, diap. 6" },
+    { t: "mc", p: "En el ejemplo 2 (aerolínea), ¿cómo se relacionan Pasajero Frecuente y Pasajero?",
+      o: ["Pasajero Frecuente es-un Pasajero", "Pasajero tiene Pasajero Frecuente", "Pasajero Frecuente hace Pasajero", "No se relacionan"],
+      e: "Pasajero Frecuente agrega el atributo 'puntos'.", f: "Clase 7, diap. 9" },
+    { t: "mc", p: "En el ejemplo 1 (investigación), ¿qué relación tienen DOCENTE y ESTUDIANTE con INVESTIGADOR?",
+      o: ["Ambos \"es\" Investigador", "Ambos \"escribe\" Investigador", "Investigador tiene Docente y Estudiante", "Ninguna"],
+      e: "Investigador desarrolla IDEA y escribe ARTÍCULO; Artículo tiene ESTRUCTURA.", f: "Clase 7, diap. 8" },
+    { t: "multi", p: "En el modelo del dominio de RAPIZZA, ¿qué atributos tiene CLIENTE? (selecciona todas)",
+      o: ["Cédula", "Nombre", "Teléfono", "Dirección", "Precio", "Hora de entrega"],
+      c: [0, 1, 2, 3],
+      e: "Precio es de PRODUCTO; hora de entrega es de PEDIDO.", f: "Clase 7, diap. 13" },
+    { t: "multi", p: "En el modelo del dominio de RAPIZZA, ¿qué atributos tiene PEDIDO? (selecciona todas)",
+      o: ["Número", "Fecha", "Hora de salida", "Hora de entrega", "Cantidad", "Código"],
+      c: [0, 1, 2, 3],
+      e: "Cantidad (y observación) son de DETALLE; código es de PRODUCTO.", f: "Clase 7, diap. 15-16" },
+    { t: "mc", p: "En RAPIZZA, ¿dónde se ubican los atributos \"cantidad\" y \"observación\"?",
+      o: ["En la clase DETALLE, que relaciona PEDIDO con PRODUCTO", "En PRODUCTO", "En PEDIDO", "En CLIENTE"],
+      e: "PEDIDO tiene DETALLE y DETALLE tiene PRODUCTO.", f: "Clase 7, diap. 15" },
+    { t: "mc", p: "En el modelo del dominio de RAPIZZA, el CLIENTE se relaciona con ZONA DE COBERTURA mediante la asociación:",
+      o: ["se ubica en", "realiza", "registra", "tiene"],
+      e: "\"Dependiendo de la dirección, el cliente se ubica en una zona de cobertura.\"", f: "Clase 7, diap. 14" },
+    { t: "mc", p: "En RAPIZZA, ¿quién registra el PEDIDO en el modelo del dominio?",
+      o: ["DESPACHADOR", "CLIENTE", "CHEF", "REPARTIDOR"],
+      e: "CLIENTE realiza PEDIDO y DESPACHADOR registra PEDIDO.", f: "Clase 7, diap. 12-16" },
+    { t: "mc", p: "¿Qué es la consistencia entre modelos?",
+      o: ["La relación y coherencia que debe existir entre los elementos de los diferentes productos de trabajo que describen el dominio", "Usar la misma herramienta para todos los diagramas", "Que todos los diagramas tengan el mismo tamaño", "Que el código compile sin errores"],
+      e: "Coherencia entre los diferentes artefactos/diagramas.", f: "Clase 7, diap. 17" },
+    { t: "mc", p: "Los actores del modelo verbal se representan en el esquema preconceptual como ______ y en el modelo del dominio como ______.",
+      o: ["conceptos; clases conceptuales", "relaciones dinámicas; asociaciones", "notas; atributos", "condicionales; clases conceptuales"],
+      e: "Regla 1 de consistencia entre esquema preconceptual y modelo del dominio.", f: "Clase 7, diap. 18" },
+    { t: "mc", p: "Los conceptos del esquema preconceptual se representan en el modelo del dominio como:",
+      o: ["Clases conceptuales o atributos", "Solo relaciones de asociación", "Notas", "Eventos"],
+      e: "Regla 2 de consistencia.", f: "Clase 7, diap. 18" },
+    { t: "mc", p: "Las relaciones dinámicas del esquema preconceptual corresponden en el modelo del dominio a:",
+      o: ["Relaciones de asociación", "Atributos", "Clases conceptuales", "Reglas del negocio"],
+      e: "Regla 3 de consistencia. Ejemplo: 'registra' en ambos modelos.", f: "Clase 7, diap. 18" },
+  ],
+
+  // ───────────────────────── CLASE 8 ─────────────────────────
+  c8: [
+    { t: "mc", p: "¿Qué notación estándar se usa para el diagrama de procesos en el curso?",
+      o: ["BPMN", "UML de clases", "Entidad-Relación", "Esquema preconceptual"],
+      e: "BPMN: Business Process Model and Notation.", f: "Clase 8, diap. 5" },
+    { t: "mc", p: "¿Qué es un proceso?",
+      o: ["Una secuencia de pasos que permite cumplir un objetivo (por ejemplo, hacer una venta o matricular un estudiante)", "Un programa de computador en ejecución", "Un único paso aislado", "Una base de datos"],
+      e: "Además muestra el flujo de información: cómo se producen entradas y salidas de una actividad a otra.", f: "Clase 8, diap. 7" },
+    { t: "multi", p: "¿Qué muestra un diagrama de procesos? (selecciona todas)",
+      o: ["Las actividades que lleva a cabo la organización de manera secuencial", "Los pasos de un proceso que convierte entradas en salidas", "Los flujos de materiales o información entre áreas o responsables", "Las clases de software y sus métodos", "La arquitectura física de servidores"],
+      c: [0, 1, 2],
+      e: "Definición de diagrama de procesos.", f: "Clase 8, diap. 8" },
+    { t: "mc", p: "¿Cuál es el PRIMER paso para elaborar un diagrama de procesos?",
+      o: ["Identificar los actores que interactúan a lo largo del proceso", "Ordenar las tareas", "Identificar los eventos", "Reconocer la información que conforma los almacenes de datos"],
+      e: "Orden: 1) actores, 2) tareas, 3) ordenamiento secuencial, 4) asociar tareas con actores, 5) eventos, 6) información/almacenes.", f: "Clase 8, diap. 9" },
+    { t: "mc", p: "En los pasos para elaborar un diagrama de procesos, el reconocimiento de la información que se recopila o genera durante el proceso sirve para conformar:",
+      o: ["Los almacenes de datos del sistema", "Los actores", "Los eventos de inicio", "Las etiquetas de continuidad"],
+      e: "Es el paso 6.", f: "Clase 8, diap. 9" },
+    { t: "mc", p: "En el diagrama de procesos, un ACTOR (carril) es:",
+      o: ["Una dependencia, grupo de personas o individuo responsable de una actividad", "Un suceso significativo de la organización", "Información requerida o producida", "Una verificación de un hecho"],
+      e: "Se representa como un carril (lane) con el nombre del actor.", f: "Clase 8, diap. 10" },
+    { t: "mc", p: "En el diagrama de procesos, un EVENTO es:",
+      o: ["Un suceso o momento significativo en la organización", "Una tarea o actividad", "Un intercambio de datos", "Un documento almacenado"],
+      e: "Se representa con un círculo.", f: "Clase 8, diap. 10" },
+    { t: "mc", p: "¿Qué elemento permite vincular elementos lejanos del diagrama de procesos?",
+      o: ["Etiqueta de continuidad", "Almacén", "Condición", "Fin de proceso"],
+      e: "Se usa para mejorar la legibilidad del diagrama.", f: "Clase 8, diap. 11 y 13" },
+    { t: "mc", p: "En el diagrama de procesos, los ALMACENES representan:",
+      o: ["Información requerida o producida dentro del proceso", "Bodegas físicas de la empresa", "Responsables de las actividades", "Decisiones del proceso"],
+      e: "Se dibujan como un documento. Se deben diferenciar los de entrada y los de salida.", f: "Clase 8, diap. 11 y 13" },
+    { t: "mc", p: "Las CONDICIONES (rombo) en el diagrama de procesos son:",
+      o: ["Verificaciones de hechos particulares del proceso", "Intercambios de materiales", "Actores externos", "Eventos de inicio"],
+      e: "Ejemplo: '¿Tienen asesor temático propuesto?'.", f: "Clase 8, diap. 11" },
+    { t: "multi", p: "Reglas de sintaxis del diagrama de procesos: (selecciona todas)",
+      o: ["En el condicional siempre deben estar las opciones SÍ y NO", "Siempre debe haber evento inicial y evento final", "Usar etiquetas de continuidad para mejorar la legibilidad", "Diferenciar almacenes de entrada y de salida", "Cada actor debe tener exactamente una actividad"],
+      c: [0, 1, 2, 3],
+      e: "Son las cuatro reglas de sintaxis vistas en clase.", f: "Clase 8, diap. 12-13" },
+    { t: "mc", p: "¿Cómo se representan los flujos entre almacenes de datos y actividades?",
+      o: ["Con líneas punteadas", "Con líneas continuas", "Con líneas dobles", "No se representan"],
+      e: "Los flujos entre actividades sí se representan con líneas continuas.", f: "Clase 8, diap. 14" },
+    { t: "vf", p: "Los flujos entre actividades se representan con líneas continuas.",
+      c: true, e: "Verdadero. Las líneas punteadas son para flujos entre almacenes y actividades.", f: "Clase 8, diap. 14" },
+    { t: "multi", p: "Para evitar \"puntos muertos\", toda actividad debe estar PRECEDIDA por: (selecciona todas)",
+      o: ["Otra actividad", "Un evento", "Un condicional", "Un almacén de datos", "Una etiqueta de continuidad sola"],
+      c: [0, 1, 2],
+      e: "Y después de toda actividad debe haber otra actividad, un evento, un condicional o el fin de proceso.", f: "Clase 8, diap. 14" },
+    { t: "mc", p: "En el diagrama de procesos de RAPIZZA, ¿cuál es el evento inicial?",
+      o: ["Necesidad de una pizza", "Pedido entregado", "Productos preparados", "Pedido firmado"],
+      e: "Está en el carril del Cliente, antes de 'Llama a la pizzería'.", f: "Clase 8, diap. 15" },
+    { t: "multi", p: "¿Qué carriles (actores) tiene el diagrama de procesos de RAPIZZA? (selecciona todas)",
+      o: ["Cliente", "Despachador", "Chef", "Repartidor", "Dueño", "Contador"],
+      c: [0, 1, 2, 3],
+      e: "Cuatro carriles dentro del pool RAPIZZA LTDA.", f: "Clase 8, diap. 15" },
+    { t: "mc", p: "En el diagrama de RAPIZZA, si \"Hora de entrega − Hora de salida < 30 min\" es SÍ, el cliente:",
+      o: ["Realiza el pago y luego firma el pedido", "Solo firma el pedido sin pagar", "Devuelve los productos", "Llama de nuevo a la pizzería"],
+      e: "Si es NO (llegó tarde), el cliente solo firma el pedido.", f: "Clase 8, diap. 15" },
+    { t: "mc", p: "En el diagrama de RAPIZZA, si \"¿Existen pedidos sin pago?\" es SÍ, ¿qué ocurre?",
+      o: ["El despachador elabora un informe de devolución y el repartidor paga el informe de devolución", "El cliente paga después", "El chef prepara otra pizza", "Se cierra el proceso sin más pasos"],
+      e: "Luego se cancela el pedido y termina el proceso.", f: "Clase 8, diap. 15" },
+    { t: "mc", p: "En el ejercicio de la empresa manufacturera, ¿quién elabora una factura por cliente con los artículos remisionados?",
+      o: ["El jefe de cartera", "El almacenista", "El mensajero", "El cliente"],
+      e: "El almacenista incluye productos en remisiones; el jefe de cartera los lunes recolecta las remisiones, las clasifica y factura; el mensajero entrega las facturas.", f: "Clase 8, diap. 16" },
+  ],
+
+  // ───────────────────────── CLASE 9 ─────────────────────────
+  c9: [
+    { t: "mc", p: "En la Entrega 1 del proyecto con empresa, ¿cómo se reparte la nota?",
+      o: ["Informe escrito 70% y sustentación 30%", "Informe 50% y sustentación 50%", "Informe 30% y sustentación 70%", "Solo informe escrito 100%"],
+      e: "Quien no asiste a la sustentación tiene 0 en la Entrega 1.", f: "Clase 9, diap. 4-5" },
+    { t: "multi", p: "¿Qué debe incluir el informe escrito de la Entrega 1? (selecciona todas)",
+      o: ["Planeación estratégica", "Contexto del software", "Análisis del problema", "Recursos: video y evidencias de interacción con el usuario", "Código fuente del prototipo"],
+      c: [0, 1, 2, 3],
+      e: "El análisis del problema incluye modelo verbal, esquema preconceptual, modelo del dominio y diagrama de procesos actual.", f: "Clase 9, diap. 4" },
+    { t: "mc", p: "En la Entrega 1, el video que explica el proceso actual debe durar máximo ___ y la sustentación máximo ___.",
+      o: ["1:30 minutos; 12 minutos", "2 minutos; 20 minutos", "5 minutos; 10 minutos", "1 minuto; 30 minutos"],
+      e: "La sustentación fue el 22 de octubre y es obligatorio presentar el video.", f: "Clase 9, diap. 4-5" },
+    { t: "mc", p: "¿Qué herramienta se presentó en clase para modelar diagramas de procesos BPMN?",
+      o: ["BizAgi", "Visual Studio", "MySQL Workbench", "Photoshop"],
+      e: "Introducción a BizAgi (Bizagi Modeler).", f: "Clase 9, diap. 6" },
+    { t: "mc", p: "En BPMN, una actividad con el símbolo \"+\" en la parte inferior representa:",
+      o: ["Un subproceso (actividad compuesta)", "Una tarea atómica", "Una compuerta paralela", "Un evento de inicio"],
+      e: "Sin el '+' es una actividad atómica (tarea).", f: "Clase 9, diap. 8" },
+    { t: "multi", p: "¿Cuáles son tipos de tarea en BPMN (Bizagi)? (selecciona todas)",
+      o: ["User Task", "Service Task", "Send Task", "Business Rule Task", "Gateway Task", "Pool Task"],
+      c: [0, 1, 2, 3],
+      e: "Tipos: User, Service, Receive, Send, Script, Manual y Business Rule Task.", f: "Clase 9, diap. 9" },
+    { t: "mc", p: "En el ejemplo de la aseguradora, \"Incluir información sobre el vehículo\" (tarea realizada por un usuario con ayuda de un software) es una:",
+      o: ["User Task (tarea de usuario)", "Service Task", "Send Task", "Manual Task"],
+      e: "Ícono de persona.", f: "Clase 9, diap. 10" },
+    { t: "mc", p: "En el ejemplo de la aseguradora, \"Autorizar pago en el sistema\" (el sistema genera automáticamente la orden de pago) es una:",
+      o: ["Service Task (tarea automática)", "User Task", "Receive Task", "Manual Task"],
+      e: "Ícono de engranaje.", f: "Clase 9, diap. 10" },
+    { t: "mc", p: "En el ejemplo de la aseguradora, \"Enviar notificación al proveedor\" es una:",
+      o: ["Send Task (tarea de envío de mensaje)", "Receive Task", "Script Task", "Business Rule Task"],
+      e: "Informa al proveedor que debe entregar el vehículo al cliente.", f: "Clase 9, diap. 10" },
+    { t: "mc", p: "¿Cuál es la diferencia entre un subproceso colapsado y uno expandido?",
+      o: ["En el colapsado no se ven los detalles desde el proceso padre; en el expandido sí", "El colapsado no tiene inicio ni fin", "El expandido no puede tener decisiones", "No hay diferencia"],
+      e: "Un subproceso tiene principio y fin propios.", f: "Clase 9, diap. 12-13" },
+    { t: "multi", p: "¿Cuáles son tipos de evento de inicio en BPMN? (selecciona todas)",
+      o: ["Sin especificar", "De mensaje", "De temporización", "De señal", "De condición", "Múltiple", "De compuerta"],
+      c: [0, 1, 2, 3, 4, 5],
+      e: "En clase se resaltaron sin especificar, mensaje y temporización.", f: "Clase 9, diap. 14" },
+    { t: "mc", p: "En el ejemplo del Comité de Aprobación de Compras, el proceso inicia \"Cada 20 días\". ¿Qué evento de inicio se usa?",
+      o: ["Evento de inicio de temporización", "Evento de inicio de mensaje", "Evento de inicio de señal", "Evento de inicio sin especificar"],
+      e: "El reloj indica que el evento está asociado al tiempo.", f: "Clase 9, diap. 15" },
+    { t: "multi", p: "¿Qué tipos de eventos intermedios se vieron? (selecciona todas)",
+      o: ["Simple (sin indicar tipo)", "Temporizador (asociado a tiempos)", "Mensaje (asociado a mensajes)", "Fin de proceso", "Inclusivo"],
+      c: [0, 1, 2],
+      e: "Simple, temporizador y mensaje.", f: "Clase 9, diap. 16" },
+    { t: "mc", p: "En BPMN, una compuerta paralela (rombo con \"+\") usada como DIVERGENCIA sirve para:",
+      o: ["Dividir el flujo de secuencia del proceso en varios caminos que se ejecutan", "Unir varios flujos en uno solo", "Elegir solo un camino según una condición", "Terminar el proceso"],
+      e: "La convergencia une los flujos que se generaron y deja solo uno.", f: "Clase 9, diap. 17" },
+    { t: "mc", p: "En el ejemplo \"Procesar pedido\", después de Registrar Pedido se ejecutan en paralelo:",
+      o: ["Facturar (Vendedor) y Retirar producto de inventario (Operaciones)", "Entregar al cliente y Registrar pedido", "Facturar y Entregar al cliente", "Solo Facturar"],
+      e: "Luego una compuerta convergente une ambos flujos antes de 'Entregar al cliente'.", f: "Clase 9, diap. 18" },
+    { t: "mc", p: "La compuerta INCLUSIVA (rombo con un círculo) del ejemplo de solicitud de viaje permite:",
+      o: ["Activar uno o varios caminos (tiquetes, plan de viaje, seguros) según lo que se necesite", "Activar siempre todos los caminos", "Activar exactamente un camino", "Terminar el proceso"],
+      e: "A diferencia de la paralela, no siempre se toman todos los caminos.", f: "Clase 9, diap. 19" },
+    { t: "multi", p: "¿Cuáles son los elementos complementarios del diagrama de procesos? (selecciona todas)",
+      o: ["Tabla explicativa de actividades", "Reglas de negocio", "Diccionario de datos", "Matriz DOFA", "Organigrama"],
+      c: [0, 1, 2],
+      e: "Ayudan a dar una mejor descripción del proceso.", f: "Clase 9, diap. 21" },
+    { t: "multi", p: "¿Qué columnas tiene la tabla explicativa de actividades? (selecciona todas)",
+      o: ["Nombre", "Duración / Frecuencia", "Cómo / Dónde", "Problemas", "Reglas de negocio asociadas", "Alias"],
+      c: [0, 1, 2, 3, 4],
+      e: "'Alias' es una columna del diccionario de datos.", f: "Clase 9, diap. 23" },
+    { t: "mc", p: "En la tabla explicativa de actividades, la columna \"Problemas\" describe:",
+      o: ["Las dificultades actuales para lograr los resultados esperados en calidad, costo y plazo, con un código para referenciarlas", "Los errores de programación", "Las quejas de los empleados", "Las reglas que se incumplen"],
+      e: "Ejemplo RAPIZZA: C18 La pizzería no responde la llamada.", f: "Clase 9, diap. 23-24" },
+    { t: "mc", p: "En el ejemplo de RAPIZZA, ¿cuánto dura en promedio la actividad \"Llama a la pizzería / realiza el pedido\" y cuántas llamadas hay al día?",
+      o: ["3 a 5 minutos; unas 50 llamadas diarias", "30 minutos; 10 llamadas", "1 minuto; 500 llamadas", "10 minutos; 100 llamadas"],
+      e: "Se aplican RN001 (Zonas de cobertura) y RN002 (Horario de atención).", f: "Clase 9, diap. 24" },
+    { t: "multi", p: "Las reglas del negocio restringen o direccionan los procesos y se enfocan en: (selecciona todas)",
+      o: ["Control de acceso", "Cálculos del negocio", "Políticas de la organización", "Diseño de la interfaz gráfica"],
+      c: [0, 1, 2],
+      e: "Se codifican con RN seguido de un consecutivo (RN001, RN002...).", f: "Clase 9, diap. 26" },
+    { t: "multi", p: "¿Qué columnas tiene la tabla de descripción de reglas del negocio? (selecciona todas)",
+      o: ["Código", "Nombre", "Descripción", "Fórmula", "Fuente", "Reglas relacionadas", "Duración"],
+      c: [0, 1, 2, 3, 4, 5],
+      e: "'Duración' pertenece a la tabla explicativa de actividades.", f: "Clase 9, diap. 27" },
+    { t: "mc", p: "En la tabla de reglas del negocio, la \"Fuente\" es:",
+      o: ["El medio por el cual se tuvo conocimiento de la regla (especificación verbal del usuario, reglamento, estatutos)", "El código fuente que implementa la regla", "La fórmula matemática", "La persona que la incumple"],
+      e: "En RAPIZZA, la fuente de las reglas es el Propietario.", f: "Clase 9, diap. 28-29" },
+    { t: "mc", p: "Según RN007 de RAPIZZA, ¿cuándo se exime al cliente del pago?",
+      o: ["Cuando el tiempo entre la salida del pedido y su entrega es mayor a 30 minutos", "Cuando el cliente vive fuera de la zona de cobertura", "Cuando pide más de 3 pizzas", "Cuando llama fuera del horario"],
+      e: "Fórmula: Hora de entrega − Hora de salida <= 30 minutos (si se cumple, paga). Está relacionada con RN008.", f: "Clase 9, diap. 29" },
+    { t: "mc", p: "Según RN008 de RAPIZZA, las cuentas de cobro de los pedidos no pagados:",
+      o: ["Se cobran a los repartidores responsables del no pago", "Se cobran al cliente al mes siguiente", "Las asume el despachador", "Se descartan"],
+      e: "Políticas de cobro de devoluciones.", f: "Clase 9, diap. 29" },
+    { t: "mc", p: "Según RN002, ¿cuál es el horario de atención de RAPIZZA?",
+      o: ["Lunes a viernes de 10:00 a.m. a 10:00 p.m.", "Todos los días 24 horas", "Fines de semana de 6 p.m. a 12 a.m.", "Lunes a sábado de 8 a.m. a 6 p.m."],
+      e: "RN001 indica que solo se atienden barrios del centro-occidente de la ciudad.", f: "Clase 9, diap. 29" },
+    { t: "mc", p: "El Diccionario de Datos es:",
+      o: ["Una descripción detallada de los almacenes y actores (entidades externas) del diagrama de procesos, con sus características almacenables", "Un glosario de términos de programación", "La lista de reglas del negocio", "La tabla de actividades con su duración"],
+      e: "Columnas: Nombre, Alias, Cómo/Dónde y Características a almacenar (componentes).", f: "Clase 9, diap. 30-31" },
+    { t: "mc", p: "En el Diccionario de Datos, la columna \"Alias\" contiene:",
+      o: ["Otros nombres o sinónimos con los que se conoce la entidad (ej.: Producto → Pizzas)", "El tipo de dato", "El código de la regla", "El responsable"],
+      e: "En el ejemplo de RAPIZZA, el alias de Producto es 'Pizzas'.", f: "Clase 9, diap. 32 y 34" },
+    { t: "mc", p: "En el Diccionario de Datos, la columna \"Cómo/Dónde\" indica, entre otras cosas:",
+      o: ["Si el dato es una entidad externa o un almacén, y si es de entrada o de salida de datos", "La fórmula del cálculo", "La duración de la actividad", "El sinónimo del dato"],
+      e: "También responde en qué tareas se usa la información.", f: "Clase 9, diap. 31-32" },
+  ],
+
+  // ───────────────────────── CLASE 10 ─────────────────────────
+  c10: [
+    { t: "multi", p: "¿Qué se debía presentar en el Avance de la Semana 9 (26 de octubre)? (selecciona todas)",
+      o: ["Diagrama de procesos de la situación actual con notación avanzada BPMN", "Reglas de negocio", "Diccionario de datos", "Tabla explicativa de actividades (5 o 6 actividades detalladas)", "Código del prototipo funcional"],
+      c: [0, 1, 2, 3],
+      e: "Son los elementos complementarios del diagrama actual.", f: "Clase 10, diap. 4" },
+    { t: "mc", p: "¿Qué es la Propuesta de Solución?",
+      o: ["La descripción del sistema de información a proponer para resolver parcial o totalmente los problemas del proceso actual", "El presupuesto del proyecto", "El diagrama de procesos de la situación actual", "La matriz DOFA de la empresa"],
+      e: "Incluye nuevas tareas, cómo participa el sistema y las condiciones que debe cumplir.", f: "Clase 10, diap. 6" },
+    { t: "multi", p: "La descripción de la propuesta de solución incluye: (selecciona todas)",
+      o: ["Las nuevas tareas que conforman los procesos del área", "La manera como participa el sistema informático en esas tareas", "Las condiciones que debe cumplir el nuevo sistema para apoyar el proceso", "La misión y visión de la empresa"],
+      c: [0, 1, 2],
+      e: "Misión y visión son de la planeación estratégica.", f: "Clase 10, diap. 6" },
+    { t: "mc", p: "El proceso actual describe el \"HOY / cómo es\". La propuesta de solución describe:",
+      o: ["El \"MAÑANA / cómo debe ser\"", "El \"AYER / cómo fue\"", "El \"HOY / cómo es\" con más detalle", "Solo los problemas"],
+      e: "Actual: modelo verbal y diagrama de la situación actual. Solución: modelo verbal y diagrama de la solución.", f: "Clase 10, diap. 7" },
+    { t: "mc", p: "¿Cuándo se usa la Opción 1 del modelo verbal de la solución (describir nuevamente el proceso asumiendo que el sistema ya existe)?",
+      o: ["Cuando hay grandes cambios con respecto al proceso actual", "Cuando no hay grandes cambios", "Siempre", "Nunca; solo se usa la opción 2"],
+      e: "La Opción 2 se usa cuando NO hay grandes cambios.", f: "Clase 10, diap. 10" },
+    { t: "multi", p: "En la Opción 2 del modelo verbal de la solución se debe incluir: (selecciona todas)",
+      o: ["Características generales de la solución", "Causas del problema que se pretenden aliviar", "Aparición de nuevos actores o reasignación de funciones (si aplica)", "Breve descripción de las nuevas tareas apoyadas por el sistema", "El código fuente de la solución"],
+      c: [0, 1, 2, 3],
+      e: "Si el nuevo proceso difiere mucho del actual, hay que describirlo con más detalle.", f: "Clase 10, diap. 11" },
+    { t: "mc", p: "Según el modelo verbal de la solución de RAPIZZA, la solución:",
+      o: ["No cambiará radicalmente la forma de proceder; apoyará con el computador la gestión del despachador", "Reemplazará a todos los repartidores", "Automatizará la preparación de las pizzas", "Cambiará totalmente el modelo de negocio"],
+      e: "Los procesos del despachador son los que presentan los problemas con más influencia.", f: "Clase 10, diap. 12" },
+    { t: "mc", p: "En la solución de RAPIZZA, ¿cómo se ataca la causa \"no hay repartidores disponibles / los destinos están muy distantes\"?",
+      o: ["El sistema organiza las rutas y asigna los repartidores de forma automática", "Contratando más repartidores", "Eliminando las zonas de cobertura", "Aumentando el tiempo de entrega a 60 minutos"],
+      e: "Así se optimizan las rutas y se libera tiempo del despachador.", f: "Clase 10, diap. 12" },
+    { t: "mc", p: "En la solución de RAPIZZA, ¿cómo se ataca el problema \"no se entiende claramente lo que el cliente quiere\"?",
+      o: ["Enviando el catálogo detallado de productos por e-mail", "Grabando todas las llamadas", "Contratando otro despachador", "Eliminando los aditivos del menú"],
+      e: "Da mayor familiaridad de los clientes con los productos y agiliza los pedidos.", f: "Clase 10, diap. 13" },
+    { t: "mc", p: "En la solución de RAPIZZA, ¿qué pasa cuando el cliente está fuera de la zona de cobertura?",
+      o: ["El sistema informa automáticamente si es posible atender el pedido según las zonas permitidas", "El repartidor decide en el camino", "Se atiende igual con un recargo", "El chef rechaza el pedido"],
+      e: "En el diagrama de la solución aparece la tarea 'Calcula zona' y el condicional '¿Zona permitida?'.", f: "Clase 10, diap. 13 y 16" },
+    { t: "mc", p: "Para calcular la zona en la solución de RAPIZZA, la dirección del cliente debe:",
+      o: ["Desagregarse en nomencladores (calle o carrera) y el número de la casa", "Escribirse en un solo campo de texto libre", "Reemplazarse por el teléfono", "Ignorarse"],
+      e: "Los mismos nomencladores sirven para categorizar las rutas por cercanía.", f: "Clase 10, diap. 14" },
+    { t: "multi", p: "¿Cuáles son opciones válidas para presentar el diagrama de procesos de la solución? (selecciona todas)",
+      o: ["Partir del diagrama actual y resaltar las tareas, condicionales y almacenes automatizables", "Crear un nuevo diagrama resaltando las tareas, condicionales y almacenes automatizables", "Presentar solo el modelo del dominio", "Usar el mismo diagrama actual sin cambios"],
+      c: [0, 1],
+      e: "En ambos casos se resaltan los elementos automatizables.", f: "Clase 10, diap. 15" },
+    { t: "multi", p: "¿Qué tareas o condicionales NUEVOS aparecen en el diagrama de procesos de la solución de RAPIZZA? (selecciona todas)",
+      o: ["Calcula zona", "Despacha catálogo", "¿Zona permitida?", "Notifica al cliente imposibilidad de despacho", "Prepara productos"],
+      c: [0, 1, 2, 3],
+      e: "'Prepara productos' (Chef) ya existía en el proceso actual.", f: "Clase 10, diap. 16" },
+    { t: "mc", p: "Las historias de usuario (HU), que se dejaron como tarea, siguen la estructura:",
+      o: ["Yo como <Rol> quiero/deseo <Característica del producto> para <Beneficio>", "Si <condición> entonces <acción>", "Actor – Caso de uso – Sistema", "Código – Nombre – Fórmula – Fuente"],
+      e: "Se dejó como tarea en la clase 10 y se explicó en la clase 11.", f: "Clase 10, diap. 17; Clase 11, diap. 12" },
+  ],
+
+  // ───────────────────────── CLASES 11 y 12 ─────────────────────────
+  c11: [
+    { t: "mc", p: "¿Qué describe una historia de usuario?",
+      o: ["Una funcionalidad valiosa para un usuario o comprador de un producto o sistema software", "La arquitectura técnica del sistema", "El modelo de base de datos", "Un error encontrado en las pruebas"],
+      e: "Definición de la clase.", f: "Clase 11, diap. 8" },
+    { t: "multi", p: "¿Cuáles son los tres aspectos que componen una historia de usuario? (selecciona todas)",
+      o: ["Una descripción escrita, usada para la planificación y como recordatorio", "Conversaciones sobre la historia para profundizar en los detalles", "Criterios de aceptación (\"pruebas\") que añaden detalle y determinan cuándo está completa", "El código fuente que la implementa", "El diagrama de clases asociado"],
+      c: [0, 1, 2],
+      e: "Corresponden a las 3C: Card, Conversation y Confirmation.", f: "Clase 11, diap. 9-10" },
+    { t: "mc", p: "En las 3C de una historia de usuario, \"Card\" corresponde a:",
+      o: ["El texto de la historia", "La discusión de los detalles", "El registro de detalles y los criterios de aceptación", "La priorización de la historia"],
+      e: "Card = texto. Conversation = discusión de detalles. Confirmation = registro de detalles y criterios de aceptación.", f: "Clase 11, diap. 10" },
+    { t: "mc", p: "En las 3C de una historia de usuario, \"Confirmation\" corresponde a:",
+      o: ["El registro de detalles y los criterios de aceptación", "El texto de la historia", "La discusión de los detalles", "La estimación del tiempo"],
+      e: "Confirmation permite saber cuándo la historia está completa.", f: "Clase 11, diap. 10" },
+    { t: "mc", p: "En las 3C de una historia de usuario, \"Conversation\" corresponde a:",
+      o: ["La discusión de los detalles", "El texto de la historia", "Los criterios de aceptación", "El código del prototipo"],
+      e: "Las HU enfatizan más la comunicación verbal que la escrita.", f: "Clase 11, diap. 10" },
+    { t: "multi", p: "¿Por qué usar historias de usuario? (selecciona todas)",
+      o: ["Enfatizan más la comunicación verbal que la escrita", "Son comprensibles por todo el equipo del proyecto", "Son del tamaño necesario para planificar", "Funcionan para el desarrollo iterativo", "Permiten añadir detalle cuando se entiende mejor lo que se necesita", "Eliminan la necesidad de hablar con el cliente"],
+      c: [0, 1, 2, 3, 4],
+      e: "Las HU promueven la conversación con el cliente; no la eliminan.", f: "Clase 11, diap. 11" },
+    { t: "mc", p: "¿Cuál es la estructura básica de una historia de usuario?",
+      o: ["Yo como <Rol> quiero/deseo <Característica del producto> para <Beneficio>", "Dado que <condición inicial> cuando <acción> entonces <resultado>", "Si <condición> entonces <acción> sino <acción>", "Actor → Caso de uso → Sistema"],
+      e: "'Dado que... cuando... entonces...' es la estructura de los criterios de aceptación.", f: "Clase 11, diap. 12" },
+    { t: "mc", p: "En la historia \"Como Pasajero, quiero calificar a mi taxista, para que se conozca la calidad de servicio de cada taxista\", ¿cuál es el BENEFICIO?",
+      o: ["Que se conozca la calidad de servicio de cada taxista", "Calificar a mi taxista", "Pasajero", "Taxista"],
+      e: "El beneficio va en la parte 'Para'. 'Pasajero' es el rol y 'calificar a mi taxista' es la característica.", f: "Clase 11, diap. 13" },
+    { t: "mc", p: "En la HU02 de RAPIZZA (\"Asignar repartidor\"), el despachador quiere asignar un repartidor disponible una vez el pedido esté preparado. ¿Para qué?",
+      o: ["Para asegurar su entrega oportuna", "Para garantizar que el pedido se tome de manera correcta y completa", "Para cobrarle al repartidor", "Para enviar el catálogo digital"],
+      e: "'Garantizar que el pedido se tome de manera correcta y completa' es el beneficio de la HU01 (Registrar pedido).", f: "Clase 11, diap. 14" },
+    { t: "multi", p: "¿Cuáles son recomendaciones generales para escribir historias de usuario? (selecciona todas)",
+      o: ["Especificar claramente el rol y no solo poner \"Usuario\"", "Crear títulos que comiencen con verbos", "No usar términos técnicos como Sistema o Base de datos", "Escribir el código antes de la historia", "Omitir la parte <Para> si es obvia"],
+      c: [0, 1, 2],
+      e: "Además, la parte más importante de la HU es el <Para>.", f: "Clase 11, diap. 15" },
+    { t: "mc", p: "Según las recomendaciones, ¿cuál es la parte más importante de una historia de usuario?",
+      o: ["El <Para> (beneficio)", "El <Rol>", "El título", "El identificador HU##"],
+      e: "El beneficio explica el valor que aporta la funcionalidad.", f: "Clase 11, diap. 15" },
+    { t: "mc", p: "¿Cuál de estas historias de usuario incumple las recomendaciones vistas en clase?",
+      o: ["Como usuario, quiero que el sistema guarde los datos en la base de datos, para tenerlos", "Como despachador, quiero registrar los datos del cliente, para tomar el pedido correctamente", "Como jefe de ventas, quiero ver el histórico de ventas por ciudad, para probar estrategias de venta", "Como comprador online, quiero ordenar los productos por precio, para elegir los más baratos"],
+      e: "Usa un rol genérico ('usuario') y términos técnicos ('sistema', 'base de datos').", f: "Clase 11, diap. 15" },
+    { t: "multi", p: "En la Práctica 6 (hotel en la playa), ¿qué roles asumieron los sub-equipos? (selecciona todas)",
+      o: ["Padre/madre de familia de paseo con 2 hijos menores de 6 años", "Ejecutivos jóvenes en viaje de negocios", "Jóvenes en excursión de grado de Ingeniería de Sistemas", "Adultos mayores jubilados", "Deportistas profesionales"],
+      c: [0, 1, 2],
+      e: "Cada sub-equipo registró HU según su rol en un tablero de Miro (por ejemplo: guardería, bar 24 horas, discoteca 7/24).", f: "Clase 11, diap. 19-20" },
+    { t: "mc", p: "En la Práctica 6, ¿qué se hizo en el Momento 2?",
+      o: ["Priorizar las historias de usuario (tablero de una columna con la priorización grupal)", "Escribir el código de las historias", "Hacer la retrospectiva", "Diseñar el modelo del dominio del hotel"],
+      e: "El Momento 1 fue registrar HU por rol (15 minutos). Se entregó el tablero de 3 columnas y el de 1 columna.", f: "Clase 11, diap. 21; Clase 12, diap. 8" },
+    { t: "multi", p: "¿Cuáles son las categorías de la técnica de retrospectiva \"Estrella de mar\"? (selecciona todas)",
+      o: ["Mantener", "Hacer menos", "Hacer más", "Dejar de hacer", "Empezar a hacer", "Culpar a alguien"],
+      c: [0, 1, 2, 3, 4],
+      e: "Se usó para la retrospectiva de la Entrega 1.", f: "Clase 11, diap. 17; Clase 12, diap. 10" },
+    { t: "mc", p: "En la técnica Estrella de mar, \"lo que no aporta valor o perjudica el resultado\" va en:",
+      o: ["Dejar de hacer", "Hacer menos", "Mantener", "Empezar a hacer"],
+      e: "Hacer menos = actividades que aportan poco. Empezar a hacer = nuevas ideas. Mantener = lo que funciona.", f: "Clase 11, diap. 17" },
+    { t: "mc", p: "En la técnica Estrella de mar, las \"nuevas ideas\" van en:",
+      o: ["Empezar a hacer", "Hacer más", "Mantener", "Dejar de hacer"],
+      e: "Empezar a hacer recoge las ideas nuevas para probar.", f: "Clase 11, diap. 17" },
+    { t: "mc", p: "Según la propuesta de actividades pendientes, ¿cuándo es el Examen Parcial?",
+      o: ["10 de diciembre", "3 de diciembre", "17 de diciembre", "26 de noviembre"],
+      e: "Entrega 2 (virtual): 3 de diciembre. Examen Parcial: 10 de diciembre. Entrega 3: 17 de diciembre.", f: "Clase 11, diap. 4" },
+    { t: "multi", p: "¿Qué se debía presentar en el avance de la semana del 16 de noviembre? (selecciona todas)",
+      o: ["Diagrama de procesos de la solución", "Modelo verbal de la solución", "Primera versión del product backlog", "Prototipo completo", "Matriz DOFA"],
+      c: [0, 1, 2],
+      e: "Avance semana 16 de noviembre.", f: "Clase 11, diap. 5" },
+  ],
+
+  // ───────────────────────── CLASES 13 y 14 ─────────────────────────
+  c12: [
+    { t: "mc", p: "¿Para qué son fundamentales los criterios de aceptación?",
+      o: ["Para definir la finalización de una historia de usuario, garantizando que se cumplen las expectativas del cliente", "Para estimar el costo del proyecto", "Para elegir el lenguaje de programación", "Para definir la misión de la empresa"],
+      e: "Son los 'escenarios de prueba' a los que se somete una HU para presentarla y liberarla a los usuarios.", f: "Clase 13, diap. 6" },
+    { t: "vf", p: "Una historia de usuario tiene siempre exactamente un criterio de aceptación.",
+      c: false, e: "Falso. Tiene uno o más, según el número de condiciones a verificar.", f: "Clase 13, diap. 6" },
+    { t: "mc", p: "¿Cuál es la estructura básica de un criterio de aceptación?",
+      o: ["Dado que <condición inicial> cuando <acción a verificar> entonces <resultado esperado>", "Yo como <Rol> quiero <Característica> para <Beneficio>", "Si <condición> entonces <acción>", "Código – Nombre – Descripción – Fórmula"],
+      e: "La estructura 'Yo como... quiero... para...' es la de la historia de usuario.", f: "Clase 13, diap. 7" },
+    { t: "mc", p: "En la estructura del criterio de aceptación, ¿qué va después de \"cuando\"?",
+      o: ["La acción a verificar", "La condición inicial", "El resultado esperado", "El rol"],
+      e: "Dado que → condición inicial; cuando → acción a verificar; entonces → resultado esperado.", f: "Clase 13, diap. 7" },
+    { t: "mc", p: "En el criterio \"Dado que soy un despachador de RAPIZZA, cuando inicio el proceso de registro de un nuevo pedido, entonces el sistema me debe solicitar los datos del cliente\", ¿cuál es el resultado esperado?",
+      o: ["Que el sistema solicite los datos del cliente (nombre, identificación, dirección y teléfono)", "Ser un despachador de RAPIZZA", "Iniciar el registro de un nuevo pedido", "Guardar el pedido"],
+      e: "El resultado esperado va después de 'entonces'.", f: "Clase 13, diap. 9" },
+    { t: "multi", p: "¿Qué se verifica en los criterios de aceptación de la HU01 (Registrar pedido) de RAPIZZA? (selecciona todas)",
+      o: ["Registro de datos del cliente", "Selección de productos", "Cantidad y especificaciones del producto", "Confirmación del pedido", "Validación de campos obligatorios", "Visualización previa del pedido", "Asignación de repartidor"],
+      c: [0, 1, 2, 3, 4, 5],
+      e: "Son 6 criterios. La asignación de repartidor es otra historia (HU02).", f: "Clase 13, diap. 8" },
+    { t: "mc", p: "En el criterio \"Cantidad y especificaciones del producto\" de la HU01, ¿qué debe validar el sistema al ingresar la cantidad?",
+      o: ["Que sea mayor a cero y que esté disponible en el inventario", "Que sea un número par", "Que no supere 3 unidades", "Que el cliente esté en la zona de cobertura"],
+      e: "Criterio 3 de la HU01.", f: "Clase 13, diap. 11" },
+    { t: "mc", p: "En el criterio \"Validación de campos obligatorios\", ¿qué debe pasar si se da clic en Guardar con campos obligatorios vacíos?",
+      o: ["El sistema muestra un mensaje de error indicando qué campos faltan por completar", "El sistema guarda el pedido igualmente", "El sistema cierra la ventana", "El sistema borra todos los datos"],
+      e: "Criterio 5 de la HU01.", f: "Clase 13, diap. 13" },
+    { t: "mc", p: "En el criterio \"Confirmación del pedido\", ¿qué debe hacer el sistema cuando el despachador confirma?",
+      o: ["Guardar el pedido completo y mostrar un mensaje de confirmación", "Enviar el catálogo por e-mail", "Asignar automáticamente al chef", "Imprimir la factura"],
+      e: "Criterio 4 de la HU01.", f: "Clase 13, diap. 12" },
+    { t: "mc", p: "En el criterio \"Visualización previa del pedido\", al dar clic en \"ver resumen pedido\" el sistema debe:",
+      o: ["Mostrar toda la información del pedido antes de su confirmación", "Confirmar el pedido automáticamente", "Mostrar solo el total a pagar", "Mostrar el historial del cliente"],
+      e: "Criterio 6 de la HU01.", f: "Clase 13, diap. 14" },
+    { t: "mc", p: "¿En qué se basa la primera versión del product backlog del proyecto con empresa?",
+      o: ["En el diagrama de procesos de la solución (tareas automatizables)", "En el organigrama", "En la matriz DOFA", "En el diagrama de procesos de la situación actual sin cambios"],
+      e: "Las tareas automatizables de la solución se convierten en historias de usuario.", f: "Clase 13, diap. 16" },
+    { t: "multi", p: "¿Qué columnas forman el enunciado de la historia de usuario en el formato de Excel del product backlog? (selecciona todas)",
+      o: ["Nombre", "Rol", "Característica / Funcionalidad", "Razón / Resultado", "Fórmula", "Alias"],
+      c: [0, 1, 2, 3],
+      e: "Además está la columna Identificador (ID) de la historia, por ejemplo HU01.", f: "Clase 13, diap. 16" },
+    { t: "mc", p: "En el ejemplo del formato (HU01 \"Crear una sala de juego\"), \"Para iniciar una partida\" corresponde a la columna:",
+      o: ["Razón / Resultado", "Rol", "Característica / Funcionalidad", "Nombre"],
+      e: "Rol: 'Como jugador'. Característica: 'crear o unirme a una sala de juego'.", f: "Clase 13, diap. 16" },
+    { t: "mc", p: "¿Qué va en la hoja \"Product Backlog\" del Excel?",
+      o: ["Todas las historias de usuario o funcionalidades de la propuesta de solución", "Solo las historias que se implementan en la Entrega 2", "Solo los criterios de aceptación", "La retrospectiva del equipo"],
+      e: "La hoja 'Sprint Backlog (Sprint 1)' contiene solo las HU que se implementarán para la Entrega 2.", f: "Clase 13, diap. 17" },
+    { t: "mc", p: "¿Cuántas historias de usuario debe tener como mínimo el Sprint Backlog (Sprint 1) de la Entrega 2?",
+      o: ["Tantas como integrantes tenga el grupo", "Exactamente 3", "Mínimo 10", "Solo 1"],
+      e: "Ejemplo: un grupo de 5 integrantes debe comprometerse con mínimo 5 HU para presentar en el prototipo.", f: "Clase 13, diap. 17" },
+    { t: "mc", p: "¿Cuántos criterios de aceptación como mínimo se pidieron para cada HU del Sprint Backlog?",
+      o: ["Tres", "Uno", "Seis", "Diez"],
+      e: "Parte II de la actividad del product backlog V1.", f: "Clase 13, diap. 18" },
+    { t: "mc", p: "En la Práctica 7 (Product Backlog mejorado), ¿qué agente se usó para revisar y refinar las HU y los criterios de aceptación?",
+      o: ["Clarita Review", "Jira Assistant", "BizAgi Bot", "Scrum Master Virtual"],
+      e: "Se entregó el Excel 'PB Mejorado – Equipo XX – Nombre empresa' y el link de la conversación con Clarita Review.", f: "Clase 14, diap. 14-15" },
+    { t: "multi", p: "¿Qué se debía presentar en el avance de la semana del 23 de noviembre? (selecciona todas)",
+      o: ["Product Backlog mejorado", "Implementación de al menos dos historias de usuario", "Diagrama general de casos de uso completo", "Video catástrofes de software"],
+      c: [0, 1],
+      e: "Avance semana 23 de noviembre.", f: "Clase 14, diap. 16" },
+  ],
+
+  // ───────────────────────── CLASE 15 ─────────────────────────
+  c13: [
+    { t: "multi", p: "¿Qué elementos incluye la Entrega 2 del proyecto con empresa? (selecciona todas)",
+      o: ["Correcciones de la Entrega 1 con tabla de cambios (Observación – Acción realizada – Página o Diagrama)", "Situación actual con notación avanzada y elementos complementarios", "Propuesta de solución: modelo verbal, diagrama de procesos de la solución, HU con criterios de aceptación, prototipo y diagrama general de casos de uso", "Product backlog y sprint cargados en una herramienta de gestión (Jira, Taiga, Notion...)", "Video catástrofes de software"],
+      c: [0, 1, 2, 3],
+      e: "El video de catástrofes fue la actividad evaluativa 1.", f: "Clase 15, diap. 5" },
+    { t: "mc", p: "El video del prototipo de la Entrega 2 debe durar máximo:",
+      o: ["7 minutos", "2 minutos", "12 minutos", "1:30 minutos"],
+      e: "Debe mostrar el sprint backlog, la implementación de cada HU y las herramientas usadas (informando el uso explícito de IA).", f: "Clase 15, diap. 6" },
+    { t: "mc", p: "La sustentación de la Entrega 2 (3 de diciembre) dura ___ e incluye:",
+      o: ["10 minutos; características de la solución, diagrama de procesos de la solución, product backlog, sprint backlog y demo en vivo del prototipo", "12 minutos; planeación estratégica y DOFA", "5 minutos; solo el video", "30 minutos; todo el informe"],
+      e: "La sustentación de la Entrega 1 era de máximo 12 minutos.", f: "Clase 15, diap. 7" },
+    { t: "mc", p: "¿Qué es un caso de uso?",
+      o: ["Una secuencia de interacciones actor–sistema que tienen un propósito específico", "Un diagrama de la base de datos", "Una regla del negocio", "Una prueba unitaria"],
+      e: "Booch et al. (2002): descripción de un conjunto de secuencias de acciones, incluyendo variantes, que ejecuta un sistema para producir un resultado observable de valor para un actor.", f: "Clase 15, diap. 10" },
+    { t: "mc", p: "Según Booch et al. (2002), un caso de uso produce:",
+      o: ["Un resultado observable de valor para un actor", "Un documento de requisitos", "Un diagrama de clases", "Una factura"],
+      e: "Definición de Booch et al., 2002.", f: "Clase 15, diap. 10" },
+    { t: "multi", p: "¿Qué preguntas ayudan a identificar casos de uso? (selecciona todas)",
+      o: ["¿Cuáles son las tareas principales de cada actor?", "¿El actor necesita o modifica la información del sistema?", "¿El actor tiene que informar al sistema sobre cambios externos?", "¿El actor debería estar informado sobre cambios inesperados dentro del sistema?", "¿Cuánto gana el actor?"],
+      c: [0, 1, 2, 3],
+      e: "Cuatro preguntas para identificar casos de uso.", f: "Clase 15, diap. 12" },
+    { t: "multi", p: "¿Cuáles son los elementos de un caso de uso? (selecciona todas)",
+      o: ["Actores", "Escenarios (normal y alternativos)", "Precondiciones", "Poscondiciones", "Excepciones", "Atributos de clase"],
+      c: [0, 1, 2, 3, 4],
+      e: "El escenario normal también se llama 'camino feliz'.", f: "Clase 15, diap. 13" },
+    { t: "mc", p: "¿Cuál es la relación entre un caso de uso y sus escenarios?",
+      o: ["El caso de uso es general y los escenarios son instancias del caso de uso", "Son exactamente lo mismo", "El escenario contiene varios casos de uso", "Los escenarios son excepciones"],
+      e: "Escenario normal ('camino feliz') y escenarios alternativos (variantes).", f: "Clase 15, diap. 13" },
+    { t: "mc", p: "¿Qué son las EXCEPCIONES de un caso de uso?",
+      o: ["Situaciones o eventos en los que el caso de uso puede fallar (no ser exitoso)", "Flujos alternativos que también cumplen el caso de uso", "Actores secundarios", "Precondiciones del sistema"],
+      e: "Ejemplo: se pierde la conexión a internet al enviar el mensaje. Las excepciones no tienen representación gráfica.", f: "Clase 15, diap. 13 y 19" },
+    { t: "vf", p: "Las excepciones de un caso de uso se representan gráficamente en el diagrama de escenarios.",
+      c: false, e: "Falso. Las excepciones no tienen representación gráfica.", f: "Clase 15, diap. 19" },
+    { t: "mc", p: "¿Cómo se nombra un caso de uso?",
+      o: ["Con un verbo + sustantivo (por ejemplo, \"Enviar correo electrónico\")", "Con el nombre del actor", "Con un código numérico", "Con el nombre de la pantalla"],
+      e: "El caso de uso es una elipse dentro del rectángulo que tiene el nombre del software.", f: "Clase 15, diap. 14-15" },
+    { t: "mc", p: "¿Por qué es un mal ejemplo modelar \"Escribir correo\" → \"Enviar correo\" como dos casos de uso?",
+      o: ["Porque el caso de uso es el proceso, NO la secuencia de pasos del proceso", "Porque falta un actor secundario", "Porque deberían ser relaciones extend", "Porque los nombres no tienen verbo"],
+      e: "Lo correcto es un único caso de uso: 'Enviar correo electrónico'.", f: "Clase 15, diap. 16" },
+    { t: "mc", p: "Los actores que interactúan directamente con el sistema y participan en una o muchas de sus tareas principales son:",
+      o: ["Actores principales", "Actores secundarios", "Actores pasivos", "Actores externos"],
+      e: "Secundarios: mantienen o supervisan el sistema. Pasivos: influyen indirectamente estableciendo políticas.", f: "Clase 15, diap. 17" },
+    { t: "mc", p: "Los actores que mantienen o supervisan el sistema son:",
+      o: ["Actores secundarios", "Actores principales", "Actores pasivos", "Usuarios finales"],
+      e: "Clasificación de actores.", f: "Clase 15, diap. 17" },
+    { t: "mc", p: "Los actores interesados en el caso de uso que influyen indirectamente estableciendo políticas a seguir son:",
+      o: ["Actores pasivos", "Actores principales", "Actores secundarios", "Administradores"],
+      e: "No son principales ni de apoyo.", f: "Clase 15, diap. 17" },
+    { t: "mc", p: "En el caso de uso \"Enviar correo electrónico\", ¿cuáles son la precondición y la poscondición?",
+      o: ["Precondición: el usuario debe estar logueado. Poscondición: el correo queda registrado como enviado", "Precondición: el correo está enviado. Poscondición: el usuario se loguea", "Precondición: hay internet. Poscondición: el destinatario responde", "No tiene ninguna"],
+      e: "La precondición es el estado requerido del sistema; la poscondición, el estado final.", f: "Clase 15, diap. 18 y 20" },
+    { t: "mc", p: "\"Buscar contactos\" es un flujo alternativo de \"Enviar correo electrónico\" que también es caso de uso. ¿Qué relación los une?",
+      o: ["<<extend>>", "<<include>>", "Generalización", "Asociación simple"],
+      e: "Extend se usa para flujos alternativos u opcionales.", f: "Clase 15, diap. 22" },
+    { t: "mc", p: "\"Siempre que se vaya a eliminar o reenviar correo, se busca correo.\" ¿Qué relación tienen Eliminar correo y Reenviar correo con Buscar correo?",
+      o: ["<<include>>", "<<extend>>", "Ninguna", "Generalización"],
+      e: "Include se usa cuando el caso de uso destino siempre se ejecuta.", f: "Clase 15, diap. 23" },
+    { t: "multi", p: "Para cada caso de uso del diagrama general se realiza: (selecciona todas)",
+      o: ["Plantilla explicativa", "Interfaz gráfica de usuario", "Diagrama UML detallado del caso de uso (relaciones include y extend)", "Matriz DOFA", "Modelo verbal de la situación actual"],
+      c: [0, 1, 2],
+      e: "Estos tres elementos forman la especificación del caso de uso (3.4.2).", f: "Clase 15, diap. 24 y 27" },
+    { t: "multi", p: "¿Qué casos de uso tiene el diagrama general de RAPIZZA? (selecciona todas)",
+      o: ["Registrar Personas", "Registrar Pedidos", "Registrar Pagos", "Generar despachos", "Preparar pizzas", "Contratar repartidores"],
+      c: [0, 1, 2, 3],
+      e: "El único actor del diagrama general es el Despachador.", f: "Clase 15, diap. 25" },
+    { t: "mc", p: "En el diagrama detallado del caso de uso \"Registrar Pedido\" de RAPIZZA, ¿qué caso de uso se relaciona con <<extend>>?",
+      o: ["Enviar Catálogo Digital", "Agregar Detalle Pedido", "Asignar Repartidor", "Registrar Pagos"],
+      e: "Agregar Detalle Pedido y Asignar Repartidor se relacionan con <<include>>.", f: "Clase 15, diap. 29" },
+    { t: "multi", p: "En el diagrama detallado de \"Registrar Pedido\", ¿qué casos de uso se relacionan con <<include>>? (selecciona todas)",
+      o: ["Agregar Detalle Pedido", "Asignar Repartidor", "Enviar Catálogo Digital", "Generar despachos"],
+      c: [0, 1],
+      e: "Siempre que se registra un pedido se agrega el detalle y se asigna repartidor; el catálogo es opcional (extend).", f: "Clase 15, diap. 29" },
+    { t: "multi", p: "¿Qué secciones tiene la plantilla explicativa del caso de uso? (selecciona todas)",
+      o: ["Nombre, Código, Versión y Fecha", "Autores, Fuente, Objetivo y Descripción", "Actores y Precondición", "Flujo normal, flujo alternativo y excepciones (Paso No / Actor / Sistema)", "Poscondición", "Matriz FO-FA-DO-DA"],
+      c: [0, 1, 2, 3, 4],
+      e: "Plantilla explicativa del caso de uso.", f: "Clase 15, diap. 28" },
+    { t: "mc", p: "En RAPIZZA, el caso de uso \"Generar despachos\" consiste en:",
+      o: ["Generar los despachos de los repartidores, incluyendo todos los pedidos pendientes que va a entregar un repartidor en una salida", "Preparar los productos del pedido", "Registrar los pagos de los clientes", "Registrar los clientes nuevos"],
+      e: "Registrar Pagos incluye cancelar pedido y elaborar cuenta de cobro.", f: "Clase 15, diap. 25" },
+  ],
+};
+
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const LETRAS = "ABCDEFGHI";
+  const STORE = "quizIS_stats_v1";
+
+  // ── Construir lista plana de preguntas con id estable ──
+  const TODAS = [];
+  for (const tema of TEMAS) {
+    (BANCO[tema.id] || []).forEach((q, n) => TODAS.push({ ...q, id: `${tema.id}-${n}`, tema: tema.id }));
+  }
+  const nombreTema = Object.fromEntries(TEMAS.map((t) => [t.id, t.nombre]));
+
+  // ── Historial en localStorage ──
+  const cargarStats = () => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } };
+  let stats = cargarStats();
+  const guardarStats = () => localStorage.setItem(STORE, JSON.stringify(stats));
+  const falladasIds = () => Object.keys(stats).filter((id) => stats[id].ultima === false && TODAS.some((q) => q.id === id));
+
+  const barajar = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+
+  // Prepara una pregunta para mostrar: baraja opciones y calcula cuáles son correctas
+  const preparar = (q) => {
+    if (q.t === "vf") return { ...q, opciones: ["Verdadero", "Falso"], correctas: [q.c ? 0 : 1] };
+    const correctasOrig = q.t === "mc" ? [0] : q.c;
+    const orden = barajar(q.o.map((_, i) => i));
+    return { ...q, opciones: orden.map((i) => q.o[i]), correctas: orden.map((i, pos) => correctasOrig.includes(i) ? pos : -1).filter((p) => p >= 0) };
+  };
+
+  // ── Pantalla de inicio ──
+  const pintarInicio = () => {
+    $("listaTemas").innerHTML = "";
+    for (const t of TEMAS) {
+      const n = (BANCO[t.id] || []).length;
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="checkbox" value="${t.id}" checked> <span></span> <span class="count">${n} preguntas</span>`;
+      lab.querySelector("span").textContent = t.nombre;
+      $("listaTemas").appendChild(lab);
+    }
+    actualizarStats();
+  };
+  const actualizarStats = () => {
+    const vistas = Object.keys(stats).length;
+    const f = falladasIds().length;
+    $("stats").textContent = vistas
+      ? `Has respondido ${vistas} de ${TODAS.length} preguntas al menos una vez. Pendientes por corregir: ${f}.`
+      : `Hay ${TODAS.length} preguntas en total. Tu progreso se guarda en este navegador.`;
+    $("btnFalladas").disabled = f === 0;
+    $("btnFalladas").textContent = f ? `Repasar mis falladas (${f})` : "Repasar mis falladas";
+  };
+  const temasMarcados = () => [...document.querySelectorAll("#listaTemas input:checked")].map((i) => i.value);
+  $("btnTodos").onclick = () => document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = true));
+  $("btnNinguno").onclick = () => document.querySelectorAll("#listaTemas input").forEach((i) => (i.checked = false));
+  $("btnReset").onclick = () => {
+    if (confirm("¿Borrar todo tu historial de respuestas?")) { stats = {}; guardarStats(); actualizarStats(); }
+  };
+
+  // ── Estado del quiz ──
+  let S = null;
+
+  const iniciar = (lista) => {
+    if (!lista.length) { alert("Selecciona al menos un tema."); return; }
+    S = { preguntas: lista.map(preparar), i: 0, aciertos: 0, respuestas: [] };
+    mostrar("quiz");
+    pintarPregunta();
+  };
+
+  $("btnEmpezar").onclick = () => {
+    const temas = temasMarcados();
+    const pool = barajar(TODAS.filter((q) => temas.includes(q.tema)));
+    const n = parseInt($("cantidad").value, 10);
+    iniciar(n ? pool.slice(0, n) : pool);
+  };
+  $("btnFalladas").onclick = () => {
+    const ids = falladasIds();
+    iniciar(barajar(TODAS.filter((q) => ids.includes(q.id))));
+  };
+
+  const mostrar = (sec) => ["inicio", "quiz", "resultado"].forEach((s) => $(s).classList.toggle("hidden", s !== sec));
+
+  const pintarPregunta = () => {
+    const q = S.preguntas[S.i];
+    S.seleccion = new Set();
+    S.respondida = false;
+    $("barra").style.width = `${(S.i / S.preguntas.length) * 100}%`;
+    $("contador").textContent = `Pregunta ${S.i + 1} de ${S.preguntas.length}`;
+    $("tagTema").textContent = nombreTema[q.tema];
+    $("aciertosVivo").textContent = `✔ ${S.aciertos}`;
+    $("textoPregunta").textContent = q.p;
+    $("hint").textContent = q.t === "multi" ? `Selecciona todas las correctas (${q.correctas.length}) y pulsa Comprobar.` : q.t === "vf" ? "Verdadero o falso" : "Elige una opción";
+    $("feedback").className = "feedback hidden";
+    $("btnSiguiente").classList.add("hidden");
+    $("btnComprobar").classList.toggle("hidden", q.t !== "multi");
+    $("btnComprobar").disabled = true;
+
+    const cont = $("opciones");
+    cont.innerHTML = "";
+    q.opciones.forEach((texto, idx) => {
+      const b = document.createElement("button");
+      b.className = "opcion";
+      b.innerHTML = `<span class="key">${q.t === "vf" ? (idx ? "F" : "V") : LETRAS[idx]}</span><span></span>`;
+      b.lastChild.textContent = texto;
+      b.onclick = () => elegir(idx);
+      cont.appendChild(b);
+    });
+  };
+
+  const elegir = (idx) => {
+    if (S.respondida) return;
+    const q = S.preguntas[S.i];
+    if (q.t === "multi") {
+      S.seleccion.has(idx) ? S.seleccion.delete(idx) : S.seleccion.add(idx);
+      $("opciones").children[idx].classList.toggle("marcada", S.seleccion.has(idx));
+      $("btnComprobar").disabled = S.seleccion.size === 0;
+    } else {
+      S.seleccion = new Set([idx]);
+      comprobar();
+    }
+  };
+
+  const comprobar = () => {
+    if (S.respondida) return;
+    const q = S.preguntas[S.i];
+    S.respondida = true;
+    const sel = [...S.seleccion].sort();
+    const ok = sel.length === q.correctas.length && sel.every((x) => q.correctas.includes(x));
+    if (ok) S.aciertos++;
+
+    [...$("opciones").children].forEach((b, idx) => {
+      b.disabled = true;
+      b.classList.remove("marcada");
+      if (q.correctas.includes(idx)) b.classList.add("correcta");
+      else if (S.seleccion.has(idx)) b.classList.add("incorrecta");
+    });
+
+    const correctasTxt = q.correctas.map((i) => q.opciones[i]);
+    const fb = $("feedback");
+    fb.className = `feedback ${ok ? "ok" : "bad"}`;
+    fb.innerHTML = `<b></b><div class="exp"></div><div class="fuente"></div>`;
+    fb.querySelector("b").textContent = ok ? "✅ ¡Correcto!" : `❌ Incorrecto. Respuesta correcta: ${correctasTxt.join(" · ")}`;
+    fb.querySelector(".exp").textContent = q.e || "";
+    fb.querySelector(".fuente").textContent = q.f ? `📄 ${q.f}` : "";
+
+    S.respuestas.push({ q, ok, tuya: sel.map((i) => q.opciones[i]), correctas: correctasTxt });
+    const st = stats[q.id] || { aciertos: 0, fallos: 0 };
+    ok ? st.aciertos++ : st.fallos++;
+    st.ultima = ok;
+    stats[q.id] = st;
+    guardarStats();
+
+    $("aciertosVivo").textContent = `✔ ${S.aciertos}`;
+    $("btnComprobar").classList.add("hidden");
+    $("btnSiguiente").classList.remove("hidden");
+    $("btnSiguiente").textContent = S.i + 1 < S.preguntas.length ? "Siguiente →" : "Ver resultado";
+    $("btnSiguiente").focus();
+  };
+
+  const siguiente = () => {
+    if (!S.respondida) return;
+    S.i++;
+    S.i < S.preguntas.length ? pintarPregunta() : terminar();
+  };
+
+  $("btnComprobar").onclick = comprobar;
+  $("btnSiguiente").onclick = siguiente;
+  $("btnSalir").onclick = () => { if (!S.respuestas.length) { mostrar("inicio"); actualizarStats(); } else terminar(); };
+
+  const terminar = () => {
+    const total = S.respuestas.length;
+    const pct = total ? Math.round((S.aciertos / total) * 100) : 0;
+    $("barra").style.width = "100%";
+    $("score").textContent = `${pct}%`;
+    $("score").style.color = pct >= 80 ? "var(--ok)" : pct >= 60 ? "#ef6c00" : "var(--bad)";
+    $("scoreSub").textContent = `${S.aciertos} de ${total} correctas` + (pct >= 80 ? " · ¡Muy bien!" : pct >= 60 ? " · Vas bien, repasa las falladas" : " · Repasa estos temas");
+
+    // Desglose por tema
+    const pt = {};
+    S.respuestas.forEach((r) => { const t = (pt[r.q.tema] ||= { ok: 0, n: 0 }); t.n++; if (r.ok) t.ok++; });
+    $("porTema").innerHTML = "";
+    Object.entries(pt).forEach(([id, v]) => {
+      const d = document.createElement("div");
+      d.innerHTML = `<span></span><b>${v.ok}/${v.n}</b>`;
+      d.firstChild.textContent = nombreTema[id];
+      $("porTema").appendChild(d);
+    });
+
+    const malas = S.respuestas.filter((r) => !r.ok);
+    S.falladasRonda = malas.map((r) => TODAS.find((q) => q.id === r.q.id));
+    $("btnReintentar").classList.toggle("hidden", malas.length === 0);
+
+    const rep = $("repaso");
+    rep.innerHTML = malas.length ? "<h3>Preguntas que fallaste</h3>" : "<p style='text-align:center'>🎉 No fallaste ninguna.</p>";
+    malas.forEach((r) => {
+      const d = document.createElement("div");
+      d.className = "repaso";
+      d.innerHTML = `<div class="q"></div><div class="tu"></div><div class="bien"></div><div class="stats"></div>`;
+      d.querySelector(".q").textContent = r.q.p;
+      d.querySelector(".tu").textContent = `Tu respuesta: ${r.tuya.join(" · ")}`;
+      d.querySelector(".bien").textContent = `Correcta: ${r.correctas.join(" · ")}`;
+      d.querySelector(".stats").textContent = `${r.q.e || ""} ${r.q.f ? "(" + r.q.f + ")" : ""}`;
+      rep.appendChild(d);
+    });
+    mostrar("resultado");
+  };
+
+  $("btnReintentar").onclick = () => iniciar(barajar(S.falladasRonda));
+  $("btnNuevo").onclick = () => { mostrar("inicio"); actualizarStats(); };
+
+  // ── Atajos de teclado ──
+  document.addEventListener("keydown", (ev) => {
+    if ($("quiz").classList.contains("hidden") || !S) return;
+    const q = S.preguntas[S.i];
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      if (S.respondida) siguiente();
+      else if (q.t === "multi" && S.seleccion.size) comprobar();
+      return;
+    }
+    let idx = -1;
+    if (/^[1-9]$/.test(ev.key)) idx = parseInt(ev.key, 10) - 1;
+    else if (q.t === "vf" && /^[vV]$/.test(ev.key)) idx = 0;
+    else if (q.t === "vf" && /^[fF]$/.test(ev.key)) idx = 1;
+    else if (/^[a-iA-I]$/.test(ev.key) && q.t !== "vf") idx = ev.key.toUpperCase().charCodeAt(0) - 65;
+    if (idx >= 0 && idx < q.opciones.length) elegir(idx);
+  });
+
+  pintarInicio();
+})();
+</script>
+</body>
+</html>
