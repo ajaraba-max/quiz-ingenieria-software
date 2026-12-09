@@ -149,7 +149,7 @@
   <footer>Atajos: teclas <b>1-9</b> para elegir · <b>Enter</b> para comprobar / siguiente</footer>
 </main>
 
-<script src="preguntas.js?v=3"></script>
+<script src="preguntas.js?v=4"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -187,7 +187,8 @@
   const preparar = (q) => {
     if (q.t === "vf") return { ...q, opciones: ["Verdadero", "Falso"], correctas: [q.c ? 0 : 1] };
     const correctasOrig = q.t === "mc" ? [0] : q.c;
-    const orden = barajar(q.o.map((_, i) => i));
+    const idx = q.o.map((_, i) => i);
+    const orden = q.ordenar ? idx.sort((a, b) => q.o[a].localeCompare(q.o[b], "es", { numeric: true })) : barajar(idx);
     return {
       ...q,
       opciones: orden.map((i) => q.o[i]),
